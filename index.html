@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>kevltn Clicker</title>
 <meta name="theme-color" content="#1a1145">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/kcoin.webp">
 <style>
 /* TYPE: Rubik 800-900 for game text, Rubik 500-600 for reading (one family, cleaner)
@@ -84,6 +87,54 @@ body.still .rays,body.still .coin img,body.still .pool i,body.still .tick span,b
 .btn .i{display:inline-block;vertical-align:-3px;width:20px;height:20px}
 .panel{position:relative}
 .perkrow .btn{min-width:74px}
+/* ---------- Roblox theme (Options > Theme) ---------- */
+body.rbx{--game:'Montserrat',system-ui,sans-serif;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;--gold:#ffd400;--gold-2:#ffae00;--mint:#5dff7a;--coral:#ff5c5c;--ink:#fff;--dim:#f1f6ff;--mute:#dbe7ff;--line:#111}
+body.rbx::before{background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#45bfff,#1e7bff 60%,#1450d8)}
+body.rbx .floaters,body.rbx .pool{display:none}
+body.rbx .panel{border:4px solid #111;border-radius:6px;box-shadow:0 7px 0 #111,inset 0 0 0 3px rgba(255,255,255,.28);backdrop-filter:none;text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 0 #111}
+body.rbx .stage{background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#ff6262,#d61f3c)}
+body.rbx .info{background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#b26bff,#6d28d9)}
+body.rbx .store{background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#3ee06a,#139a43)}
+body.rbx .xcard:nth-child(1){background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#ffc21a,#ff8a00)}
+body.rbx .xcard:nth-child(2){background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#4b96ff,#1d4ed8)}
+body.rbx .xcard:nth-child(3){background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#ff5fe0,#c026d3)}
+body.rbx .xcard:nth-child(4){background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#ff8a3d,#e2540a)}
+body.rbx .top{background:url(img/studs.png) 0 0/22px 22px,linear-gradient(#303030,#151515);border-bottom:4px solid #111;text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 0 #111}
+body.rbx h1,body.rbx h2,body.rbx .bank .big,body.rbx .bld .own{font-family:'Montserrat',sans-serif;font-weight:900;text-shadow:-3px -3px 0 #111,3px -3px 0 #111,-3px 3px 0 #111,3px 3px 0 #111,0 3px 0 #111,0 -3px 0 #111,3px 0 0 #111,-3px 0 0 #111,0 7px 0 #111}
+body.rbx .bank .big{background:none;-webkit-text-fill-color:#fff;color:#fff;filter:none}
+body.rbx .row,body.rbx .bld,body.rbx .up,body.rbx .erow,body.rbx .lbrow,body.rbx .chip,body.rbx .tabs,body.rbx .amt,body.rbx .tro,body.rbx .rebox div,body.rbx .dots i,body.rbx .tick,body.rbx .daily,body.rbx .buff,body.rbx .gbar{background-color:rgba(0,0,0,.28);border:3px solid #111;border-radius:6px;box-shadow:none}
+body.rbx .bld:not([aria-disabled=true]){background:rgba(255,255,255,.2);border-color:#111}
+body.rbx .bld p,body.rbx .bld[aria-disabled=true] p{color:#fff}
+body.rbx .bld::before{background:linear-gradient(90deg,rgba(93,255,122,0),rgba(93,255,122,.35))}
+body.rbx .up:not([aria-disabled=true]){border-color:#ffd400;box-shadow:0 0 0 2px #111}
+body.rbx .btn{border:3px solid #111;border-radius:6px;background:#ffd400;color:#111;box-shadow:0 5px 0 #111;text-shadow:none;font-family:'Montserrat',sans-serif;font-weight:900}
+body.rbx .btn.ghost{background:#fff;color:#111}
+body.rbx .btn.done{background:#5dff7a;color:#111}
+body.rbx .btn.red{background:#ff4b4b;color:#fff;text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 0 #111}
+body.rbx .btn:disabled{background:#9aa3b5;color:#2b2b2b;box-shadow:0 3px 0 #111}
+body.rbx .acb[aria-pressed=true]{background:#5dff7a}
+body.rbx .tab{color:#fff;border-radius:4px}
+body.rbx .tab[aria-pressed=true]{background:#ffd400;color:#111;text-shadow:none;box-shadow:0 0 0 3px #111}
+body.rbx .tab[aria-pressed=true]::after{display:none}
+body.rbx .amt button[aria-pressed=true]{background:#ffd400;color:#111;text-shadow:none}
+body.rbx .daily.ready{background:#ffd400;color:#111;text-shadow:none}
+body.rbx .brand small{background:#ffd400;color:#111;border:2px solid #111;text-shadow:none}
+body.rbx .rays{background:repeating-conic-gradient(rgba(255,255,255,.4) 0 7deg,transparent 7deg 20deg)}
+body.rbx .glow{background:radial-gradient(rgba(255,240,150,.7),transparent 65%)}
+body.rbx .pbar,body.rbx .combo .bar,body.rbx .erow .share{background:#111;border:2px solid #111}
+body.rbx .pbar i,body.rbx .erow .share i{background:#5dff7a}
+body.rbx .sub,body.rbx .chip b,body.rbx .bld p small{color:#fff}
+body.rbx .xrow,body.rbx .stat{border-color:rgba(0,0,0,.4)}
+body.rbx .mbox{background:url(img/studs.png) 0 0/22px 22px,linear-gradient(180deg,#45bfff,#1e7bff);border:4px solid #111;border-radius:6px;box-shadow:0 8px 0 #111;text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 0 #111}
+body.rbx .pane input,body.rbx #modal input{background:#fff;color:#111;border:3px solid #111;border-radius:6px;text-shadow:none}
+body.rbx .toast,body.rbx .note,body.rbx .hint{border:3px solid #111;border-radius:6px}
+body.rbx .note{background:url(img/studs.png) 0 0/22px 22px,linear-gradient(135deg,#b26bff,#6d28d9);text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 0 #111}
+body.rbx .fx{font-family:'Montserrat',sans-serif;font-weight:900;text-shadow:-3px -3px 0 #111,3px -3px 0 #111,-3px 3px 0 #111,3px 3px 0 #111,0 3px 0 #111,0 -3px 0 #111,3px 0 0 #111,-3px 0 0 #111,0 7px 0 #111}
+body.rbx .tip{background:#1e7bff;border:3px solid #111;border-radius:6px;text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 0 #111}
+body.rbx .ann{border:4px solid #111;border-radius:6px}
+body.rbx .bld .own{color:#fff}
+body.rbx .tab{font-size:12px;letter-spacing:0}
+body.rbx .tabs{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
 .stage{grid-row:span 2}
 .extras{grid-column:2/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-self:start}
 @media(max-width:1350px){.stage{grid-row:auto}.extras{grid-column:1/-1;order:4}}
@@ -598,7 +649,7 @@ const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
 const fresh=()=>({v:4,coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
- perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,cb:{},used:{},party:0,secret:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
+ perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
  if(!o.v||o.v<4){// carry over the older kevltn saves
@@ -712,6 +763,7 @@ function renderPane(quiet){
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
  else h=H('gear','Options','Your game saves in this browser automatically.')+
   `${online?`<div class="row">${IMG('waving-hand',44)}<div><h3>Account</h3><p>${acct?'Logged in as '+esc(S.name):'Not logged in'}</p></div>${acct?'<button class="btn ghost" id="logout">Log out</button>':'<button class="btn" id="login">Log in</button>'}</div>`:`<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>`}
+  <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':'Normal: night sky and gold'}</p></div><button class="btn ghost" id="theme">${S.theme=='roblox'?'Roblox':'Normal'}</button></div>
   <div class="row">${IMG('key',44)}<div><h3>Redeem a code</h3><p>${online?'Type a code and press Redeem.':'Codes work once online mode is set up.'}</p></div><span></span></div>
   <div class="flexb" style="margin:0 0 10px"><input id="codeIn" type="password" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
   <div class="row">${IMG(S.mute?'muted-speaker':'speaker-high-volume',44)}<div><h3>Sound effects</h3><p>Clicks, buys, crits and golden stars</p></div><button class="btn ghost" id="snd" aria-pressed="${!S.mute}">${S.mute?'Off':'On'}</button></div>
@@ -811,6 +863,7 @@ $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  else if(b.id=='codeGo')redeem($('codeIn').value);
  else if(b.id=='rename')askName(true);
  else if(b.id=='logout')logout();
+ else if(b.id=='theme'){setTheme(S.theme=='roblox'?'normal':'roblox');save();renderPane(true);toast(S.theme=='roblox'?'Roblox theme on!':'Normal theme on','video-game')}
  else if(b.id=='login')showAuth('in');
  else if(b.id=='snd'){S.mute=!S.mute;renderPane();save();sfx('buy')}
  else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still);if(G)S.still?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
@@ -1024,11 +1077,11 @@ async function doAuth(mode){const name=$('auName').value.trim(),pin=$('auPin').v
   else{try{await db.ref('logins/'+nk+'/'+uid).set(pin)}catch(e){sfx('no');return toast('Wrong username or PIN','locked')}
    const sv=await db.ref('saves/'+nk).once('value'),pl=await db.ref('players/'+nk+'/name').once('value');
    if(sv.exists()){try{S=load(sv.val())}catch(e){}}
-   S.name=pl.val()||name;save();$('modal').hidden=true;lastSig='';renderStore();renderPane(true);renderBuffs();stats();attachAcct(nk);toast('Welcome back, '+S.name+'!','waving-hand');sfx('quest')}
+   S.name=pl.val()||name;setTheme(S.theme);save();$('modal').hidden=true;lastSig='';renderStore();renderPane(true);renderBuffs();stats();attachAcct(nk);toast('Welcome back, '+S.name+'!','waving-hand');sfx('quest')}
  }catch(e){toast('Something went wrong. Try again.','locked')}}
 function logout(kicked){const nk=acct;if(!nk)return;if(!kicked)push();accRefs.forEach(r=>r.off());accRefs=[];accRole=null;setRole();
  db.ref('logins/'+nk+'/'+uid).remove().catch(()=>{});db.ref('whoami/'+uid).remove().catch(()=>{});
- acct=null;lsSet('kv-acct','');S=fresh();save();$('hint').classList.remove('gone');lastSig='';renderStore();renderPane(true);renderBuffs();stats();
+ acct=null;lsSet('kv-acct','');{const th=S.theme;S=fresh();S.theme=th}save();$('hint').classList.remove('gone');lastSig='';renderStore();renderPane(true);renderBuffs();stats();
  toast(kicked?'You were logged out':'Logged out','waving-hand');setTimeout(()=>showAuth('in'),500)}
 if(online){try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();db.ref('.info/serverTimeOffset').on('value',s=>{skew=s.val()||0});
  firebase.auth().onAuthStateChanged(u=>{if(u&&!uid){uid=u.uid;startOnline()}});
@@ -1064,10 +1117,11 @@ $('pane').addEventListener('keydown',e=>{if(e.target.id=='codeIn'&&e.key=='Enter
 addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('modal').hidden){if($('mF').children.length>1)$('modal').hidden=true}else if(!$('kacc').hidden)$('kacc').hidden=true;else if(!$('adm').hidden)$('adm').hidden=true});
 if(!S.name&&!online)setTimeout(()=>askName(false),900);
 
+function setTheme(t){S.theme=t=='roblox'?'roblox':'normal';const r=S.theme=='roblox';document.body.classList.toggle('rbx',r);const src=r?'img/kcoin-stud.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
 // ---------- start ----------
 {const away=Math.min((perk('offline')?24:8)*3600,Math.max(0,(Date.now()-(S.seen||Date.now()))/1000)),earned=cpsBase()*away*(perk('offline')?1:.5);
  if(away>=60&&earned>=1){S.coins+=earned;S.total+=earned;S.run+=earned;setTimeout(()=>toast('Welcome back! Your helpers made '+short(earned)+' coins','money-bag'),900)}}
-document.body.classList.toggle('still',S.still);
+document.body.classList.toggle('still',S.still);setTheme(S.theme);
 if(S.clicks>0)$('hint').classList.add('gone');
 renderStore();renderPane();renderBuffs();lastSig='';renderStoreSoft();
 if(G){G.from('.reveal-item',{y:22,opacity:0,duration:.6,stagger:.1,ease:'power2.out',clearProps:'transform,opacity'});
