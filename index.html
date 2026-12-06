@@ -467,7 +467,7 @@ const HELP=[
  {id:'dna',n:'Coin DNA Lab',ic:'dna',base:3.1e17,cps:1.5e11,q:'Coins are now alive. And they multiply.'},
  {id:'portal',n:'Fortune Portal',ic:'crystal-ball',base:7.1e18,cps:1.1e12,q:'Opens a door to a universe made of coins.'},
  {id:'inf',n:'Infinity Engine',ic:'infinity',base:1.2e20,cps:8.3e12,q:'Never stops. Never will. Coins forever.'}];
-const TIERS=[[1,'Pep Talk',10],[5,'Power Snacks',50],[25,'Turbo Mode',500],[50,'Mega Overtime',5000],[100,'Legendary Form',50000],[150,'Cosmic Form',5e6]];
+const TIERS=[[1,'Pep Talk',10],[5,'Power Snacks',50],[25,'Turbo Mode',500],[50,'Mega Overtime',5000],[100,'Legendary Form',50000],[150,'Cosmic Form',5e6],[200,'Mythic Form',5e8],[250,'Divine Form',5e10],[300,'Galactic Form',5e12],[400,'Infinity Form',5e15]];
 const UPS=[
  {id:'c1',n:'Strong Finger',ic:'index-pointing-up',d:'Clicking is twice as strong.',cost:100,k:'cm',v:2,need:s=>s.clicks>=1},
  {id:'c2',n:'Gamer Gloves',ic:'gloves',d:'Clicking is twice as strong.',cost:500,k:'cm',v:2,need:s=>s.clicks>=50},
@@ -488,6 +488,10 @@ const UPS=[
 const CLICK50='Thumbs Up|thumbs-up,Victory Hand|victory-hand,Clap Clap|clapping-hands,Raised Fist|raised-fist,Waving Hand|waving-hand,Love-You Tap|love-you-gesture,Writing Hand|writing-hand,Pinch Power|pinched-fingers,Crossed Fingers|crossed-fingers,Robo Arm|mechanical-arm,Boxing Glove|boxing-glove,Crossed Swords|crossed-swords,Ninja Dagger|dagger,Bow and Arrow|bow-and-arrow,Bullseye|bullseye,Hundred Points|hundred-points,Big Bang|collision,Firecracker|firecracker,Fireworks|fireworks,Magnet Hands|magnet,Full Battery|battery,Power Plug|electric-plug,Gaming Keyboard|keyboard,Gaming Laptop|laptop,Pro Controller|video-game,Lucky Dice|game-die,Hot Pepper|hot-pepper,Candy Rush|candy,Lollipop Lick|lollipop,Donut Break|doughnut,Popcorn Time|popcorn,Birthday Cake|birthday-cake,Ninja Training|ninja,Lion Heart|lion,Eagle Eye|eagle,Night Owl|owl,Octo-Clicker|octopus,Dolphin Flip|dolphin,Unicorn Magic|unicorn,Storm Cloud|cloud-with-lightning,Tornado Tap|tornado,Cyclone Spin|cyclone,Tidal Wave|water-wave,Shooting Star|shooting-star,Comet Strike|comet,Sun Power|sun,Rainbow Road|rainbow,UFO Abduction|flying-saucer,Satellite Link|satellite,Golden Ring|ring'.split(',').map(x=>x.split('|'));
 const CK=[['cm',2,'Clicking is twice as strong.','x2'],['cc',.01,'+1% critical click chance.','crit%'],['cp',.01,'Clicks also give 1% of coins per second.','%'],['cpw',3,'Critical clicks hit 3x harder.','crit'],['cx',.25,'Max click combo +0.25.','combo']];
 CLICK50.forEach(([n,ic],i)=>{const [k,v,d,b]=CK[i%5];const cost=Math.round(1000*Math.pow(2.6,i));UPS.push({id:'k'+i,n,ic,d,cost,k,v,b,click:1,need:s=>s.total>=cost/10&&s.clicks>=Math.min(5000,20*i)})});
+
+// 28 late-game upgrades: 20 helper boosts and 8 click boosts
+'Golden Age|sun,Star Forge|glowing-star,Coin Comet|comet,Rainbow Bridge|rainbow,Crystal Mine|gem-stone,Lucky Moai|moai,Dragon Hoard|dragon,Volcano Core|volcano,Royal Treasury|crown,Space Station|satellite,Moon Base|ringed-planet,Alien Tech|flying-saucer,Time Loop|hourglass-not-done,DNA Upgrade|dna,Atom Splitter|atom-symbol,Mega Magnet|magnet,Lightning Grid|high-voltage,Fortune Wheel|game-die,Cosmic Crown|rosette,Infinite Vault|infinity'.split(',').map(x=>x.split('|')).forEach(([n,ic],i)=>{const cost=1e15*Math.pow(60,i);UPS.push({id:'g'+i,n,ic,d:'All helpers make 2x more.',cost,k:'gm',v:2,b:'x2',need:s=>s.total>=cost/5})});
+'Mega Tap|raised-fist,Ultra Tap|boxing-glove,Hyper Tap|collision,Giga Tap|fireworks,Tera Tap|firecracker,Omega Tap|cyclone,God Tap|crossed-swords,kevltn Tap|kcoin'.split(',').map(x=>x.split('|')).forEach(([n,ic],i)=>{const cost=1e13*Math.pow(1000,i);UPS.push({id:'mc'+i,n,ic,d:'Clicking is 3x stronger.',cost,k:'cm',v:3,b:'x3',need:s=>s.total>=cost/5&&s.clicks>=500})});
 HELP.forEach(h=>TIERS.forEach(([o,nm,mul],t)=>UPS.push({id:h.id+'T'+t,n:h.n+': '+nm,ic:h.ic,d:h.n+' make twice as many coins.',cost:h.base*mul,k:'hm',h:h.id,v:2,need:s=>(s.own[h.id]||0)>=o})));
 
 const ACH=[];
@@ -501,7 +505,7 @@ HELP.slice(0,6).forEach(h=>A('h50_'+h.id,h.n+' army','Own 50 '+h.n+'.',h.ic,s=>(
 [[1,'Shiny!'],[10,'Star catcher'],[77,'Lucky number']].forEach(([v,n],i)=>A('g'+i,n,'Catch '+v+' golden stars.','glowing-star',s=>s.golds>=v));
 [[1,'Critical hit'],[100,'Crit machine']].forEach(([v,n],i)=>A('k'+i,n,'Land '+v+' critical clicks.','sparkles',s=>s.crits>=v));
 A('combo','On fire!','Reach a x3 click combo.','fire',s=>s.maxCombo>=3);
-[[5,'Shopper'],[20,'Big spender'],[50,'Shopaholic']].forEach(([v,n],i)=>A('u'+i,n,'Buy '+v+' upgrades.','shopping-cart',s=>Object.keys(s.ups).length>=v));
+[[5,'Shopper'],[20,'Big spender'],[50,'Shopaholic'],[100,'Upgrade addict'],[200,'Upgrade master'],[250,'Every upgrade ever']].forEach(([v,n],i)=>A('u'+i,n,'Buy '+v+' upgrades.','shopping-cart',s=>Object.keys(s.ups).length>=v));
 [[1,'Born again'],[5,'Reborn legend']].forEach(([v,n],i)=>A('r'+i,n,'Rebirth '+v+' time'+(v>1?'s':'')+'.','counterclockwise-arrows-button',s=>s.reb>=v));
 [[3,'Regular'],[7,'Every single day']].forEach(([v,n],i)=>A('d'+i,n,'Claim the daily gift '+v+' days in a row.','wrapped-gift',s=>s.streak>=v));
 [[10,'Click student'],[25,'Click pro'],[50,'Click god']].forEach(([v,n],i)=>A('ku'+i,n,'Buy '+v+' of the 50 click upgrades.','raised-fist',s=>UPS.filter(u=>u.click&&s.ups[u.id]).length>=v));
