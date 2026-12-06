@@ -84,6 +84,10 @@ body.still .rays,body.still .coin img,body.still .pool i,body.still .tick span,b
 .btn .i{display:inline-block;vertical-align:-3px;width:20px;height:20px}
 .panel{position:relative}
 .perkrow .btn{min-width:74px}
+body.party::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#b388ff,#ff4d6d);background-size:400% 400%;opacity:.45;mix-blend-mode:screen;animation:rainbow 6s linear infinite}
+@keyframes rainbow{to{background-position:400% 0}}
+body.party .panel{box-shadow:0 0 30px -4px oklch(80% 0.2 calc(var(--pt,0)*1deg))}
+.pane .row{gap:10px}.pane .row h3{font-size:17px}.pane .row .btn{padding:6px 12px}
 /* ---------- online layer ---------- */
 [hidden]{display:none!important}
 .admb{background:linear-gradient(oklch(70% 0.2 25),oklch(58% 0.2 15));border-color:transparent;color:#fff}
@@ -205,9 +209,9 @@ body.still .rays,body.still .coin img,body.still .pool i,body.still .tick span,b
 </header>
 
 <style>
-.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px max(2.5vw,12px) 26px;max-width:1560px;margin:0 auto;align-items:start}
+.wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:16px max(2.5vw,12px) 26px;max-width:1560px;margin:0 auto;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px -24px oklch(5% 0.05 285 / .9);backdrop-filter:blur(8px)}
-@media(max-width:1150px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage{grid-column:1/-1}}
+@media(max-width:1350px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info{grid-column:1/-1;order:3}.store{order:2}}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.store{order:2}.info{order:3}}
 </style>
 <main class="wrap">
@@ -512,6 +516,8 @@ A('r2','Eternal','Rebirth 25 times.','infinity',s=>s.reb>=25);
 A('perk1','Star shopper','Buy your first star perk.','star',s=>Object.keys(s.perks).length>=1);
 A('perkAll','Fully starred','Buy every star perk.','glowing-star',s=>PERKS.every(p=>s.perks[p.id]));
 A('ktokLuck','1 in 11,000','Find a Kevin Token by clicking the coin.','kcoin',s=>s.ktokFinds>=1);
+A('sec_tiktok','How do you know this???','Found the secret TikTok code.','exploding-head',s=>!!(s.secret&&s.secret.sec_tiktok));ACH[ACH.length-1].secret=1;
+A('sec_gio','Gio','You saved gio from gta 6.','video-game',s=>!!(s.secret&&s.secret.sec_gio));ACH[ACH.length-1].secret=1;
 A('xmas','Ho ho ho','Open a Christmas present.','christmas-tree',s=>s.gifts>=1);
 
 const QUESTS=[
@@ -556,7 +562,7 @@ const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
 const fresh=()=>({v:4,coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
- perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,cb:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
+ perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,cb:{},party:0,secret:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
  if(!o.v||o.v<4){// carry over the older kevltn saves
@@ -658,7 +664,7 @@ function renderPane(quiet){
  if(tab=='empire'){const rows=HELP.filter(x=>own(x.id));
   h=H('cityscape','Your Empire','Everything you own, working for you.')+(rows.length?rows.map(x=>`<div class="erow"><div><h3>${x.n}</h3><p class="num">${own(x.id)} owned · ${dec(helperRate(x)*own(x.id))}/s</p></div><div class="lot">${Array.from({length:Math.min(own(x.id),36)},()=>IMG(x.ic,26)).join('')}</div><div class="share" title="Share of your coins per second"><i style="width:${Math.round(helperRate(x)*own(x.id)/Math.max(cpsBase(),1e-9)*100)}%"></i></div></div>`).join(''):`<div class="empty">${IMG('man-construction-worker',72)}Buy a Noob Worker in the store to start your empire.</div>`)}
  else if(tab=='lb')h=H('1st-place-medal','Leaderboard',online?'Top 25 players around the world, by all-time coins.':'The leaderboard turns on once online mode is set up.')+lbHtml();
- else if(tab=='ach'){h=H('trophy','Trophies',`${achCount()} of ${ACH.length} unlocked · each gives +2% coins`)+`<div class="trophies">${ACH.map(a=>{const ok=S.ach[a.id];return `<div class="tro${ok?'':' lock'}" tabindex="0" aria-label="${ok?a.n+': '+a.d:'Locked trophy: '+a.d}" data-tip="<b>${ok?a.n:'???'}</b>${a.d}${ok?'<em>Unlocked!</em>':''}">${IMG(a.ic,40)}</div>`}).join('')}</div>`}
+ else if(tab=='ach'){h=H('trophy','Trophies',`${achCount()} of ${ACH.length} unlocked · each gives +2% coins`)+`<div class="trophies">${ACH.map(a=>{const ok=S.ach[a.id];return `<div class="tro${ok?'':' lock'}" tabindex="0" aria-label="${ok?a.n+': '+a.d:'Locked trophy: '+(a.secret?'secret':a.d)}" data-tip="<b>${ok?a.n:'???'}</b>${a.secret&&!ok?'A secret trophy. Find the code!':a.d}${ok?'<em>Unlocked!</em>':''}">${IMG(a.ic,40)}</div>`}).join('')}</div>`}
  else if(tab=='quest')h=H('scroll','Quests','Finish them for big coin rewards.')+QUESTS.map(q=>{const d=S.claimed[q.id],v=qv(q),ok=v>=q.need;return `<div class="row" data-q="${q.id}">${IMG(q.ic,44)}<div><h3>${q.n}</h3><p>Reward: <span class="num">${short(q.r)}</span> coins · <small class="num">${short(Math.min(v,q.need))} / ${short(q.need)}</small></p><div class="pbar"><i style="width:${Math.min(1,v/q.need)*100}%"></i></div></div>${d?'<button class="btn done" disabled>Done!</button>':`<button class="btn" data-claim="${q.id}" ${ok?'':'disabled'}>Claim</button>`}</div>`}).join('');
  else if(tab=='reb'){const st=starsFor();h=H('counterclockwise-arrows-button','Rebirth','Start over and earn Rebirth Stars. Each star gives +'+Math.round(starRate()*100)+'% coins forever.')+
   `<div class="rebox"><div class="num">${S.stars}<small>stars now (+${Math.round(S.stars*starRate()*100)}%)</small></div><span style="font:800 30px var(--game);color:var(--dim)">→</span><div class="num" style="color:var(--mint)">${S.stars+st}<small>after rebirth (+${Math.round((S.stars+st)*starRate()*100)}%)</small></div></div>
@@ -698,7 +704,8 @@ function stats(){
  const ready=S.lastDaily!=today();const d=$('daily');d.classList.toggle('ready',ready);$('dailyTxt').textContent=ready?'Daily gift!':'Day '+S.streak+' streak';
 }
 function renderBuffs(){const now=Date.now();S.buffs=S.buffs.filter(b=>b.end>now);
- $('buffs').innerHTML=(S.cb&&S.cb.end>now?`<span class="buff c">${IMG('index-pointing-up',24)}Code boost x${S.cb.m} <span class="num">${Math.ceil((S.cb.end-now)/1000)}s</span></span>`:'')+S.buffs.map(b=>`<span class="buff${b.k=='cfrenzy'?' c':''}">${IMG(b.k=='cfrenzy'?'computer-mouse':'fire',24)}${b.k=='cfrenzy'?'Click Frenzy x77':'Frenzy x7'} <span class="num">${Math.ceil((b.end-now)/1000)}s</span></span>`).join('')}
+ document.body.classList.toggle('party',(S.party||0)>now);
+ $('buffs').innerHTML=((S.party||0)>now?`<span class="buff" style="background:linear-gradient(90deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#b388ff)">${IMG('party-popper',24)}Rainbow party <span class="num">${Math.ceil((S.party-now)/1000)}s</span></span>`:'')+(S.cb&&S.cb.end>now?`<span class="buff c">${IMG('index-pointing-up',24)}Code boost x${S.cb.m} <span class="num">${Math.ceil((S.cb.end-now)/1000)}s</span></span>`:'')+S.buffs.map(b=>`<span class="buff${b.k=='cfrenzy'?' c':''}">${IMG(b.k=='cfrenzy'?'computer-mouse':'fire',24)}${b.k=='cfrenzy'?'Click Frenzy x77':'Frenzy x7'} <span class="num">${Math.ceil((b.end-now)/1000)}s</span></span>`).join('')}
 
 // ---------- achievements ----------
 function checkAch(){const fresh=[];for(const a of ACH){if(!S.ach[a.id]&&a.test(S)){S.ach[a.id]=Date.now();fresh.push(a)}}
@@ -841,6 +848,9 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
   case 'stars':S.stars+=Math.floor(a);t='You got '+Math.floor(a)+' rebirth stars!';ic='star';break;
   case 'ktoken':S.ktoken=a<0?9e15:Math.max(Date.now(),S.ktoken)+a*60000;kevinPopup(a);logEv('Got a Kevin Token ('+tokTxt(a)+')');break;
   case 'clickx':{const mi=Math.max(1,Math.min(1440,Number(m.min)||5)),x=Math.max(2,Math.min(100,a||2));S.cb={m:x,end:Math.max(Date.now(),S.cb&&S.cb.m==x?S.cb.end:0)+mi*60000};t='x'+x+' clicks for '+mi+' min!';ic='index-pointing-up';break}
+  case 'up1':{const u=UPMAP[m.u];if(!u)return;S.ups[u.id]=1;t='Free upgrade: '+u.n+'!';ic=u.ic;break}
+  case 'party':{const mi=Math.max(1,Math.min(1440,Number(m.min)||5)),x=Math.max(2,Math.min(100,a||2));S.party=Math.max(Date.now(),S.party||0)+mi*60000;S.cb={m:x,end:Math.max(Date.now(),S.cb&&S.cb.m==x?S.cb.end:0)+mi*60000};t='RAINBOW PARTY! x'+x+' clicks for '+mi+' min';ic='party-popper';break}
+  case 'trophy':{if(m.id!='sec_tiktok'&&m.id!='sec_gio')return;S.secret[m.id]=1;sfx('quest');break}
   case 'unktoken':S.ktoken=0;t='Your Kevin Token was taken away';ic='locked';break;
   case 'reset':{const n=S.name;S=fresh();S.name=n;t='An admin reset your game';ic='wastebasket';break}
   case 'notify':showModal('Message from '+String(m.by||'admin').slice(0,20),'<p>'+esc(String(m.msg||'').slice(0,200))+'</p>');logEv('Got a message');break;
@@ -871,7 +881,7 @@ function act(k){const id=sel,p=players[id];if(!p)return;const nm=String(p.name||
  else if(k=='reset')showModal('Reset '+nm+"'s save?",'<p>This wipes their coins, helpers and upgrades.</p>',[['Reset',()=>{sendTo(id,{k},'Reset '+nm)},'red'],['Cancel',()=>1,'ghost']]);
  else if(k=='admin'){if(role!='owner')return toast('Only the owner can give admin','locked');if(admins[id]==='owner')return toast(nm+' is an owner','crown');const on=!admins[id];
   db.ref('admins/'+id).set(on||null).then(()=>{const l=on?'Made '+nm+' an admin':'Removed admin from '+nm;toast(l,'key');logEv(l)},nope)}}
-const codeTxt=v=>v.k=='clickx'?'x'+v.a+' clicks for '+v.min+' min':v.k=='coins'?short(v.a)+' coins':v.k=='stars'?v.a+' stars':v.k=='ktoken'?'Kevin Token, '+tokTxt(v.a):'All upgrades';
+const codeTxt=v=>v.k=='up1'?'Free '+((UPMAP[v.u]||{}).n||'upgrade'):v.k=='party'?'Rainbow party + x'+v.a+' clicks for '+v.min+' min':v.k=='trophy'?'Secret trophy: '+((ACH.find(x=>x.id==v.id)||{}).n||'?'):v.k=='clickx'?'x'+v.a+' clicks for '+v.min+' min':v.k=='coins'?short(v.a)+' coins':v.k=='stars'?v.a+' stars':v.k=='ktoken'?'Kevin Token, '+tokTxt(v.a):'All upgrades';
 function gact(g){
  if(g=='ann'){const t=$('annIn').value.trim();if(!t)return toast('Type an announcement first','bell');db.ref('announce').set({text:t.slice(0,200),by:S.name||'kevltn',t:TS()}).then(()=>{$('annIn').value='';toast('Announcement sent to everyone','bell');logEv('Announced: '+t.slice(0,60))},nope)}
  else if(g=='boost'){const m=Math.min(32,+$('bMult').value),mi=Math.round(+$('bMin').value);if(!(mi>=1&&mi<=1440))return toast('Pick 1 to 1440 minutes','locked');db.ref('boost').set({mult:m,end:Date.now()+skew+mi*60000,by:S.name||'kevltn'}).then(()=>{db.ref('announce').set({text:'x'+m+' CLICK BOOST for '+mi+' min! Go go go!',by:S.name||'kevltn',t:TS()});toast('x'+m+' boost started','high-voltage');logEv('Started a x'+m+' boost');renderAdm()},nope)}
@@ -881,7 +891,8 @@ function gact(g){
  else if(g=='allmsg')ask('Message everyone','Everyone sees this as a popup.','text',t=>everyone({k:'notify',msg:t},'Messaged everyone'));
  else if(g=='mkcode'){const key=$('cName').value.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,20),k=$('cType').value,raw=$('cAmt').value.trim();
   if(key.length<3)return toast('Code name needs 3+ letters or numbers','locked');
-  if(k=='clickx'){const mm=raw.match(/(\d+)\D+(\d+)/);if(!mm)return toast('Type it like: 7x 5 (7x clicks for 5 min)','locked');
+  if(k.startsWith('up1:')||k.startsWith('trophy:')){const [kk,v]=k.split(':');return db.ref('codes/'+key).set(kk=='up1'?{k:'up1',u:v}:{k:'trophy',id:v}).then(()=>{toast('Code '+key+' is live','ticket');logEv('Made code '+key);renderAdm()},nope)}
+  if(k=='clickx'||k=='party'){const mm=raw.match(/(\d+)\D+(\d+)/);if(!mm)return toast('Type it like: 7x 5 (7x clicks for 5 min)','locked');
    return db.ref('codes/'+key).set({k,a:Math.min(100,+mm[1]),min:Math.min(1440,+mm[2])}).then(()=>{toast('Code '+key+' is live','ticket');logEv('Made code '+key);renderAdm()},nope)}
   let a=0;if(k=='ktoken')a=/^forever$/i.test(raw)?-1:Math.floor(+raw);else if(k!='ups')a=parseAmt(raw);
   if(!isFinite(a)||(k!='ups'&&!(a>0||(k=='ktoken'&&a==-1))))return toast(k=='ktoken'?'Type minutes or "forever"':'Type an amount like 5000 or 1M','locked');
@@ -898,7 +909,7 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
   B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('bell',22)}Announcement</h3><p class="sub">Pops up as a big banner for every player online, anywhere in the world.</p><textarea id="annIn" maxlength="200" placeholder="Type your announcement…"></textarea><div class="flexb"><button class="btn" data-g="ann">Send to everyone</button></div></section>
   <section><h3 class="asec">${IMG('high-voltage',22)}Global click boost</h3><p class="sub">${b>1?'Running now: x'+b+' for everyone.':'A countdown multiplier on everyone\'s clicks.'}</p><div class="flexb"><select id="bMult" aria-label="Multiplier">${Array.from({length:16},(_,i)=>`<option value="${(i+1)*2}">x${(i+1)*2}${i==15?' (best)':''}</option>`).join('')}</select><input id="bMin" type="number" inputmode="numeric" min="1" max="1440" value="5" aria-label="How many minutes" style="width:90px"><span style="align-self:center;color:#8d8e99">min</span><button class="btn" data-g="boost">Start</button><button class="btn ghost" data-g="unboost">Stop</button></div></section>
   <section><h3 class="asec">${IMG('wrapped-gift',22)}Everyone</h3><p class="sub">Sends to every player with a username.</p><div class="flexb"><button class="btn" data-g="allcoins">Give coins</button><button class="btn" data-g="alltok">Kevin Token</button><button class="btn ghost" data-g="allmsg">Message</button></div></section></div>`}
- else{B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('ticket',22)}Make a code</h3><p class="sub">Players type it in Options. Each player can use a code once.</p><div class="flexb"><input id="cName" maxlength="20" placeholder="CODE NAME" aria-label="Code name" style="flex:1"><select id="cType" aria-label="Reward"><option value="coins">Coins</option><option value="stars">Stars</option><option value="ktoken">Kevin Token (minutes)</option><option value="clickx">Click boost (e.g. 7x 5 min)</option><option value="ups">All upgrades</option></select><input id="cAmt" placeholder="Amount, e.g. 1M or 7x 5" aria-label="Amount" style="flex:1"><button class="btn" data-g="mkcode">Create</button></div></section>
+ else{B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('ticket',22)}Make a code</h3><p class="sub">Players type it in Options. Each player can use a code once.</p><div class="flexb"><input id="cName" maxlength="20" placeholder="CODE NAME" aria-label="Code name" style="flex:1"><select id="cType" aria-label="Reward"><option value="coins">Coins</option><option value="stars">Stars</option><option value="ktoken">Kevin Token (minutes)</option><option value="clickx">Click boost (e.g. 7x 5)</option><option value="party">Rainbow party + click boost (e.g. 9x 5)</option><option value="up1:m1">Free upgrade: Coin Crown</option><option value="trophy:sec_tiktok">Secret trophy: How do you know this???</option><option value="trophy:sec_gio">Secret trophy: Gio</option><option value="ups">All upgrades</option></select><input id="cAmt" placeholder="Amount, e.g. 1M or 7x 5" aria-label="Amount" style="flex:1"><button class="btn" data-g="mkcode">Create</button></div></section>
   <section><h3 class="asec">${IMG('scroll',22)}Live codes</h3>${Object.entries(codesList).map(([c,v])=>`<div class="arow"><b>${esc(c)}</b><span>${esc(codeTxt(v||{}))}</span><button class="btn red" data-delcode="${esc(c)}">Delete</button></div>`).join('')||'<p class="sub">No codes yet.</p>'}</section></div>`}}
 function startAdmin(){if(admOn)return;admOn=true;
  db.ref('players').on('value',s=>{players=s.val()||{};if(admTab=='players')renderAdm()},()=>{});
