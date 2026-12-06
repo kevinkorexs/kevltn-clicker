@@ -799,7 +799,7 @@ addEventListener('visibilitychange',save);
 
 // ---------- online: Firebase (usernames, leaderboard, codes, admin) ----------
 // Paste your Firebase web app config here (Firebase console > Project settings > Your apps > Web app).
-const FIREBASE_CONFIG={apiKey:'',authDomain:'',databaseURL:'',projectId:'',appId:''};
+const FIREBASE_CONFIG={apiKey:'AIzaSyCMz3hp4GydRD5shInTvNwlbynD58B4Z70',authDomain:'kevltn-clicker.firebaseapp.com',databaseURL:'https://kevltn-clicker-default-rtdb.firebaseio.com',projectId:'kevltn-clicker',storageBucket:'kevltn-clicker.firebasestorage.app',messagingSenderId:'938320378248',appId:'1:938320378248:web:2682b40e5ef2b7875ea23d'};
 const online=!!(window.firebase&&FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.databaseURL);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
