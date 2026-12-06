@@ -711,7 +711,7 @@ function renderPane(quiet){
   <button class="btn" id="doReb" style="width:100%;min-height:52px;font-size:20px" ${st<1?'disabled':''}>${st<1?'Earn 1M coins this run to rebirth':'Rebirth for '+st+' star'+(st>1?'s':'')}</button>`+starShop()}
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
  else h=H('gear','Options','Your game saves in this browser automatically.')+
-  `<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>
+  `${online?`<div class="row">${IMG('waving-hand',44)}<div><h3>Account</h3><p>${acct?'Logged in as '+esc(S.name):'Not logged in'}</p></div>${acct?'<button class="btn ghost" id="logout">Log out</button>':'<button class="btn" id="login">Log in</button>'}</div>`:`<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>`}
   <div class="row">${IMG('key',44)}<div><h3>Redeem a code</h3><p>${online?'Type a code and press Redeem.':'Codes work once online mode is set up.'}</p></div><span></span></div>
   <div class="flexb" style="margin:0 0 10px"><input id="codeIn" type="password" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
   <div class="row">${IMG(S.mute?'muted-speaker':'speaker-high-volume',44)}<div><h3>Sound effects</h3><p>Clicks, buys, crits and golden stars</p></div><button class="btn ghost" id="snd" aria-pressed="${!S.mute}">${S.mute?'Off':'On'}</button></div>
@@ -810,6 +810,8 @@ $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  else if(b.id=='doReb'){const st=starsFor();if(st<1)return;S.stars+=st;S.reb++;S.coins=0;S.run=0;S.own=perk('kit')?{noob:15,robot:5}:{};S.ups={};S.buffs=[];combo=1;toast('Reborn with '+st+' new star'+(st>1?'s':'')+'!','counterclockwise-arrows-button');renderStore();renderPane();renderBuffs();save();checkAch()}
  else if(b.id=='codeGo')redeem($('codeIn').value);
  else if(b.id=='rename')askName(true);
+ else if(b.id=='logout')logout();
+ else if(b.id=='login')showAuth('in');
  else if(b.id=='snd'){S.mute=!S.mute;renderPane();save();sfx('buy')}
  else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still);if(G)S.still?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
  else if(b.id=='longn'){S.longNum=!S.longNum;renderPane();save()}
@@ -876,9 +878,9 @@ function block(t,m,re){blocked=true;$('blkT').textContent=t;$('blkM').textConten
 function unblock(){if(!$('blkGo').hidden)return;blocked=false;$('block').hidden=true}
 function announce(a){$('annBy').textContent='Announcement from '+String(a.by||'kevltn').slice(0,20);$('annT').textContent=String(a.text).slice(0,200);const e=$('ann');e.hidden=false;sfx('quest');
  if(G)G.from(e,{y:-30,opacity:0,duration:.5,ease:'back.out(2)',clearProps:'transform,opacity'});clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,15000)}
-function logEv(ev){if(!db||!uid)return;db.ref('log').push({uid,name:S.name||'?',ev:String(ev).slice(0,80),t:TS()}).catch(()=>{})}
+function logEv(ev){if(!db||!uid)return;db.ref('log').push({uid,nk:acct||'',name:S.name||'?',ev:String(ev).slice(0,80),t:TS()}).catch(()=>{})}
 const cap=n=>Math.floor(Math.min(Number(n)||0,1e300));
-function push(){if(!db||!uid||!S.name)return;db.ref('players/'+uid).update({name:S.name,total:cap(S.total),coins:cap(S.coins),cps:cap(cps()),clicks:S.clicks,reb:S.reb,stars:S.stars,ktok:free(),seen:TS()}).catch(()=>{})}
+function push(){if(!db||!uid||!acct||!S.name)return;db.ref('players/'+acct).update({name:S.name,total:cap(S.total),coins:cap(S.coins),cps:cap(cps()),clicks:S.clicks,reb:S.reb,stars:S.stars,ktok:free(),seen:TS()}).catch(()=>{});db.ref('saves/'+acct).set(JSON.stringify(S)).catch(()=>{})}
 function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let t='',ic='wrapped-gift';
  switch(m.k){
   case 'coins':S.coins+=a;S.total+=a;S.run+=a;t='You got '+short(a)+' coins!';ic='money-bag';break;
@@ -891,7 +893,7 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
   case 'up1':{const u=UPMAP[m.u];if(!u)return;S.ups[u.id]=1;t='Free upgrade: '+u.n+'!';ic=u.ic;break}
   case 'party':{const mi=Math.max(1,Math.min(1440,Number(m.min)||5)),x=Math.max(2,Math.min(100,a||2));S.party=Math.max(Date.now(),S.party||0)+mi*60000;S.cb={m:x,end:Math.max(Date.now(),S.cb&&S.cb.m==x?S.cb.end:0)+mi*60000};t='RAINBOW PARTY! x'+x+' clicks for '+mi+' min';ic='party-popper';break}
   case 'trophy':{if(m.id!='sec_tiktok'&&m.id!='sec_gio')return;S.secret[m.id]=1;sfx('quest');break}
-  case 'rename':{const o=S.name;db.ref('players/'+uid).remove().catch(()=>{});if(o)db.ref('names/'+o.toLowerCase()).once('value').then(s=>{if(s.val()===uid)s.ref.remove()}).catch(()=>{});S.name='';save();toast('An admin reset your username. Pick a new one!','waving-hand');setTimeout(()=>askName(false),600);return}
+  case 'rename':{logout(true);return}
   case 'unktoken':S.ktoken=0;t='Your Kevin Token was taken away';ic='locked';break;
   case 'reset':{const n=S.name;S=fresh();S.name=n;t='An admin reset your game';ic='wastebasket';break}
   case 'notify':showModal('Message from '+String(m.by||'admin').slice(0,20),'<p>'+esc(String(m.msg||'').slice(0,200))+'</p>');logEv('Got a message');break;
@@ -901,8 +903,9 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
  lastSig='';renderStore();renderPane(true);renderBuffs();stats();save();checkAch()}
 
 // ----- admin -----
-const ROLE=id=>admins[id]==='owner'?'Owner':admins[id]?'Admin':'Player';
-const ACTS=[['coins','Give coins','money-bag'],['setcoins','Set coins','coin'],['stars','Give stars','star'],['ups','Give all upgrades','magic-wand'],['max','Max out everything','crown'],['ktoken','Give Kevin Token','kcoin'],['unktoken','Take Kevin Token','locked'],['notify','Notify','bell'],['kick','Kick','boxing-glove'],['ban','Ban / Unban','shield'],['reset','Reset save','wastebasket'],['rmplayer','Remove from leaderboard','locked'],['admin','Give / remove admin','key']];
+let roles={},pins={};
+const ROLE=id=>roles[id]==='owner'?'Owner':roles[id]?'Admin':'Player';
+const ACTS=[['coins','Give coins','money-bag'],['setcoins','Set coins','coin'],['stars','Give stars','star'],['ups','Give all upgrades','magic-wand'],['max','Max out everything','crown'],['ktoken','Give Kevin Token','kcoin'],['unktoken','Take Kevin Token','locked'],['notify','Notify','bell'],['kick','Kick','boxing-glove'],['ban','Ban / Unban','shield'],['reset','Reset save','wastebasket'],['pin','Change PIN','key'],['rmplayer','Delete account','locked'],['admin','Give / remove admin','key']];
 const nope=()=>toast('Not allowed','locked');
 function sendTo(id,m,label){return db.ref('inbox/'+id).push(Object.assign({by:S.name||'kevltn',t:TS()},m)).then(()=>{if(label){toast(label,'check-mark-button');logEv(label)}},nope)}
 function everyone(m,label){const ids=Object.keys(players);if(!ids.length)return toast('No players yet','locked');
@@ -920,9 +923,10 @@ function act(k){const id=sel,p=players[id];if(!p)return;const nm=String(p.name||
  else if(k=='kick')ask('Kick '+nm,'Reason (they see this):','text',t=>sendTo(id,{k,msg:t},'Kicked '+nm));
  else if(k=='ban'){const on=!bans[id];showModal((on?'Ban ':'Unban ')+nm+'?',on?'<p>They stay locked out of the game until you unban them.</p>':'<p>They can play again.</p>',[[on?'Ban':'Unban',()=>{db.ref('bans/'+id).set(on||null).then(()=>{toast((on?'Banned ':'Unbanned ')+nm,'shield');logEv((on?'Banned ':'Unbanned ')+nm)},nope)},on?'red':''],['Cancel',()=>1,'ghost']])}
  else if(k=='reset')showModal('Reset '+nm+"'s save?",'<p>This wipes their coins, helpers and upgrades.</p>',[['Reset',()=>{sendTo(id,{k},'Reset '+nm)},'red'],['Cancel',()=>1,'ghost']]);
- else if(k=='rmplayer')showModal('Remove '+nm+' from the leaderboard?','<p>Their name is freed up, and they have to pick a new one the next time they play.</p>',[['Remove',()=>{Promise.all([db.ref('players/'+id).remove(),db.ref('names/'+nm.toLowerCase()).once('value').then(s=>s.val()===id?s.ref.remove():0),db.ref('inbox/'+id).push({k:'rename',by:S.name||'kevltn',t:TS()})]).then(()=>{toast('Removed '+nm,'wastebasket');logEv('Removed '+nm+' from the leaderboard');sel=null;renderAdm()},nope)},'red'],['Cancel',()=>1,'ghost']]);
- else if(k=='admin'){if(role!='owner')return toast('Only the owner can give admin','locked');if(admins[id]==='owner')return toast(nm+' is an owner','crown');const on=!admins[id];
-  db.ref('admins/'+id).set(on||null).then(()=>{const l=on?'Made '+nm+' an admin':'Removed admin from '+nm;toast(l,'key');logEv(l)},nope)}}
+ else if(k=='pin')ask('New PIN for '+nm,'Type 4 numbers. Their other devices get logged out.','text',t=>{if(!/^[0-9]{4}$/.test(t))return toast('A PIN is exactly 4 numbers','locked');db.ref('pins/'+id).set(t).then(()=>{toast(nm+"'s PIN is now "+t,'key');logEv('Changed PIN for '+nm)},nope)});
+ else if(k=='rmplayer')showModal('Delete '+nm+"'s account?",'<p>Removes them from the leaderboard and deletes their cloud save. The name is freed up.</p>',[['Delete',()=>{const u={};['players','saves','pins','logins','inbox','bans'].concat(role=='owner'?['roles']:[]).forEach(n=>u[n+'/'+id]=null);db.ref().update(u).then(()=>{toast('Deleted '+nm,'wastebasket');logEv('Deleted account '+nm);sel=null;renderAdm()},nope)},'red'],['Cancel',()=>1,'ghost']]);
+ else if(k=='admin'){if(role!='owner')return toast('Only the owner can give admin','locked');if(roles[id]==='owner')return toast(nm+' is an owner','crown');const on=!roles[id];
+  db.ref('roles/'+id).set(on?'admin':null).then(()=>{const l=on?'Made '+nm+' an admin':'Removed admin from '+nm;toast(l,'key');logEv(l)},nope)}}
 const codeTxt=v=>v.k=='up1'?'Free '+((UPMAP[v.u]||{}).n||'upgrade'):v.k=='party'?'Rainbow party + x'+v.a+' clicks for '+v.min+' min':v.k=='trophy'?'Secret trophy: '+((ACH.find(x=>x.id==v.id)||{}).n||'?'):v.k=='clickx'?'x'+v.a+' clicks for '+v.min+' min':v.k=='coins'?short(v.a)+' coins':v.k=='stars'?v.a+' stars':v.k=='ktoken'?'Kevin Token, '+tokTxt(v.a):'All upgrades';
 function gact(g){
  if(g=='ann'){const t=$('annIn').value.trim();if(!t)return toast('Type an announcement first','bell');db.ref('announce').set({text:t.slice(0,200),by:S.name||'kevltn',t:TS()}).then(()=>{$('annIn').value='';toast('Announcement sent to everyone','bell');logEv('Announced: '+t.slice(0,60))},nope)}
@@ -943,9 +947,9 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
  if(admTab=='players'){const q=$('admSearch').value.trim().toLowerCase();
   const ids=Object.keys(players).filter(id=>!q||String(players[id].name||'').toLowerCase().includes(q)).sort((a,b)=>(isOn(players[b])-isOn(players[a]))||((players[b].seen||0)-(players[a].seen||0)));
   if(!players[sel])sel=ids[0]||null;const p=players[sel];
-  const left=p?`<div class="ahead">${av(p.name)}<div><b>${esc(p.name)}</b><span class="role r${ROLE(sel)}">${ROLE(sel)}</span>${bans[sel]?'<span class="role rBan">Banned</span>':''}<small>@${esc(sel.slice(0,8))} · ${isOn(p)?'<i class="ondot"></i> online':'seen '+ago(p.seen)}</small></div></div><div class="aacts">${ACTS.filter(a=>a[0]!='admin'||role=='owner').map(([k,t,ic])=>`<button data-act="${k}">${IMG(ic,22)}<span>${t}</span></button>`).join('')}</div>`:'<p class="sub">No players yet. Players show up here once they pick a username.</p>';
-  const mid=p?`<h3 class="asec">Stats</h3><div class="astats">${[['All-time coins',short(p.total||0)],['Coins now',short(p.coins||0)],['Per second',short(p.cps||0)],['Clicks',NF.format(p.clicks||0)],['Rebirths',p.reb||0],['Stars',p.stars||0],['Kevin Token',p.ktok?'Yes':'No'],['Role',ROLE(sel)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><h3 class="asec">Activity</h3><div class="alog">${logs.filter(l=>l.uid==sel).slice(0,30).map(l=>`<div><span>${esc(l.ev)}</span><small>${ago(l.t)}</small></div>`).join('')||'<p class="sub">Nothing yet.</p>'}</div>`:'';
-  const right=ids.map(id=>{const x=players[id];return `<button class="prow${id==sel?' sel':''}" data-pid="${esc(id)}">${av(x.name)}<span><b>${esc(x.name)}</b><small>@${esc(id.slice(0,8))}</small></span><span class="role r${ROLE(id)}">${ROLE(id)}</span>${isOn(x)?'<i class="ondot"></i>':'<span></span>'}</button>`}).join('');
+  const left=p?`<div class="ahead">${av(p.name)}<div><b>${esc(p.name)}</b><span class="role r${ROLE(sel)}">${ROLE(sel)}</span>${bans[sel]?'<span class="role rBan">Banned</span>':''}<small>PIN ${esc(pins[sel]||'?')} · ${isOn(p)?'<i class="ondot"></i> online':'seen '+ago(p.seen)}</small></div></div><div class="aacts">${ACTS.filter(a=>a[0]!='admin'||role=='owner').map(([k,t,ic])=>`<button data-act="${k}">${IMG(ic,22)}<span>${t}</span></button>`).join('')}</div>`:'<p class="sub">No players yet. Players show up here once they pick a username.</p>';
+  const mid=p?`<h3 class="asec">Stats</h3><div class="astats">${[['All-time coins',short(p.total||0)],['Coins now',short(p.coins||0)],['Per second',short(p.cps||0)],['Clicks',NF.format(p.clicks||0)],['Rebirths',p.reb||0],['Stars',p.stars||0],['Kevin Token',p.ktok?'Yes':'No'],['PIN',esc(pins[sel]||'?')]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><h3 class="asec">Activity</h3><div class="alog">${logs.filter(l=>l.nk==sel).slice(0,30).map(l=>`<div><span>${esc(l.ev)}</span><small>${ago(l.t)}</small></div>`).join('')||'<p class="sub">Nothing yet.</p>'}</div>`:'';
+  const right=ids.map(id=>{const x=players[id];return `<button class="prow${id==sel?' sel':''}" data-pid="${esc(id)}">${av(x.name)}<span><b>${esc(x.name)}</b><small>PIN ${esc(pins[id]||'?')}</small></span><span class="role r${ROLE(id)}">${ROLE(id)}</span>${isOn(x)?'<i class="ondot"></i>':'<span></span>'}</button>`}).join('');
   B.innerHTML=`<div class="apl"><div>${left}</div><div>${mid}</div><div><h3 class="asec">Players · ${ids.filter(i=>isOn(players[i])).length} online</h3><div class="alist">${right||'<p class="sub">No players yet.</p>'}</div></div></div>`}
  else if(admTab=='global'){const b=boostG&&boostG.end>Date.now()+skew?boostG.mult:1;
   B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('bell',22)}Announcement</h3><p class="sub">Pops up as a big banner for every player online, anywhere in the world.</p><textarea id="annIn" maxlength="200" placeholder="Type your announcement…"></textarea><div class="flexb"><button class="btn" data-g="ann">Send to everyone</button></div></section>
@@ -954,8 +958,10 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
  else{B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('ticket',22)}Make a code</h3><p class="sub">Players type it in Options. Each player can use a code once.</p><div class="flexb"><input id="cName" maxlength="20" placeholder="CODE NAME" aria-label="Code name" style="flex:1"><select id="cType" aria-label="Reward"><option value="coins">Coins</option><option value="stars">Stars</option><option value="ktoken">Kevin Token (minutes)</option><option value="clickx">Click boost (e.g. 7x 5)</option><option value="party">Rainbow party + click boost (e.g. 9x 5)</option><option value="up1:m1">Free upgrade: Coin Crown</option><option value="trophy:sec_tiktok">Secret trophy: How do you know this???</option><option value="trophy:sec_gio">Secret trophy: You saved gio from gta 6</option><option value="ups">All upgrades</option></select><input id="cAmt" placeholder="Amount, e.g. 1M or 7x 5" aria-label="Amount" style="flex:1"><button class="btn" data-g="mkcode">Create</button></div></section>
   <section><h3 class="asec">${IMG('scroll',22)}Live codes</h3>${Object.entries(codesList).map(([c,v])=>`<div class="arow"><b>${esc(c)}</b><span>${esc(codeTxt(v||{}))}</span><button class="btn red" data-delcode="${esc(c)}">Delete</button></div>`).join('')||'<p class="sub">No codes yet.</p>'}</section></div>`}}
 function startAdmin(){if(admOn)return;admOn=true;
- db.ref('players').on('value',s=>{players=s.val()||{};if(admTab=='players')renderAdm()},()=>{});
+ db.ref('players').on('value',s=>{const v=s.val()||{};players={};for(const k in v){if(/^[a-z0-9_]{3,16}$/.test(k))players[k]=v[k];else db.ref('players/'+k).remove().catch(()=>{})}if(admTab=='players')renderAdm()},()=>{});
  db.ref('admins').on('value',s=>{admins=s.val()||{};if(admTab=='players')renderAdm()},()=>{});
+ db.ref('roles').on('value',s=>{roles=s.val()||{};if(admTab=='players')renderAdm()},()=>{});
+ db.ref('pins').on('value',s=>{pins=s.val()||{};if(admTab=='players')renderAdm()},()=>{});
  db.ref('bans').on('value',s=>{bans=s.val()||{};if(admTab=='players')renderAdm()},()=>{});
  db.ref('log').orderByChild('t').limitToLast(100).on('value',s=>{logs=[];s.forEach(c=>{logs.push(c.val())});logs.reverse();if(admTab=='players')renderAdm()},()=>{});
  db.ref('codes').on('value',s=>{codesList=s.val()||{};if(admTab=='codes')renderAdm()},()=>{})}
@@ -963,29 +969,67 @@ function startAdmin(){if(admOn)return;admOn=true;
 // ----- leaderboard + codes -----
 function lbHtml(){if(!online)return `<div class="empty">${IMG('1st-place-medal',72)}Coming soon!</div>`;if(!lb.length)return `<div class="empty">${IMG('1st-place-medal',72)}Loading the leaderboard…</div>`;
  const MED=['1st-place-medal','military-medal','sports-medal'];
- return lb.map(([id,p],i)=>`<div class="lbrow${id==uid?' me':''}"><span class="rk">${i<3?IMG(MED[i],30):'#'+(i+1)}</span>${av(p.name)}<b>${esc(p.name)}${id==uid?' (you)':''}</b><span class="num">${short(p.total||0)}</span></div>`).join('')+(lb.some(x=>x[0]==uid)?'':`<p class="sub" style="margin-top:10px">You have ${short(S.total)} coins. Keep clicking to make the top 25!</p>`)}
+ return lb.map(([id,p],i)=>`<div class="lbrow${id==acct?' me':''}"><span class="rk">${i<3?IMG(MED[i],30):'#'+(i+1)}</span>${av(p.name)}<b>${esc(p.name)}${id==acct?' (you)':''}</b><span class="num">${short(p.total||0)}</span></div>`).join('')+(lb.some(x=>x[0]==acct)?'':`<p class="sub" style="margin-top:10px">You have ${short(S.total)} coins. Keep clicking to make the top 25!</p>`)}
 // built-in codes are stored only as hashes, so nobody can read them in the page source
 const BUILTIN={"d7f5a498b14eae42718542a0e54c8067e47ace9f37d623ea2e11a40cadf28dd7":{"k":"clickx","a":7,"min":5},"360f7661cedbdfc720a010ab295e3f7afb3ae89df5a3987df32b07a9ba3f47a4":{"k":"up1","u":"m1"},"c9b2f4b782381c4806427c4a04f70bfdb6e09e9b712cefdd27ac12c328bbdc2b":{"k":"party","a":9,"min":5},"28c8ca6c69607078aa49a865fd34b6c67fe3c77eff27e506f2720facbe52b63b":{"k":"coins","a":1000},"62049f114824927e30ca9c9b235493a9241e58b16af17943a33fc835a85f8f10":{"k":"trophy","id":"sec_tiktok"},"328c180af66287439f4c26337cabddd36414f880f0d968b1cb696866ee28bf1e":{"k":"trophy","id":"sec_gio"}};
 async function redeem(raw){const c=String(raw||'').trim();if(!c)return;
  try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kevltn:'+c.toUpperCase().replace(/\s/g,'')));const hx=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');const bc=BUILTIN[hx];
   if(bc){const k=hx.slice(0,12);if(S.used[k]){toast('You already used that code','locked');sfx('no');return}S.used[k]=1;$('codeIn').value='';logEv('Redeemed a secret code');applyMsg(Object.assign({by:'code'},bc));return}}catch(e){}
  if(!db||!uid){toast('Codes work once online mode is set up','locked');return}
- try{await db.ref('keys/'+uid).set(c);await db.ref('admins/'+uid).set('owner');$('codeIn').value='';toast('Owner mode unlocked!','crown');sfx('quest');logEv('Unlocked owner mode');return}catch(e){}
+ try{await db.ref('keys/'+uid).set(c);await db.ref('admins/'+uid).set('owner');if(acct)await db.ref('roles/'+acct).set('owner').catch(()=>{});$('codeIn').value='';toast('Owner mode unlocked!','crown');sfx('quest');logEv('Unlocked owner mode');return}catch(e){}
  const key=c.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,20);if(!key){toast('That code does not exist','locked');sfx('no');return}
  try{const used=await db.ref('redeemed/'+key+'/'+uid).get();if(used.exists()){toast('You already used that code','locked');sfx('no');return}
   const s=await db.ref('codes/'+key).get();if(!s.exists()){toast('That code does not exist','locked');sfx('no');return}
   await db.ref('redeemed/'+key+'/'+uid).set(true);$('codeIn').value='';logEv('Redeemed code '+key);applyMsg(Object.assign({by:'code'},s.val()))}catch(e){toast('Could not check that code. Try again.','locked')}}
 
 // ----- connect -----
+let devRole=null,accRole=null,accRefs=[];
+function setRole(){role=devRole==='owner'||accRole==='owner'?'owner':devRole||accRole?'admin':null;$('admBtn').hidden=!role;$('acBtn').hidden=!role;if(!role)setAC(0);if(role)startAdmin();else $('adm').hidden=true}
 function startOnline(){
- db.ref('admins/'+uid).on('value',s=>{const v=s.val();role=v==='owner'?'owner':v?'admin':null;$('admBtn').hidden=!role;$('acBtn').hidden=!role;if(!role)setAC(0);if(role)startAdmin();else $('adm').hidden=true});
- db.ref('bans/'+uid).on('value',s=>{if(s.val())block('You are banned','An admin banned you from kevltn Clicker.',false);else unblock()});
- db.ref('inbox/'+uid).on('child_added',s=>{const m=s.val();s.ref.remove().catch(()=>{});applyMsg(m)});
+ db.ref('admins/'+uid).on('value',s=>{const v=s.val();devRole=v==='owner'?'owner':v?'admin':null;if(devRole==='owner'&&acct)db.ref('roles/'+acct).set('owner').catch(()=>{});setRole()});
  db.ref('announce').on('value',s=>{const a=s.val();if(a&&a.text&&a.t>lastAnn&&Date.now()+skew-a.t<300000){lastAnn=a.t;lsSet('kv-ann',a.t);announce(a)}});
  db.ref('boost').on('value',s=>{const v=s.val();boostG=v&&v.end?{mult:Math.min(32,+v.mult||1),end:+v.end}:null;stats()});
- db.ref('players').orderByChild('total').limitToLast(25).on('value',s=>{lb=[];s.forEach(c=>{lb.push([c.key,c.val()])});lb.reverse();if(tab=='lb')renderPane(true)},()=>{});
- if(S.name)claimName(S.name).then(ok=>{if(ok){push();logEv('Joined')}else{toast('Someone already has the name '+S.name+'. Pick a new one!','locked');S.name='';save();askName(false)}});
- setInterval(push,20000)}
+ db.ref('players').orderByChild('total').limitToLast(25).on('value',s=>{lb=[];s.forEach(c=>{if(/^[a-z0-9_]{3,16}$/.test(c.key))lb.push([c.key,c.val()])});lb.reverse();if(tab=='lb')renderPane(true)},()=>{});
+ if(acct)db.ref('logins/'+acct+'/'+uid).once('value').then(s=>{if(s.exists())attachAcct(acct);else{acct=null;lsSet('kv-acct','');showAuth('in')}}).catch(()=>{acct=null;showAuth('in')});
+ else showAuth(S.name?'up':'in');
+ setInterval(push,20000);addEventListener('visibilitychange',()=>{if(document.hidden)push()})}
+// ----- accounts: username + 4-number PIN -----
+let acct=lsGet('kv-acct')||null;
+const nkOf=v=>String(v).toLowerCase();
+function attachAcct(nk){acct=nk;lsSet('kv-acct',nk);accRefs.forEach(r=>r.off());accRefs=[];
+ const L=(path,ev,fn)=>{const r=db.ref(path);r.on(ev,fn,()=>{});accRefs.push(r)};
+ db.ref('whoami/'+uid).set(nk).catch(()=>{});
+ L('roles/'+nk,'value',s=>{const v=s.val();accRole=v==='owner'?'owner':v?'admin':null;setRole()});
+ L('bans/'+nk,'value',s=>{if(s.val())block('You are banned','An admin banned you from kevltn Clicker.',false);else unblock()});
+ L('inbox/'+nk,'child_added',s=>{const m=s.val();s.ref.remove().catch(()=>{});applyMsg(m)});
+ L('logins/'+nk+'/'+uid,'value',s=>{if(!s.exists()&&acct===nk)logout(true)});
+ push();logEv('Logged in');if(tab=='set')renderPane(true)}
+function authBody(mode){return `<p class="sub">${mode=='up'?'Make an account so your coins are saved online and you can play on any device.':'Welcome back! Type your username and PIN.'}</p>
+ <input id="auName" maxlength="16" autocomplete="off" autocapitalize="off" placeholder="Username" value="${esc(S.name||'')}">
+ <input id="auPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4-number PIN">
+ ${mode=='up'?'<input id="auPin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Type the PIN again"><p class="sub" style="margin-top:8px">Pick a PIN you don\'t use anywhere else. The admin can see it to help if you forget.</p>':''}
+ <p class="sub" style="margin-top:10px">${mode=='up'?'Already have an account?':'New here?'} <button class="btn ghost" id="auSwitch" style="min-height:36px;padding:4px 12px">${mode=='up'?'Log in':'Sign up'}</button></p>`}
+function showAuth(mode){if(!db)return askName(false);
+ showModal(mode=='up'?'Sign up':'Log in',authBody(mode),[[mode=='up'?'Create account':'Log in',()=>{doAuth(mode);return false}]]);
+ setTimeout(()=>{const s=$('auSwitch');if(s)s.onclick=()=>showAuth(mode=='up'?'in':'up')},40)}
+async function doAuth(mode){const name=$('auName').value.trim(),pin=$('auPin').value.trim(),nk=nkOf(name);
+ if(!/^[A-Za-z0-9_]{3,16}$/.test(name))return toast('Username: 3 to 16 letters, numbers or _','locked');
+ if(!/^[0-9]{4}$/.test(pin))return toast('Your PIN is exactly 4 numbers','locked');
+ if(!uid)return toast('Still connecting. Try again in a second.','locked');
+ try{
+  if(mode=='up'){if($('auPin2').value.trim()!==pin)return toast('The two PINs don\'t match','locked');
+   if(role){const ex=await db.ref('pins/'+nk).once('value');if(ex.exists())return toast('That username is taken. Try another!','locked')}
+   try{await db.ref('pins/'+nk).set(pin)}catch(e){return toast('That username is taken. Try another!','locked')}
+   await db.ref('logins/'+nk+'/'+uid).set(pin);S.name=name;save();$('modal').hidden=true;attachAcct(nk);toast('Account made! Hi '+name+'!','waving-hand');sfx('quest')}
+  else{try{await db.ref('logins/'+nk+'/'+uid).set(pin)}catch(e){sfx('no');return toast('Wrong username or PIN','locked')}
+   const sv=await db.ref('saves/'+nk).once('value'),pl=await db.ref('players/'+nk+'/name').once('value');
+   if(sv.exists()){try{S=load(sv.val())}catch(e){}}
+   S.name=pl.val()||name;save();$('modal').hidden=true;lastSig='';renderStore();renderPane(true);renderBuffs();stats();attachAcct(nk);toast('Welcome back, '+S.name+'!','waving-hand');sfx('quest')}
+ }catch(e){toast('Something went wrong. Try again.','locked')}}
+function logout(kicked){const nk=acct;if(!nk)return;if(!kicked)push();accRefs.forEach(r=>r.off());accRefs=[];accRole=null;setRole();
+ db.ref('logins/'+nk+'/'+uid).remove().catch(()=>{});db.ref('whoami/'+uid).remove().catch(()=>{});
+ acct=null;lsSet('kv-acct','');S=fresh();save();$('hint').classList.remove('gone');lastSig='';renderStore();renderPane(true);renderBuffs();stats();
+ toast(kicked?'You were logged out':'Logged out','waving-hand');setTimeout(()=>showAuth('in'),500)}
 if(online){try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();db.ref('.info/serverTimeOffset').on('value',s=>{skew=s.val()||0});
  firebase.auth().onAuthStateChanged(u=>{if(u&&!uid){uid=u.uid;startOnline()}});
  firebase.auth().signInAnonymously().catch(e=>console.warn('kevltn online: sign-in failed',e))}catch(e){console.warn('kevltn online: setup failed',e);db=null}}
@@ -995,7 +1039,7 @@ setInterval(()=>{const m=boostG&&boostG.end>Date.now()+skew?boostG.mult:1,bb=$('
 // ----- PC extras: top players, your run, daily streak, live feed -----
 function renderFeed(){try{const f=$('xFeed');if(!f||!FEED.length)return;f.innerHTML=FEED.map(([t,ic,tm])=>`<div>${IMG(ic,22)}<b></b><small>${ago(tm-skew)}</small></div>`).join('');f.querySelectorAll('b').forEach((b,i)=>b.textContent=FEED[i][0])}catch(e){}}
 function renderExtras(){
- $('xTop').innerHTML=online&&lb.length?lb.slice(0,5).map(([id,p],i)=>`<div class="xrow"><span>#${i+1}</span>${av(p.name)}<b style="flex:1">${esc(p.name)}${id==uid?' (you)':''}</b><span class="num">${short(p.total||0)}</span></div>`).join(''):`<p class="sub">${online?'Loading the leaderboard…':'Leaderboard is offline.'}</p>`;
+ $('xTop').innerHTML=online&&lb.length?lb.slice(0,5).map(([id,p],i)=>`<div class="xrow"><span>#${i+1}</span>${av(p.name)}<b style="flex:1">${esc(p.name)}${id==acct?' (you)':''}</b><span class="num">${short(p.total||0)}</span></div>`).join(''):`<p class="sub">${online?'Loading the leaderboard…':'Leaderboard is offline.'}</p>`;
  $('xRun').innerHTML=[['Coins per second',dec(cps())],['Per click',dec(clickBase()*boostMult())],['Clicks',NF.format(S.clicks)],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars',NF.format(S.golds)],['Trophies',achCount()+' / '+ACH.length],['Upgrades',Object.keys(S.ups).length+' / '+UPS.length]].map(([a,b])=>`<div class="xrow"><span>${a}</span><b class="num">${b}</b></div>`).join('');
  const st=Math.min(S.streak,7),got=S.lastDaily==today();
  $('xDaily').innerHTML=`<div class="dots">${Array.from({length:7},(_,i)=>`<i class="${i<st?'on':''}">D${i+1}</i>`).join('')}</div><p class="sub">${got?'Gift claimed. Come back tomorrow for day '+(S.streak+1)+'!':'Your gift is ready! Tap Daily gift at the top.'}</p>`;
@@ -1018,7 +1062,7 @@ $('blkGo').addEventListener('click',()=>location.reload());
 $('kacc').addEventListener('click',()=>$('kacc').hidden=true);
 $('pane').addEventListener('keydown',e=>{if(e.target.id=='codeIn'&&e.key=='Enter'){e.preventDefault();redeem(e.target.value)}});
 addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('modal').hidden){if($('mF').children.length>1)$('modal').hidden=true}else if(!$('kacc').hidden)$('kacc').hidden=true;else if(!$('adm').hidden)$('adm').hidden=true});
-if(!S.name)setTimeout(()=>askName(false),900);
+if(!S.name&&!online)setTimeout(()=>askName(false),900);
 
 // ---------- start ----------
 {const away=Math.min((perk('offline')?24:8)*3600,Math.max(0,(Date.now()-(S.seen||Date.now()))/1000)),earned=cpsBase()*away*(perk('offline')?1:.5);
