@@ -84,6 +84,8 @@ body.still .rays,body.still .coin img,body.still .pool i,body.still .tick span,b
 .btn .i{display:inline-block;vertical-align:-3px;width:20px;height:20px}
 .panel{position:relative}
 .perkrow .btn{min-width:74px}
+.acb{position:relative;z-index:3;display:inline-flex;align-items:center;gap:8px;margin:8px auto 0;font-size:16px}
+.acb[aria-pressed=true]{background:linear-gradient(var(--gold),var(--gold-2));color:oklch(25% 0.07 70);box-shadow:0 4px 0 oklch(55% 0.14 60)}
 body.party::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#b388ff,#ff4d6d);background-size:400% 400%;opacity:.45;mix-blend-mode:screen;animation:rainbow 6s linear infinite}
 @keyframes rainbow{to{background-position:400% 0}}
 body.party .panel{box-shadow:0 0 30px -4px oklch(80% 0.2 calc(var(--pt,0)*1deg))}
@@ -286,6 +288,7 @@ body.party .panel{box-shadow:0 0 30px -4px oklch(80% 0.2 calc(var(--pt,0)*1deg))
   <div>
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
+    <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
     <div class="credit"><span>made by kevltn</span><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
@@ -718,12 +721,12 @@ function checkAch(){const fresh=[];for(const a of ACH){if(!S.ach[a.id]&&a.test(S
  if(fresh.length){if(tab=='ach')renderPane();renderStore()}}
 
 // ---------- clicking ----------
-function hit(x,y){if(blocked)return;
+function hit(x,y,auto){if(blocked)return;
  if(S.clicks==0)$('hint').classList.add('gone');
  const now=performance.now();combo=now-lastClick<650?Math.min(comboMax(),combo+.05):Math.max(1,combo-.5);lastClick=now;S.maxCombo=Math.max(S.maxCombo,+combo.toFixed(2));
  const crit=Math.random()<critChance(),v=perClick()*(crit?critPow():1);S.coins+=v;S.total+=v;S.run+=v;S.clicks++;if(crit)S.crits++;
- if(Math.random()<1/11000){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
- pop(x,y,(crit?'CRIT! +':'+')+short(v),crit);sfx(crit?'crit':'click');spray(x,y,crit?12:3+Math.round(combo));
+ if(!auto&&Math.random()<1/11000){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
+ pop(x,y,(crit?'CRIT! +':'+')+short(v),crit);if(!auto||Math.random()<.15)sfx(crit?'crit':'click');spray(x,y,crit?12:3+Math.round(combo));
  const c=$('coin');if(G){const r=c.getBoundingClientRect(),tx=(x-r.left)/r.width-.5,ty=(y-r.top)/r.height-.5;G.fromTo(c,{scale:crit?.84:.9,rotationY:tx*34,rotationX:-ty*34},{scale:1,rotationX:0,rotationY:0,duration:.55,ease:'elastic.out(1.1,.45)',overwrite:true});if(crit&&!S.still)G.fromTo('#stage',{x:-8},{x:0,duration:.45,ease:'elastic.out(1,.25)',overwrite:true})}else{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),80)}
  if(crit||S.clicks%10==0)ring(x,y,crit);
  stats()}
@@ -941,7 +944,7 @@ async function redeem(raw){const c=String(raw||'').trim();if(!c)return;
 
 // ----- connect -----
 function startOnline(){
- db.ref('admins/'+uid).on('value',s=>{const v=s.val();role=v==='owner'?'owner':v?'admin':null;$('admBtn').hidden=!role;if(role)startAdmin();else $('adm').hidden=true});
+ db.ref('admins/'+uid).on('value',s=>{const v=s.val();role=v==='owner'?'owner':v?'admin':null;$('admBtn').hidden=!role;$('acBtn').hidden=!role;if(!role)setAC(0);if(role)startAdmin();else $('adm').hidden=true});
  db.ref('bans/'+uid).on('value',s=>{if(s.val())block('You are banned','An admin banned you from kevltn Clicker.',false);else unblock()});
  db.ref('inbox/'+uid).on('child_added',s=>{const m=s.val();s.ref.remove().catch(()=>{});applyMsg(m)});
  db.ref('announce').on('value',s=>{const a=s.val();if(a&&a.text&&a.t>lastAnn&&Date.now()+skew-a.t<300000){lastAnn=a.t;lsSet('kv-ann',a.t);announce(a)}});
@@ -955,6 +958,11 @@ if(online){try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();db
 setInterval(()=>{const m=boostG&&boostG.end>Date.now()+skew?boostG.mult:1,bb=$('boostBar');bb.hidden=m<=1;if(m>1){const s=Math.max(0,Math.ceil((boostG.end-Date.now()-skew)/1000));$('boostX').textContent='x'+m;$('boostT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
  const f=free();$('ktokBar').hidden=!f;if(f){const s=Math.ceil((S.ktoken-Date.now())/1000);$('ktokT').textContent=S.ktoken>8e15?'forever':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
  else if(S.ktoken){S.ktoken=0;toast('Your Kevin Token ran out','kcoin');lastSig='';renderStore();save()}},1000);
+// admin-only auto clicker: Off, Slow (2/s), Normal (8/s), Fastest (25/s)
+const AC_SP=[0,2,8,25],AC_NM=['Off','Slow','Normal','Fastest'];let acLvl=0,acT=null;
+function setAC(l){acLvl=l;clearInterval(acT);acT=null;$('acTxt').textContent='Auto clicker: '+AC_NM[l];$('acBtn').setAttribute('aria-pressed',String(l>0));
+ if(l)acT=setInterval(()=>{if(document.hidden||!role)return;const r=$('coin').getBoundingClientRect();hit(r.left+r.width*(.3+Math.random()*.4),r.top+r.height*(.3+Math.random()*.4),true)},1000/AC_SP[l])}
+$('acBtn').addEventListener('click',()=>{setAC((acLvl+1)%4);toast('Auto clicker: '+AC_NM[acLvl],'robot')});
 $('admBtn').addEventListener('click',()=>{$('adm').hidden=false;renderAdm()});
 $('admX').addEventListener('click',()=>$('adm').hidden=true);
 document.querySelector('.admtabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;admTab=b.dataset.at;renderAdm()});
