@@ -865,7 +865,10 @@ function ask(title,label,type,cb){showModal(title,'<p class="sub">'+esc(label)+'
  [['Send',()=>{const raw=$('askIn').value;if(type=='num'){const n=parseAmt(raw);if(!(n>=0)||!isFinite(n)){toast('Type a number like 5000 or 2.5M','locked');return false}cb(n)}else{if(!raw.trim())return false;cb(raw.trim().slice(0,200))}}],['Cancel',()=>1,'ghost']])}
 function askName(change){showModal(change?'Change your username':'Welcome! Pick a username','<p class="sub">This name shows on the leaderboard.</p><input id="nameIn" maxlength="16" autocomplete="off" placeholder="3 to 16 letters or numbers" value="'+esc(S.name)+'">',
  [['Save',()=>{const v=$('nameIn').value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){toast('Use 3 to 16 letters, numbers or _','locked');return false}
-  const first=!S.name;S.name=v;save();if(db&&uid){push();logEv(first?'Joined':'Changed name to '+v)}if(tab=='set'||tab=='lb')renderPane(true);toast('Hi '+v+'!','waving-hand')}]].concat(change?[['Cancel',()=>1,'ghost']]:[]))}
+  const old=S.name,first=!old,done=()=>{S.name=v;save();$('modal').hidden=true;if(db&&uid){push();logEv(first?'Joined':'Changed name to '+v)}if(tab=='set'||tab=='lb')renderPane(true);toast('Hi '+v+'!','waving-hand')};
+  if(!db||!uid||(old&&old.toLowerCase()==v.toLowerCase())){done();return false}
+  claimName(v).then(ok=>{if(!ok){toast('That name is taken. Try another!','locked');sfx('no');return}if(old)db.ref('names/'+old.toLowerCase()).once('value').then(s=>{if(s.val()===uid)s.ref.remove()}).catch(()=>{});done()});return false}]].concat(change?[['Cancel',()=>1,'ghost']]:[]))}
+function claimName(v){return db.ref('names/'+v.toLowerCase()).transaction(cur=>cur===null||cur===uid?uid:undefined).then(r=>!!(r.committed&&r.snapshot.val()===uid)).catch(()=>true)}
 function kevinPopup(a){const k=$('kacc');$('kaccSub').textContent=a<0?'Everything is FREE forever':'Everything is FREE for '+tokTxt(a);k.hidden=false;sfx('gold');setTimeout(()=>sfx('quest'),260);
  if(G){const cp={clearProps:'transform,opacity'};G.timeline().from('#kacc .kbig',{scale:1.5,opacity:0,duration:.5,ease:'power3.out',...cp}).from('#kacc .kstreak.l',{x:'-100%',duration:.35,ease:'power2.out',...cp},'<.1').from('#kacc .kstreak.r',{x:'100%',duration:.35,ease:'power2.out',clearProps:'opacity'},'<').from('#kacc .kemb',{scale:0,rotation:-200,duration:.7,ease:'back.out(1.8)',...cp},'<').from('#kacc .kwrap',{scale:.3,y:60,opacity:0,duration:.75,ease:'elastic.out(1,.55)',...cp},'<.1')}
  clearTimeout(k._t);k._t=setTimeout(()=>k.hidden=true,5500)}
@@ -888,6 +891,7 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
   case 'up1':{const u=UPMAP[m.u];if(!u)return;S.ups[u.id]=1;t='Free upgrade: '+u.n+'!';ic=u.ic;break}
   case 'party':{const mi=Math.max(1,Math.min(1440,Number(m.min)||5)),x=Math.max(2,Math.min(100,a||2));S.party=Math.max(Date.now(),S.party||0)+mi*60000;S.cb={m:x,end:Math.max(Date.now(),S.cb&&S.cb.m==x?S.cb.end:0)+mi*60000};t='RAINBOW PARTY! x'+x+' clicks for '+mi+' min';ic='party-popper';break}
   case 'trophy':{if(m.id!='sec_tiktok'&&m.id!='sec_gio')return;S.secret[m.id]=1;sfx('quest');break}
+  case 'rename':{const o=S.name;db.ref('players/'+uid).remove().catch(()=>{});if(o)db.ref('names/'+o.toLowerCase()).once('value').then(s=>{if(s.val()===uid)s.ref.remove()}).catch(()=>{});S.name='';save();toast('An admin reset your username. Pick a new one!','waving-hand');setTimeout(()=>askName(false),600);return}
   case 'unktoken':S.ktoken=0;t='Your Kevin Token was taken away';ic='locked';break;
   case 'reset':{const n=S.name;S=fresh();S.name=n;t='An admin reset your game';ic='wastebasket';break}
   case 'notify':showModal('Message from '+String(m.by||'admin').slice(0,20),'<p>'+esc(String(m.msg||'').slice(0,200))+'</p>');logEv('Got a message');break;
@@ -898,7 +902,7 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
 
 // ----- admin -----
 const ROLE=id=>admins[id]==='owner'?'Owner':admins[id]?'Admin':'Player';
-const ACTS=[['coins','Give coins','money-bag'],['setcoins','Set coins','coin'],['stars','Give stars','star'],['ups','Give all upgrades','magic-wand'],['max','Max out everything','crown'],['ktoken','Give Kevin Token','kcoin'],['unktoken','Take Kevin Token','locked'],['notify','Notify','bell'],['kick','Kick','boxing-glove'],['ban','Ban / Unban','shield'],['reset','Reset save','wastebasket'],['admin','Give / remove admin','key']];
+const ACTS=[['coins','Give coins','money-bag'],['setcoins','Set coins','coin'],['stars','Give stars','star'],['ups','Give all upgrades','magic-wand'],['max','Max out everything','crown'],['ktoken','Give Kevin Token','kcoin'],['unktoken','Take Kevin Token','locked'],['notify','Notify','bell'],['kick','Kick','boxing-glove'],['ban','Ban / Unban','shield'],['reset','Reset save','wastebasket'],['rmplayer','Remove from leaderboard','locked'],['admin','Give / remove admin','key']];
 const nope=()=>toast('Not allowed','locked');
 function sendTo(id,m,label){return db.ref('inbox/'+id).push(Object.assign({by:S.name||'kevltn',t:TS()},m)).then(()=>{if(label){toast(label,'check-mark-button');logEv(label)}},nope)}
 function everyone(m,label){const ids=Object.keys(players);if(!ids.length)return toast('No players yet','locked');
@@ -916,6 +920,7 @@ function act(k){const id=sel,p=players[id];if(!p)return;const nm=String(p.name||
  else if(k=='kick')ask('Kick '+nm,'Reason (they see this):','text',t=>sendTo(id,{k,msg:t},'Kicked '+nm));
  else if(k=='ban'){const on=!bans[id];showModal((on?'Ban ':'Unban ')+nm+'?',on?'<p>They stay locked out of the game until you unban them.</p>':'<p>They can play again.</p>',[[on?'Ban':'Unban',()=>{db.ref('bans/'+id).set(on||null).then(()=>{toast((on?'Banned ':'Unbanned ')+nm,'shield');logEv((on?'Banned ':'Unbanned ')+nm)},nope)},on?'red':''],['Cancel',()=>1,'ghost']])}
  else if(k=='reset')showModal('Reset '+nm+"'s save?",'<p>This wipes their coins, helpers and upgrades.</p>',[['Reset',()=>{sendTo(id,{k},'Reset '+nm)},'red'],['Cancel',()=>1,'ghost']]);
+ else if(k=='rmplayer')showModal('Remove '+nm+' from the leaderboard?','<p>Their name is freed up, and they have to pick a new one the next time they play.</p>',[['Remove',()=>{Promise.all([db.ref('players/'+id).remove(),db.ref('names/'+nm.toLowerCase()).once('value').then(s=>s.val()===id?s.ref.remove():0),db.ref('inbox/'+id).push({k:'rename',by:S.name||'kevltn',t:TS()})]).then(()=>{toast('Removed '+nm,'wastebasket');logEv('Removed '+nm+' from the leaderboard');sel=null;renderAdm()},nope)},'red'],['Cancel',()=>1,'ghost']]);
  else if(k=='admin'){if(role!='owner')return toast('Only the owner can give admin','locked');if(admins[id]==='owner')return toast(nm+' is an owner','crown');const on=!admins[id];
   db.ref('admins/'+id).set(on||null).then(()=>{const l=on?'Made '+nm+' an admin':'Removed admin from '+nm;toast(l,'key');logEv(l)},nope)}}
 const codeTxt=v=>v.k=='up1'?'Free '+((UPMAP[v.u]||{}).n||'upgrade'):v.k=='party'?'Rainbow party + x'+v.a+' clicks for '+v.min+' min':v.k=='trophy'?'Secret trophy: '+((ACH.find(x=>x.id==v.id)||{}).n||'?'):v.k=='clickx'?'x'+v.a+' clicks for '+v.min+' min':v.k=='coins'?short(v.a)+' coins':v.k=='stars'?v.a+' stars':v.k=='ktoken'?'Kevin Token, '+tokTxt(v.a):'All upgrades';
@@ -979,7 +984,7 @@ function startOnline(){
  db.ref('announce').on('value',s=>{const a=s.val();if(a&&a.text&&a.t>lastAnn&&Date.now()+skew-a.t<300000){lastAnn=a.t;lsSet('kv-ann',a.t);announce(a)}});
  db.ref('boost').on('value',s=>{const v=s.val();boostG=v&&v.end?{mult:Math.min(32,+v.mult||1),end:+v.end}:null;stats()});
  db.ref('players').orderByChild('total').limitToLast(25).on('value',s=>{lb=[];s.forEach(c=>{lb.push([c.key,c.val()])});lb.reverse();if(tab=='lb')renderPane(true)},()=>{});
- if(S.name){push();logEv('Joined')}
+ if(S.name)claimName(S.name).then(ok=>{if(ok){push();logEv('Joined')}else{toast('Someone already has the name '+S.name+'. Pick a new one!','locked');S.name='';save();askName(false)}});
  setInterval(push,20000)}
 if(online){try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();db.ref('.info/serverTimeOffset').on('value',s=>{skew=s.val()||0});
  firebase.auth().onAuthStateChanged(u=>{if(u&&!uid){uid=u.uid;startOnline()}});
