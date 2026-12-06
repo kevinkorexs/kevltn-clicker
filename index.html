@@ -567,7 +567,7 @@ const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
 const fresh=()=>({v:4,coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
- perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,cb:{},party:0,secret:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
+ perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,cb:{},used:{},party:0,secret:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
  if(!o.v||o.v<4){// carry over the older kevltn saves
@@ -927,7 +927,11 @@ function startAdmin(){if(admOn)return;admOn=true;
 function lbHtml(){if(!online)return `<div class="empty">${IMG('1st-place-medal',72)}Coming soon!</div>`;if(!lb.length)return `<div class="empty">${IMG('1st-place-medal',72)}Loading the leaderboard…</div>`;
  const MED=['1st-place-medal','military-medal','sports-medal'];
  return lb.map(([id,p],i)=>`<div class="lbrow${id==uid?' me':''}"><span class="rk">${i<3?IMG(MED[i],30):'#'+(i+1)}</span>${av(p.name)}<b>${esc(p.name)}${id==uid?' (you)':''}</b><span class="num">${short(p.total||0)}</span></div>`).join('')+(lb.some(x=>x[0]==uid)?'':`<p class="sub" style="margin-top:10px">You have ${short(S.total)} coins. Keep clicking to make the top 25!</p>`)}
+// built-in codes are stored only as hashes, so nobody can read them in the page source
+const BUILTIN={"d7f5a498b14eae42718542a0e54c8067e47ace9f37d623ea2e11a40cadf28dd7":{"k":"clickx","a":7,"min":5},"360f7661cedbdfc720a010ab295e3f7afb3ae89df5a3987df32b07a9ba3f47a4":{"k":"up1","u":"m1"},"c9b2f4b782381c4806427c4a04f70bfdb6e09e9b712cefdd27ac12c328bbdc2b":{"k":"party","a":9,"min":5},"28c8ca6c69607078aa49a865fd34b6c67fe3c77eff27e506f2720facbe52b63b":{"k":"coins","a":1000},"62049f114824927e30ca9c9b235493a9241e58b16af17943a33fc835a85f8f10":{"k":"trophy","id":"sec_tiktok"},"328c180af66287439f4c26337cabddd36414f880f0d968b1cb696866ee28bf1e":{"k":"trophy","id":"sec_gio"}};
 async function redeem(raw){const c=String(raw||'').trim();if(!c)return;
+ try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kevltn:'+c.toUpperCase().replace(/\s/g,'')));const hx=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');const bc=BUILTIN[hx];
+  if(bc){const k=hx.slice(0,12);if(S.used[k]){toast('You already used that code','locked');sfx('no');return}S.used[k]=1;$('codeIn').value='';logEv('Redeemed a secret code');applyMsg(Object.assign({by:'code'},bc));return}}catch(e){}
  if(!db||!uid){toast('Codes work once online mode is set up','locked');return}
  try{await db.ref('keys/'+uid).set(c);await db.ref('admins/'+uid).set('owner');$('codeIn').value='';toast('Owner mode unlocked!','crown');sfx('quest');logEv('Unlocked owner mode');return}catch(e){}
  const key=c.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,20);if(!key){toast('That code does not exist','locked');sfx('no');return}
