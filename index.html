@@ -84,6 +84,27 @@ body.still .rays,body.still .coin img,body.still .pool i,body.still .tick span,b
 .btn .i{display:inline-block;vertical-align:-3px;width:20px;height:20px}
 .panel{position:relative}
 .perkrow .btn{min-width:74px}
+.stage{grid-row:span 2}
+.extras{grid-column:2/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-self:start}
+@media(max-width:1350px){.stage{grid-row:auto}.extras{grid-column:1/-1;order:4}}
+@media(max-width:760px){.extras{grid-template-columns:minmax(0,1fr)}}
+.xcard{padding:16px}
+.xcard h3{display:flex;gap:8px;align-items:center;font-size:19px;margin-bottom:10px}
+.xcard h3 img{width:26px;height:26px}
+.xrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.xrow span{color:var(--dim)}
+.xrow .aav{width:28px;height:28px;font-size:14px}
+.xrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}
+.dots i{height:46px;border-radius:10px;background:oklch(27% 0.09 285 / .7);display:grid;place-items:center;font:800 13px var(--game);font-style:normal;color:var(--mute)}
+.dots i.on{background:linear-gradient(var(--gold),var(--gold-2));color:oklch(25% 0.07 70)}
+.feed div{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:14px;color:var(--dim)}
+.feed div b{color:var(--ink);font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed img{width:22px;height:22px}
+.floaters{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.floaters img{position:absolute;bottom:-60px;height:auto;opacity:.45;animation:floatup 20s linear infinite;filter:drop-shadow(0 0 10px oklch(87% 0.17 88 / .5))}
+@keyframes floatup{to{transform:translateY(-120vh) rotate(360deg)}}
+body.still .floaters{display:none}
 .acb{position:relative;z-index:3;display:inline-flex;align-items:center;gap:8px;margin:8px auto 0;font-size:16px}
 .acb[aria-pressed=true]{background:linear-gradient(var(--gold),var(--gold-2));color:oklch(25% 0.07 70);box-shadow:0 4px 0 oklch(55% 0.14 60)}
 body.party::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#b388ff,#ff4d6d);background-size:400% 400%;opacity:.45;mix-blend-mode:screen;animation:rainbow 6s linear infinite}
@@ -408,7 +429,14 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
   <div class="sec"><span>Helpers</span><span>earn coins every second</span></div>
   <div id="blds"></div>
 </aside>
+<section class="extras" aria-label="More">
+  <div class="xcard panel"><h3><img src="img/1st-place-medal.webp" alt="" width="26" height="26">Top players</h3><div id="xTop"></div></div>
+  <div class="xcard panel"><h3><img src="img/bar-chart.webp" alt="" width="26" height="26">Your run</h3><div id="xRun"></div></div>
+  <div class="xcard panel"><h3><img src="img/wrapped-gift.webp" alt="" width="26" height="26">Daily streak</h3><div id="xDaily"></div></div>
+  <div class="xcard panel"><h3><img src="img/newspaper.webp" alt="" width="26" height="26">Live feed</h3><div class="feed" id="xFeed"><p class="sub">Your coins, buys and trophies show up here.</p></div></div>
+</section>
 </main>
+<div class="floaters" aria-hidden="true"><img src="img/kcoin.webp" alt="" width="34" height="34" style="left:21%;animation-delay:-12s;animation-duration:26s;width:23px"><img src="img/coin.webp" alt="" width="34" height="34" style="left:70%;animation-delay:-3s;animation-duration:21s;width:40px"><img src="img/coin.webp" alt="" width="34" height="34" style="left:66%;animation-delay:-6s;animation-duration:16s;width:24px"><img src="img/gem-stone.webp" alt="" width="34" height="34" style="left:55%;animation-delay:-2s;animation-duration:19s;width:24px"><img src="img/glowing-star.webp" alt="" width="34" height="34" style="left:56%;animation-delay:-1s;animation-duration:25s;width:25px"><img src="img/coin.webp" alt="" width="34" height="34" style="left:82%;animation-delay:-18s;animation-duration:16s;width:40px"><img src="img/glowing-star.webp" alt="" width="34" height="34" style="left:52%;animation-delay:-1s;animation-duration:19s;width:23px"><img src="img/glowing-star.webp" alt="" width="34" height="34" style="left:19%;animation-delay:-9s;animation-duration:22s;width:26px"><img src="img/glowing-star.webp" alt="" width="34" height="34" style="left:17%;animation-delay:-18s;animation-duration:20s;width:39px"><img src="img/coin.webp" alt="" width="34" height="34" style="left:15%;animation-delay:-18s;animation-duration:25s;width:28px"><img src="img/kcoin.webp" alt="" width="34" height="34" style="left:14%;animation-delay:-17s;animation-duration:27s;width:24px"><img src="img/glowing-star.webp" alt="" width="34" height="34" style="left:9%;animation-delay:-6s;animation-duration:23s;width:39px"></div>
 
 <style>
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--night);font:800 17px var(--game);padding:10px 20px;border-radius:99px;box-shadow:0 10px 30px -8px #000;transition:transform .25s;z-index:45;white-space:nowrap;display:flex;align-items:center;gap:8px}
@@ -625,7 +653,8 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 
 // ---------- feedback ----------
-function toast(t,ic){const e=$('toast');e.innerHTML=(ic?IMG(ic,24):'')+'<span></span>';e.lastChild.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2000)}
+const FEED=[];
+function toast(t,ic){FEED.unshift([t,ic||'sparkles',Date.now()]);FEED.length=Math.min(FEED.length,7);renderFeed();const e=$('toast');e.innerHTML=(ic?IMG(ic,24):'')+'<span></span>';e.lastChild.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2000)}
 function note(a,more){const box=$('notes');while(box.children.length>=3)box.firstChild.remove();const n=document.createElement('div');n.className='note';n.innerHTML=IMG(a.ic,48)+'<div><small>'+(more?more+' trophies unlocked! +'+more*2+'% coins':'Trophy unlocked! +2% coins')+'</small><b></b></div>';n.querySelector('b').textContent=more?a.n+' and '+(more-1)+' more':a.n;box.appendChild(n);sfx('quest');
  setTimeout(()=>{n.classList.add('out');setTimeout(()=>n.remove(),300)},3500)}
 let AC=null;
@@ -958,6 +987,15 @@ if(online){try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();db
 setInterval(()=>{const m=boostG&&boostG.end>Date.now()+skew?boostG.mult:1,bb=$('boostBar');bb.hidden=m<=1;if(m>1){const s=Math.max(0,Math.ceil((boostG.end-Date.now()-skew)/1000));$('boostX').textContent='x'+m;$('boostT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
  const f=free();$('ktokBar').hidden=!f;if(f){const s=Math.ceil((S.ktoken-Date.now())/1000);$('ktokT').textContent=S.ktoken>8e15?'forever':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
  else if(S.ktoken){S.ktoken=0;toast('Your Kevin Token ran out','kcoin');lastSig='';renderStore();save()}},1000);
+// ----- PC extras: top players, your run, daily streak, live feed -----
+function renderFeed(){try{const f=$('xFeed');if(!f||!FEED.length)return;f.innerHTML=FEED.map(([t,ic,tm])=>`<div>${IMG(ic,22)}<b></b><small>${ago(tm-skew)}</small></div>`).join('');f.querySelectorAll('b').forEach((b,i)=>b.textContent=FEED[i][0])}catch(e){}}
+function renderExtras(){
+ $('xTop').innerHTML=online&&lb.length?lb.slice(0,5).map(([id,p],i)=>`<div class="xrow"><span>#${i+1}</span>${av(p.name)}<b style="flex:1">${esc(p.name)}${id==uid?' (you)':''}</b><span class="num">${short(p.total||0)}</span></div>`).join(''):`<p class="sub">${online?'Loading the leaderboard…':'Leaderboard is offline.'}</p>`;
+ $('xRun').innerHTML=[['Coins per second',dec(cps())],['Per click',dec(clickBase()*boostMult())],['Clicks',NF.format(S.clicks)],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars',NF.format(S.golds)],['Trophies',achCount()+' / '+ACH.length],['Upgrades',Object.keys(S.ups).length+' / '+UPS.length]].map(([a,b])=>`<div class="xrow"><span>${a}</span><b class="num">${b}</b></div>`).join('');
+ const st=Math.min(S.streak,7),got=S.lastDaily==today();
+ $('xDaily').innerHTML=`<div class="dots">${Array.from({length:7},(_,i)=>`<i class="${i<st?'on':''}">D${i+1}</i>`).join('')}</div><p class="sub">${got?'Gift claimed. Come back tomorrow for day '+(S.streak+1)+'!':'Your gift is ready! Tap Daily gift at the top.'}</p>`;
+ renderFeed()}
+renderExtras();setInterval(renderExtras,2000);
 // admin-only auto clicker: Off, Slow (2/s), Normal (8/s), Fastest (25/s)
 const AC_SP=[0,2,8,25],AC_NM=['Off','Slow','Normal','Fastest'];let acLvl=0,acT=null;
 function setAC(l){acLvl=l;clearInterval(acT);acT=null;$('acTxt').textContent='Auto clicker: '+AC_NM[l];$('acBtn').setAttribute('aria-pressed',String(l>0));
