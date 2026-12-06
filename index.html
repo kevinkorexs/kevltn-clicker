@@ -676,7 +676,7 @@ function renderPane(quiet){
  else h=H('gear','Options','Your game saves in this browser automatically.')+
   `<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>
   <div class="row">${IMG('key',44)}<div><h3>Redeem a code</h3><p>${online?'Type a code and press Redeem.':'Codes work once online mode is set up.'}</p></div><span></span></div>
-  <div class="flexb" style="margin:0 0 10px"><input id="codeIn" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
+  <div class="flexb" style="margin:0 0 10px"><input id="codeIn" type="password" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
   <div class="row">${IMG(S.mute?'muted-speaker':'speaker-high-volume',44)}<div><h3>Sound effects</h3><p>Clicks, buys, crits and golden stars</p></div><button class="btn ghost" id="snd" aria-pressed="${!S.mute}">${S.mute?'Off':'On'}</button></div>
   <div class="row">${IMG('sparkles',44)}<div><h3>Background motion</h3><p>Spinning light, coin pool and the ticker</p></div><button class="btn ghost" id="motion" aria-pressed="${!S.still}">${S.still?'Off':'On'}</button></div>
   <div class="row">${IMG('chart-increasing',44)}<div><h3>Long numbers</h3><p>Show "1.5 million" instead of "1.5M"</p></div><button class="btn ghost" id="longn" aria-pressed="${S.longNum}">${S.longNum?'On':'Off'}</button></div>
