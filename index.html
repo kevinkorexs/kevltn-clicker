@@ -641,6 +641,33 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
 .abchip .i{width:20px;height:20px}
 .abchip[aria-pressed=true]{border-color:#ff2d55;background:#3a0f18;color:#fff;box-shadow:0 0 12px #ff2d5555}
 .abchip .ondot{margin-left:2px}
+
+/* ---------- Liquid Glass theme (Apple-style glass, Apple system font, bloom wallpaper) ---------- */
+body.glass{--night:#123a7a;--panel:rgba(18,40,90,.30);--line:rgba(255,255,255,.22);--ink:#fff;--dim:rgba(236,243,255,.82);--mute:rgba(220,232,255,.66);
+ --game:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;background:#9fb9d3}
+body.glass,body.glass :is(h1,h2,h3,h4,p,span,b,small,button,input,select,textarea,div,a,i,label,strong,em){font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.01em}
+body.glass h1,body.glass h2,body.glass h3{font-weight:700}
+body.glass::before{background:url(img/bloom.webp) center/cover no-repeat,#9fb9d3}
+body.glass .floaters{display:none}
+body.glass .panel,body.glass .top,body.glass .mdock{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 42%,rgba(255,255,255,.12)),rgba(16,38,88,.38);
+ backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);border:1px solid rgba(255,255,255,.38);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 28px rgba(255,255,255,.08),0 24px 50px -22px rgba(5,25,70,.55);text-shadow:0 1px 2px rgba(0,20,60,.35)}
+body.glass .panel{border-radius:30px}
+body.glass .top{border-width:0 0 1px;border-radius:0}
+body.glass :is(.row,.erow,.bld,.chip,.tick,.tabs,.song,.xnow,.qbar,.dots i,.tro,.rebox div,.buff){background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+body.glass :is(.bld,.song):hover{background:rgba(255,255,255,.2)}
+body.glass .tabs{border-radius:20px}
+body.glass .tab[aria-pressed=true]{background:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 14px -6px rgba(0,20,60,.5);color:#fff}
+body.glass .tab{color:rgba(240,246,255,.85)}
+body.glass .btn{border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(225,236,255,.85));color:#0a3a8c;box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px rgba(0,30,90,.5);text-shadow:none}
+body.glass .btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+body.glass .btn.red{background:linear-gradient(180deg,#ff6b6b,#e5383b);color:#fff}
+body.glass .daily{border-radius:99px;background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.14));backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.55);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 24px -10px rgba(0,30,90,.6);rotate:0deg;text-shadow:0 1px 2px rgba(0,20,60,.4)}
+body.glass .qbar i{background:linear-gradient(90deg,#fff,#cfe3ff)}
+body.glass .xrow,body.glass .qrow{border-color:rgba(255,255,255,.18)}
+body.glass .toast{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);color:#0a2a66}
+body.glass .wrap :is(input,textarea){background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+body.glass .wrap :is(input,textarea)::placeholder{color:rgba(235,242,255,.7)}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -905,7 +932,7 @@ function renderPane(quiet){
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
  else h=H('gear','Options','Your game saves in this browser automatically.')+
   `${online?`<div class="row">${IMG('waving-hand',44)}<div><h3>Account</h3><p>${acct?'Logged in as '+esc(S.name):'Not logged in'}</p></div>${acct?'<button class="btn ghost" id="logout">Log out</button>':'<button class="btn" id="login">Log in</button>'}</div>`:`<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>`}
-  <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':'Normal: night sky and gold'}</p></div><button class="btn ghost" id="theme">${S.theme=='roblox'?'Roblox':'Normal'}</button></div>
+  <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':S.theme=='glass'?'Liquid Glass: frosted glass, Apple font, blue bloom':'Normal: night sky and gold'}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${[['normal','Normal'],['roblox','Roblox'],['glass','Glass']].map(([k,n])=>`<button class="btn${S.theme==k?'':' ghost'}" data-theme="${k}" aria-pressed="${S.theme==k}">${n}</button>`).join('')}</div></div>
   <div class="row">${IMG('key',44)}<div><h3>Redeem a code</h3><p>${online?'Type a code and press Redeem.':'Codes work once online mode is set up.'}</p></div><span></span></div>
   <div class="flexb" style="margin:0 0 10px"><input id="codeIn" type="password" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
   <div class="row">${IMG(S.mute?'muted-speaker':'speaker-high-volume',44)}<div><h3>Sound effects</h3><p>Clicks, buys, crits and golden stars</p></div><button class="btn ghost" id="snd" aria-pressed="${!S.mute}">${S.mute?'Off':'On'}</button></div>
@@ -1006,7 +1033,7 @@ $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  else if(b.id=='codeGo')redeem($('codeIn').value);
  else if(b.id=='rename')askName(true);
  else if(b.id=='logout')logout();
- else if(b.id=='theme'){setTheme(S.theme=='roblox'?'normal':'roblox');save();renderPane(true);toast(S.theme=='roblox'?'Roblox theme on!':'Normal theme on','video-game')}
+ else if(b.dataset.theme){setTheme(b.dataset.theme);save();renderPane(true);toast({roblox:'Roblox theme on!',glass:'Liquid Glass theme on!',normal:'Normal theme on'}[S.theme],'video-game')}
  else if(b.id=='login')showAuth('in');
  else if(b.id=='snd'){S.mute=!S.mute;renderPane();save();sfx('buy')}
  else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still);if(G)S.still?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
@@ -1382,7 +1409,7 @@ $('pane').addEventListener('keydown',e=>{if(e.target.id=='codeIn'&&e.key=='Enter
 addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('modal').hidden){if($('mF').children.length>1)$('modal').hidden=true}else if(!$('kacc').hidden)$('kacc').hidden=true;else if(!$('adm').hidden)$('adm').hidden=true});
 if(!S.name&&!online)setTimeout(()=>askName(false),900);
 
-function setTheme(t){S.theme=t=='roblox'?'roblox':'normal';const r=S.theme=='roblox';document.body.classList.toggle('rbx',r);const src=r?'img/kcoin-rbx.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
+function setTheme(t){S.theme=t=='roblox'||t=='glass'?t:'normal';const r=S.theme=='roblox';document.body.classList.toggle('rbx',r);document.body.classList.toggle('glass',S.theme=='glass');const src=r?'img/kcoin-rbx.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
 // ---------- start ----------
 {const away=Math.min((perk('offline')?24:8)*3600,Math.max(0,(Date.now()-(S.seen||Date.now()))/1000)),earned=cpsBase()*away*(perk('offline')?1:.5);
  if(away>=60&&earned>=1){S.coins+=earned;S.total+=earned;S.run+=earned;setTimeout(()=>toast('Welcome back! Your helpers made '+short(earned)+' coins','money-bag'),900)}}
