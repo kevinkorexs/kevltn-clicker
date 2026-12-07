@@ -473,7 +473,7 @@ body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT)</span></div>
+    <div class="credit"><span>made by kevltn</span><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -821,6 +821,16 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 @keyframes tmpulse{to{transform:scale(1.06)}}
 body.abon .scrtimer{top:132px}
 @media(max-width:560px){.scrtimer{top:62px}}
+
+.brpic{display:grid;place-items:center;width:var(--s);height:var(--s);flex:none}
+.brpic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.brpic .i{width:var(--s);height:var(--s)}
+.brcard .brpic{--s:64px!important;width:64px;height:64px}
+.brgrid.sm .brcard .brpic{width:48px;height:48px}
+.brgrid.sm .brcard .brpic img,.brgrid.sm .brcard .brpic .i{width:48px;height:48px}
+.brcard.lock .brpic img{filter:brightness(0) opacity(.6)}
+.brres .brpic{width:96px;height:96px}.brres .brpic img{filter:drop-shadow(0 0 16px var(--rc))}
+.brcell .brpic{width:64px;height:64px}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1334,6 +1344,19 @@ const mkKey=(base,col,traits)=>base+(col?'@'+col:'')+[...new Set(traits)].sort()
 const gmOf=key=>{const b=bOf(key);return b?b.r.flat*mOf(key)/BRMAP.garama.r.flat:0};
 const gmTxt=v=>v<=0?'0':v>=1?short(Math.round(v*100)/100):v>=.01?v.toFixed(2):'1/'+short(Math.round(1/v));
 const DCOST={c:1e3,u:3e3,r:2e4,e:5e5,l:1e7,m:5e8,g:5e10,s:5e12,o:5e15};
+
+// ----- brainrot pictures from the Steal a Brainrot wiki (used with permission from SpyderSammy), looked up by name and cached -----
+const BRPICX=new Set(['Brr Brr Patapim','Frulli Frulla','Tictac Sahur','Spooky Spooky Sahur','Spooketti Tualetti','Kevin Token']);
+let brImg={};try{brImg=JSON.parse(lsGet('kv-brimg2')||'{}')}catch(e){}
+const brQ=new Set();let brQT=null;
+function brPic(b,sz){const n=b.n.replace(/’/g,"'"),u=brImg[n];if(u===undefined&&!BRPICX.has(n)){brQ.add(n);clearTimeout(brQT);brQT=setTimeout(brFetch,120)}
+ return `<span class="brpic" data-brp="${esc(n)}" style="--s:${sz}px">${u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:IMG(b.ic,sz)}</span>`}
+async function brFetch(){const all=[...brQ];brQ.clear();for(let i=0;i<all.length;i+=50){const ch=all.slice(i,i+50);
+ try{const j=await (await fetch('https://stealabrainrot.fandom.com/api.php?origin=*&action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=160&titles='+encodeURIComponent(ch.join('|')))).json(),q=j.query||{},map={};
+  (q.normalized||[]).forEach(x=>map[x.from]=x.to);(q.redirects||[]).forEach(x=>{for(const k in map)if(map[k]===x.from)map[k]=x.to;map[x.from]=x.to});const byT={};Object.values(q.pages||{}).forEach(pg=>byT[pg.title]=pg.thumbnail?pg.thumbnail.source:'');
+  for(const n of ch){let t=map[n]||n;t=map[t]||t;brImg[n]=byT[t]||'';const u=brImg[n];if(u)document.querySelectorAll('[data-brp]').forEach(e=>{if(e.dataset.brp===n)e.innerHTML=`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`})}
+ }catch(e){ch.forEach(n=>delete brImg[n]);return}}
+ lsSet('kv-brimg2',JSON.stringify(brImg))}
 const brN=id=>S.brs&&S.brs[id]||0;
 const brHas=id=>Object.keys(S.brs||{}).some(k=>(k==id||k.startsWith(id+'@'))&&S.brs[k]>0);
 const brAll=()=>Object.entries(S.brs||{}).filter(([id,n])=>bOf(id)&&n>0);
@@ -1348,10 +1371,10 @@ function openCrate(cid,obj){const c=obj||CRATES.find(x=>x.id==cid);if(!c)return;
  if(!free())S.coins-=c.price;const got=rollCrate(c,true);brAdd(got.id,1);save();push();stats();
  const e=document.createElement('div');e.className='brroll';e.innerHTML=`<div class="brrbox"><small>${esc(c.n)}</small><div class="brreel"><div class="brstrip"></div></div><div class="brres" hidden></div><button class="btn" hidden>Nice!</button></div>`;document.body.appendChild(e);
  const strip=e.querySelector('.brstrip'),seq=[];for(let i=0;i<28;i++)seq.push(rollCrate(c));seq.push(got);for(let i=0;i<5;i++)seq.push(rollCrate(c));
- strip.innerHTML=seq.map(b=>`<div class="brcell" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,54)}</div>`).join('');
+ strip.innerHTML=seq.map(b=>`<div class="brcell" data-r="${b.r.k}" style="--rc:${b.r.col}">${brPic(b,54)}</div>`).join('');
  requestAnimationFrame(()=>{strip.style.transform=`translateX(calc(-${(seq.length-6)*96}px + 50% - 45px))`});
  let tk=0;const ti=setInterval(()=>{if(++tk<22)sfx('click');else clearInterval(ti)},110);
- setTimeout(()=>{const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',got.r.col);r.innerHTML=`${IMG(got.ic,70)}<b>${esc(got.n)}</b><span>${got.r.n}</span><em>+${short(got.r.flat)}/s · +${Math.round(got.r.pct*100)}% coins</em>`;
+ setTimeout(()=>{const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',got.r.col);r.innerHTML=`${brPic(got,70)}<b>${esc(got.n)}</b><span>${got.r.n}</span><em>+${short(got.r.flat)}/s · +${Math.round(got.r.pct*100)}% coins</em>`;
   const bt=e.querySelector('button');bt.hidden=false;bt.onclick=()=>e.remove();if(got.r.i>=3){sfx('gold');setTimeout(()=>sfx('quest'),200);burst&&burst()}else sfx('buy');
   logEv('Unboxed '+got.n+' ('+got.r.n+')');if(tab=='br')renderPane(true)},2600)}
 
@@ -1381,7 +1404,7 @@ function colorDice(key){const b=bOf(key);if(!b||brN(key)<1)return;const cost=DCO
  const e=document.createElement('div');e.className='brroll';e.innerHTML=`<div class="brrbox"><small>Color Dice · ${esc(b.n)}</small><div class="cdie"></div><div class="brres" hidden></div><button class="btn" hidden>Nice!</button></div>`;document.body.appendChild(e);
  const d=e.querySelector('.cdie');let n=0;const iv=setInterval(()=>{d.style.setProperty('--dc',COLS[n++%COLS.length].col);if(n%2)sfx('click')},85);
  setTimeout(()=>{clearInterval(iv);d.style.setProperty('--dc',col.col);d.classList.add('land');const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',col.col);
-  r.innerHTML=`${IMG(b.ic,70)}<b>${esc(col.n)} ${esc(b.n)}</b><span>${col.n} · ${col.m}× coins</span><em>+${short(b.r.flat*col.m)}/s · +${Math.round(b.r.pct*col.m*100)}% coins</em>`;
+  r.innerHTML=`${brPic(b,70)}<b>${esc(col.n)} ${esc(b.n)}</b><span>${col.n} · ${col.m}× coins</span><em>+${short(b.r.flat*col.m)}/s · +${Math.round(b.r.pct*col.m*100)}% coins</em>`;
   const bt=e.querySelector('button');bt.hidden=false;bt.onclick=()=>e.remove();if(col.m>=4){sfx('gold');setTimeout(()=>sfx('quest'),200);burst()}else sfx('buy');
   logEv('Rolled '+col.n+' on '+b.n);if(tab=='br')renderPane(true)},1700)}
 function sellBr(id){const b=bOf(id);if(!b||brN(id)<1)return;const pr=b.r.sell*mOf(id);brAdd(id,-1);S.coins+=pr;S.total+=pr;S.run+=pr;save();push();stats();toast('Sold '+bName(id)+' for '+short(pr),'money-bag');sfx('buy');renderPane(true)}
@@ -1406,9 +1429,9 @@ function brPane(){const own=brAll().sort((a,b)=>(bOf(b[0]).r.i-bOf(a[0]).r.i)||(
  ${luckyHtml()}
  <h3 class="brh">Crates</h3><div class="crates">${CRATES.map(c=>`<button class="crate" data-crate="${c.id}"${S.coins<c.price&&!free()?' data-poor="1"':''}>${IMG(c.ic,46)}<b>${c.n}</b><span class="num">${free()?'FREE':short(c.price)}</span><small>${Object.entries(c.odds).map(([k,w])=>`<i style="color:${RMAP[k].col==='#111'?'#e5e7eb':RMAP[k].col}">${RMAP[k].n} ${w}%</i>`).join('')}</small></button>`).join('')}</div>
  <div class="brhrow"><h3 class="brh">Your collection</h3>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button>`:''}</div>
- ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=bOf(id),c=cOf(id),m=mOf(id);return `<div class="brcard${c?' col':''}" data-r="${b.r.k}"${c?` data-c="${c.k}"`:''} style="--rc:${b.r.col};--cc:${c?c.col:'transparent'}">${c?`<span class="cbadge">${c.n} ${m}×</span>`:''}${IMG(b.ic,52)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span>${tOf(id).length?`<div class="tchips">${tOf(id).map(t=>`<span title="${esc(t.n)} ${t.m}×">${IMG(t.ic,16)}${esc(t.n)}</span>`).join('')}</div>`:''}<small>+${short(b.r.flat*m)}/s · +${Math.round(b.r.pct*m*100)}%</small><em class="gm" title="Worth in Garama and Madundung">≈ ${gmTxt(gmOf(id))} G&M</em><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${esc(id)}">Sell ${short(b.r.sell*m)}</button></div><button class="btn cdbtn" data-cdice="${esc(id)}">${IMG('game-die',18)}${c?'Reroll':'Color'} · ${short(DCOST[b.r.k])}</button></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
+ ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=bOf(id),c=cOf(id),m=mOf(id);return `<div class="brcard${c?' col':''}" data-r="${b.r.k}"${c?` data-c="${c.k}"`:''} style="--rc:${b.r.col};--cc:${c?c.col:'transparent'}">${c?`<span class="cbadge">${c.n} ${m}×</span>`:''}${brPic(b,52)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span>${tOf(id).length?`<div class="tchips">${tOf(id).map(t=>`<span title="${esc(t.n)} ${t.m}×">${IMG(t.ic,16)}${esc(t.n)}</span>`).join('')}</div>`:''}<small>+${short(b.r.flat*m)}/s · +${Math.round(b.r.pct*m*100)}%</small><em class="gm" title="Worth in Garama and Madundung">≈ ${gmTxt(gmOf(id))} G&M</em><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${esc(id)}">Sell ${short(b.r.sell*m)}</button></div><button class="btn cdbtn" data-cdice="${esc(id)}">${IMG('game-die',18)}${c?'Reroll':'Color'} · ${short(DCOST[b.r.k])}</button></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
  <h3 class="brh">Color Dice</h3><p class="sub" style="margin:-4px 0 6px">G&M = Garama and Madundung. Every brainrot shows what it's worth in Garamas, so you can compare trades.</p><p class="sub" style="margin:0 0 6px">Tap <b>Color</b> on a brainrot to roll a color on it. Colors multiply its coins:</p><div class="colist">${COLS.map(c=>`<span style="--cc:${c.col}" data-c="${c.k}"><i></i>${c.n} <b>${c.m}×</b> <small>${Math.round(c.w/COLS.reduce((a,b)=>a+b.w,0)*100)}%</small></span>`).join('')}</div>
- <h3 class="brh">All brainrots</h3><p class="sub" style="margin:-4px 0 8px">Found ${BRS.filter(b=>brHas(b.id)).length} of ${BRS.length}. Secrets only show here once you find them (${BRS.filter(b=>b.r.k=='s'&&!brHas(b.id)).length} secrets left).</p><div class="brgrid sm">${BRS.filter(b=>b.r.k!='s'||brHas(b.id)).map(b=>`<div class="brcard${brHas(b.id)?'':' lock'}" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,40)}<b>${brHas(b.id)?esc(b.n):'???'}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
+ <h3 class="brh">All brainrots</h3><p class="sub" style="margin:-4px 0 8px">Found ${BRS.filter(b=>brHas(b.id)).length} of ${BRS.length}. Secrets only show here once you find them (${BRS.filter(b=>b.r.k=='s'&&!brHas(b.id)).length} secrets left).</p><div class="brgrid sm">${BRS.filter(b=>b.r.k!='s'||brHas(b.id)).map(b=>`<div class="brcard${brHas(b.id)?'':' lock'}" data-r="${b.r.k}" style="--rc:${b.r.col}">${brPic(b,40)}<b>${brHas(b.id)?esc(b.n):'???'}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
 
 // ----- trading brainrots (escrow: your side is held until they answer) -----
 let trOut={};try{trOut=JSON.parse(lsGet('kv-trout')||'{}')}catch(e){}
@@ -1422,7 +1445,7 @@ function watchTrade(id){const o=trOut[id];if(!o||o.from!==acct)return;const r=db
 function openTrade(){if(!db||!acct)return toast('Log in first to trade','locked');const others=lb.filter(([id])=>id!=acct);if(!others.length)return toast('No other players yet','locked');
  const give={},want={};let to=others[0][0];
  const theirs=()=>{const p=(lb.find(x=>x[0]==to)||[])[1]||{};return Object.entries(p.brs||{}).filter(([id,n])=>bOf(id)&&n>0)};
- const pick=(list,sel,side)=>list.length?list.map(([id,n])=>{const b=bOf(id),c=sel[id]||0;return `<button class="trpick${c?' on':''}" data-tp="${side}:${esc(id)}" style="--rc:${b.r.col}">${IMG(b.ic,30)}<span>${esc(bName(id))}<small class="gm">≈ ${gmTxt(gmOf(id))} G&M</small></span><em>${c?c+'/':''}${n}</em></button>`}).join(''):'<p class="sub">Nothing here.</p>';
+ const pick=(list,sel,side)=>list.length?list.map(([id,n])=>{const b=bOf(id),c=sel[id]||0;return `<button class="trpick${c?' on':''}" data-tp="${side}:${esc(id)}" style="--rc:${b.r.col}">${brPic(b,30)}<span>${esc(bName(id))}<small class="gm">≈ ${gmTxt(gmOf(id))} G&M</small></span><em>${c?c+'/':''}${n}</em></button>`}).join(''):'<p class="sub">Nothing here.</p>';
  const draw=()=>{$('mB').innerHTML=`<select id="trTo" style="width:100%">${others.map(([id,p])=>`<option value="${esc(id)}"${id==to?' selected':''}>${esc(p.name)}${isOn(p)?' (online)':''}</option>`).join('')}</select>
   <div class="trcols"><div><h4>You give</h4><div class="trlist">${pick(brAll(),give,'g')}</div></div><div><h4>You get</h4><div class="trlist">${pick(theirs(),want,'w')}</div></div></div><p class="sub">Tap to add, tap again for more. Hold Shift and tap to remove one.</p><p class="trval">You give <b>${gmTxt(Object.entries(give).reduce((a,[k,n])=>a+gmOf(k)*n,0))} G&M</b> · You get <b>${gmTxt(Object.entries(want).reduce((a,[k,n])=>a+gmOf(k)*n,0))} G&M</b></p>`;
   $('trTo').onchange=e2=>{to=e2.target.value;for(const k in want)delete want[k];draw()};
