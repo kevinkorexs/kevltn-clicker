@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/kcoin.webp">
 <style>
 /* TYPE: Rubik 800-900 for game text, Rubik 500-600 for reading (one family, cleaner)
@@ -644,9 +644,10 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
 
 /* ---------- Liquid Glass theme (Apple-style glass, Apple system font, bloom wallpaper) ---------- */
 body.glass{--night:#123a7a;--panel:rgba(18,40,90,.30);--line:rgba(255,255,255,.22);--ink:#fff;--dim:rgba(236,243,255,.82);--mute:rgba(220,232,255,.66);
- --game:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;background:#9fb9d3}
-body.glass,body.glass :is(h1,h2,h3,h4,p,span,b,small,button,input,select,textarea,div,a,i,label,strong,em){font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.01em}
-body.glass h1,body.glass h2,body.glass h3{font-weight:700}
+ --game:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;background:#9fb9d3}
+body.glass,body.glass :is(h1,h2,h3,h4,p,span,b,small,button,input,select,textarea,div,a,i,label,strong,em){font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro","Inter","Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.01em}
+body.glass h1,body.glass h2,body.glass h3{font-weight:700;letter-spacing:-.022em}
+body.glass{font-optical-sizing:auto;-webkit-font-smoothing:antialiased;font-feature-settings:'ss02','cv05'}
 body.glass::before{background:url(img/bloom.webp) center/cover no-repeat,#9fb9d3}
 body.glass .floaters{display:none}
 body.glass .panel,body.glass .top,body.glass .mdock{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 42%,rgba(255,255,255,.12)),rgba(16,38,88,.38);
