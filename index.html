@@ -698,6 +698,32 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 .abvids button{padding:6px 6px 8px}
 .abvids img{width:100%;aspect-ratio:9/10;object-fit:cover;border-radius:9px;background:#000}
 .abvids small{color:#8d8e99;font-size:11px}
+
+/* ---------- kevltn Pay sheet ---------- */
+.kreq{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.kreq .aav{width:44px;height:44px;font-size:20px}.kreq p{margin:0}
+.kpay{position:fixed;inset:0;z-index:93;display:grid;align-items:end;justify-items:center;padding:12px;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);animation:abin .25s}
+.kpay.done{align-items:center}
+.kpsheet{width:min(420px,100%);background:#0b0b0c;color:#fff;border-radius:30px;padding:18px 20px 22px;box-shadow:0 30px 80px -20px #000;border:1px solid #222;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;animation:kpup .35s cubic-bezier(.2,1,.3,1)}
+.kpay.done .kpsheet{display:grid;justify-items:center;gap:6px;padding:24px 20px 26px;animation:abjz .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes kpup{from{transform:translateY(60px);opacity:0}}
+.kphd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;width:100%}
+.kplogo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:22px;letter-spacing:-.02em}.kplogo img{width:26px;height:26px}
+.kpx{width:32px;height:32px;border-radius:50%;background:#2a2a2d;color:#bbb;font-size:14px}
+.kprow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #222;font-size:16px}
+.kprow span{color:#8e8e93;font-size:12px;font-weight:600;letter-spacing:.04em}
+.kpform{display:grid;grid-template-columns:1fr 110px;gap:8px;margin:14px 0 12px}
+.kpform input{background:#1c1c1e;border:1px solid #2c2c2e;color:#fff;border-radius:12px;padding:12px;font:500 16px inherit;font-family:inherit}
+.kpgo{width:100%;min-height:52px;border-radius:14px;background:#fff;color:#000;font:700 17px inherit;font-family:inherit}
+.kpgo:disabled{opacity:.6}
+.kpsheet.busy .kpgo{background:#e5e5ea}
+.kpmsg{min-height:20px;margin:8px 0 0;color:#ff453a;font-size:14px;text-align:center}
+.kpsheet.shake{animation:kpshake .4s}
+@keyframes kpshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.kpcheck{width:92px;height:92px;margin:6px 0}
+.kpcheck circle{fill:none;stroke:#0a84ff;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:kpdraw .5s ease-out forwards}
+.kpcheck path{fill:none;stroke:#0a84ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:kpdraw .35s .45s ease-out forwards}
+@keyframes kpdraw{to{stroke-dashoffset:0}}
+.kpbig{font-size:22px;font-weight:700}.kpsmall{margin:0;color:#8e8e93;font-size:15px}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -949,7 +975,7 @@ function renderPane(quiet){
  let h='';
  if(tab=='empire'){const rows=HELP.filter(x=>own(x.id));
   h=H('cityscape','Your Empire','Everything you own, working for you.')+(rows.length?rows.map(x=>`<div class="erow"><div><h3>${x.n}</h3><p class="num">${own(x.id)} owned · ${dec(helperRate(x)*own(x.id))}/s</p></div><div class="lot">${Array.from({length:Math.min(own(x.id),36)},()=>IMG(x.ic,26)).join('')}</div><div class="share" title="Share of your coins per second"><i style="width:${Math.round(helperRate(x)*own(x.id)/Math.max(cpsBase(),1e-9)*100)}%"></i></div></div>`).join(''):`<div class="empty">${IMG('man-construction-worker',72)}Buy a Noob Worker in the store to start your empire.</div>`)}
- else if(tab=='lb')h=H('1st-place-medal','Leaderboard',online?'Top 25 players around the world, by all-time coins.':'The leaderboard turns on once online mode is set up.')+lbHtml();
+ else if(tab=='lb')h=H('1st-place-medal','Leaderboard',online?'Top 25 players around the world, by all-time coins.':'The leaderboard turns on once online mode is set up.')+(online&&acct?`<div class="mrow" style="margin:0 0 12px"><button class="btn" data-req="1">${IMG('money-bag',20)}Request coins</button></div>`:'')+lbHtml();
  else if(tab=='ach'){h=H('trophy','Trophies',`${achCount()} of ${ACH.length} unlocked · each gives +2% coins`)+`<div class="trophies">${ACH.map(a=>{const ok=S.ach[a.id];return `<div class="tro${ok?'':' lock'}" tabindex="0" aria-label="${ok?a.n+': '+a.d:'Locked trophy: '+(a.secret?'secret':a.d)}" data-tip="<b>${ok?a.n:'???'}</b>${a.secret&&!ok?'A secret trophy. Find the code!':a.d}${ok?'<em>Unlocked!</em>':''}">${IMG(a.ic,40)}</div>`}).join('')}</div>`}
  else if(tab=='quest')h=H('scroll','Quests','Finish them for big coin rewards.')+QUESTS.map(q=>{const d=S.claimed[q.id],v=qv(q),ok=v>=q.need;return `<div class="row" data-q="${q.id}">${IMG(q.ic,44)}<div><h3>${q.n}</h3><p>Reward: <span class="num">${short(q.r)}</span> coins · <small class="num">${short(Math.min(v,q.need))} / ${short(q.need)}</small></p><div class="pbar"><i style="width:${Math.min(1,v/q.need)*100}%"></i></div></div>${d?'<button class="btn done" disabled>Done!</button>':`<button class="btn" data-claim="${q.id}" ${ok?'':'disabled'}>Claim</button>`}</div>`}).join('');
  else if(tab=='reb'){const st=starsFor();h=H('counterclockwise-arrows-button','Rebirth','Start over and earn Rebirth Stars. Each star gives +'+Math.round(starRate()*100)+'% coins forever.')+
@@ -1056,6 +1082,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)re
 addEventListener('hashchange',()=>{const k=Object.keys(HASH).find(k=>HASH[k]==location.hash.slice(1));if(k&&k!=tab){tab=k;renderPane()}});
 let armed=false;
 $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.req){openReq();return}
  if(b.dataset.song!=null){musPlay(+b.dataset.song);return}if(b.dataset.shuf){musPlay(Math.floor(Math.random()*SONGS.length));return}if(b.dataset.mstop){musStop();return}
  if(b.dataset.perk){const p=PERKS.find(x=>x.id==b.dataset.perk);if(!p||perk(p.id)||starsAvail()<p.c)return;S.spent+=p.c;S.perks[p.id]=1;toast(p.n+' unlocked!',p.ic);sfx('quest');renderStore();renderPane();save();checkAch()}
  else if(b.dataset.claim){const q=QUESTS.find(x=>x.id==b.dataset.claim);if(qv(q)<q.need||S.claimed[q.id])return;S.claimed[q.id]=1;S.coins+=q.r;S.total+=q.r;S.run+=q.r;toast('Quest done! +'+short(q.r)+' coins',q.ic);sfx('quest');renderPane();save();checkAch()}
@@ -1168,6 +1195,45 @@ function musPlay(i,by){i=((i%SONGS.length)+SONGS.length)%SONGS.length;musNow=i;c
 function musStop(){musNow=-1;spWant=false;try{spCtl&&spCtl.pause()}catch(e){}$('mdock').hidden=true;if(tab=='music')renderPane(true)}
 $('mdNext').addEventListener('click',()=>musPlay(musNow+1));
 $('mdX').addEventListener('click',musStop);
+// ----- coin requests + kevltn Pay (confirm with username + PIN) -----
+let reqOut={};try{reqOut=JSON.parse(lsGet('kv-reqout')||'{}')}catch(e){}
+const reqQ=[],reqShown={};let reqBusy=false;
+const saveReqOut=()=>lsSet('kv-reqout',JSON.stringify(reqOut));
+function paySound(){if(S.mute)return;try{const a=new Audio('https://www.myinstants.com/media/sounds/apple-pay-sound-effect-original.mp3');a.volume=.9;a.play().catch(()=>{})}catch(e){}}
+function reqStart(nk,L){
+ L('requests/'+nk,'child_added',s=>{const r=s.val();if(r&&r.st=='pending'&&!reqShown[s.key]){reqShown[s.key]=1;reqQ.push([s.key,r]);nextReq()}});
+ Object.keys(reqOut).forEach(id=>watchOut(id))}
+function watchOut(id){const o=reqOut[id];if(!o||o.from!==acct)return;const r=db.ref('requests/'+o.to+'/'+id);
+ r.on('value',s=>{const v=s.val();if(!v){r.off();delete reqOut[id];saveReqOut();return}
+  if(v.st=='paid'){r.off();const a=Math.max(0,Number(v.amt)||0);S.coins+=a;S.total+=a;S.run+=a;save();push();delete reqOut[id];saveReqOut();r.remove().catch(()=>{});
+   paySound();payDone(null,'+'+short(a)+' coins','From '+String(v.toName||o.toName||'a player').slice(0,20));logEv('Got paid '+short(a)+' coins');stats()}
+  else if(v.st=='declined'){r.off();delete reqOut[id];saveReqOut();r.remove().catch(()=>{});toast(String(v.toName||o.toName||'They').slice(0,20)+' declined your request','locked');sfx('no')}},()=>{})}
+function openReq(){if(!db||!acct)return toast('Log in first to send requests','locked');
+ const others=lb.filter(([id])=>id!=acct);if(!others.length)return toast('No other players yet','locked');
+ showModal('Request coins',`<p class="sub">Ask a player for coins. They confirm with their username and PIN.</p><select id="rqTo" style="width:100%;margin-top:8px">${others.map(([id,p])=>`<option value="${esc(id)}">${esc(p.name)}${isOn(p)?' (online)':''}</option>`).join('')}</select><input id="rqAmt" inputmode="decimal" autocomplete="off" placeholder="How many coins? e.g. 5000, 2.5M" style="width:100%;margin-top:8px">`,
+  [['Send request',()=>{const to=$('rqTo').value,a=parseAmt($('rqAmt').value);if(!(a>0)||!isFinite(a)){toast('Type an amount like 5000 or 2.5M','locked');return false}
+   const p=lb.find(x=>x[0]==to),toName=p?p[1].name:to,ref=db.ref('requests/'+to).push();
+   ref.set({from:acct,name:S.name||acct,amt:Math.floor(a),t:TS(),st:'pending'}).then(()=>{reqOut[ref.key]={from:acct,to,toName,amt:Math.floor(a)};saveReqOut();watchOut(ref.key);toast('Asked '+toName+' for '+short(a)+' coins','money-bag');logEv('Requested '+short(a)+' from '+toName)},()=>toast('Requests are not switched on yet','locked'))}],['Cancel',()=>1,'ghost']])}
+function nextReq(){if(reqBusy||!reqQ.length||!$('modal').hidden)return;const [id,r]=reqQ.shift();reqBusy=true;const nm=String(r.name||r.from||'A player').slice(0,20);
+ showModal('Coin request',`<div class="kreq">${av(nm)}<p><b>${esc(nm)}</b> wants <b>${esc(short(r.amt))}</b> coins from you.</p></div><p class="sub">You have ${esc(short(S.coins))} coins.</p>`,
+  [['Pay',()=>{reqBusy=false;paySheet(id,r);return true}],['Decline',()=>{reqBusy=false;db.ref('requests/'+acct+'/'+id).update({st:'declined',toName:S.name||acct}).catch(()=>{});toast('Request declined','locked');setTimeout(nextReq,400)},'ghost']])}
+setInterval(()=>{if(reqQ.length)nextReq()},3000);
+function paySheet(id,r){const amt=Math.floor(Number(r.amt)||0),nm=String(r.name||r.from).slice(0,20);document.querySelectorAll('.kpay').forEach(e=>e.remove());
+ const e=document.createElement('div');e.className='kpay';e.innerHTML=`<div class="kpsheet" role="dialog" aria-label="kevltn Pay"><div class="kphd"><span class="kplogo"><img src="img/kcoin.webp" alt="" width="26" height="26">Pay</span><button class="kpx" aria-label="Cancel">✕</button></div>
+ <div class="kprow"><span>TO</span><b>${esc(nm)}</b></div><div class="kprow"><span>AMOUNT</span><b>${esc(short(amt))} coins</b></div><div class="kprow"><span>BALANCE</span><b>${esc(short(S.coins))} coins</b></div>
+ <div class="kpform"><input id="kpUser" autocomplete="off" autocapitalize="off" placeholder="Your username"><input id="kpPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="PIN"></div>
+ <button class="kpgo" id="kpGo">Confirm with PIN</button><p class="kpmsg" id="kpMsg"></p></div>`;document.body.appendChild(e);
+ const close=()=>{e.remove();setTimeout(nextReq,300)};e.querySelector('.kpx').onclick=close;setTimeout(()=>$('kpUser').focus(),50);
+ e.addEventListener('keydown',k=>{if(k.key=='Enter')$('kpGo').click();if(k.key=='Escape')close()});
+ $('kpGo').onclick=async()=>{const u=$('kpUser').value.trim(),pin=$('kpPin').value.trim(),bad=t=>{$('kpMsg').textContent=t;e.querySelector('.kpsheet').classList.remove('shake');void e.offsetWidth;e.querySelector('.kpsheet').classList.add('shake');sfx('no')};
+  if(nkOf(u)!==acct)return bad('That is not your username');if(!/^[0-9]{4}$/.test(pin))return bad('Your PIN is 4 numbers');if(S.coins<amt)return bad('Not enough coins');
+  $('kpGo').disabled=true;$('kpMsg').textContent='';e.querySelector('.kpsheet').classList.add('busy');
+  try{await db.ref('logins/'+acct+'/'+uid).set(pin)}catch(x){$('kpGo').disabled=false;e.querySelector('.kpsheet').classList.remove('busy');return bad('Wrong username or PIN')}
+  try{await db.ref('requests/'+acct+'/'+id).update({st:'paid',toName:S.name||acct})}catch(x){$('kpGo').disabled=false;e.querySelector('.kpsheet').classList.remove('busy');return bad('Could not pay. Try again.')}
+  S.coins-=amt;save();push();stats();logEv('Paid '+short(amt)+' coins to '+nm);e.remove();paySound();payDone(null,'-'+short(amt)+' coins','Paid to '+nm);setTimeout(nextReq,2600)}}
+function payDone(_,big,small){document.querySelectorAll('.kpay').forEach(x=>x.remove());const e=document.createElement('div');e.className='kpay done';
+ e.innerHTML=`<div class="kpsheet"><div class="kphd"><span class="kplogo"><img src="img/kcoin.webp" alt="" width="26" height="26">Pay</span></div><svg class="kpcheck" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><b class="kpbig">Done</b><p class="kpsmall">${esc(big)} · ${esc(small)}</p></div>`;
+ document.body.appendChild(e);e.onclick=()=>e.remove();setTimeout(()=>e.remove(),2600)}
 // ----- admin abuse: sounds, events and trolls for everyone (like Steal a Brainrot) -----
 let abEnd=0,abBy='',abNext=0,frozenTil=0,abSel=new Set();
 function abSend(msg,lab){const ids=[...abSel].filter(id=>players[id]);if(!ids.length)return everyone(msg,lab+' for everyone');
@@ -1374,6 +1440,7 @@ function attachAcct(nk){acct=nk;lsSet('kv-acct',nk);accRefs.forEach(r=>r.off());
  L('bans/'+nk,'value',s=>{if(s.val())block('You are banned','An admin banned you from kevltn Clicker.',false);else unblock()});
  L('inbox/'+nk,'child_added',s=>{const m=s.val();s.ref.remove().catch(()=>{});applyMsg(m)});
  L('logins/'+nk+'/'+uid,'value',s=>{if(!s.exists()&&acct===nk)logout(true)});
+ reqStart(nk,L);
  push();logEv('Logged in');if(tab=='set')renderPane(true)}
 function authBody(mode){return `<p class="sub">${mode=='up'?'Make an account so your coins are saved online and you can play on any device.':'Welcome back! Type your username and PIN.'}</p>
  <input id="auName" maxlength="16" autocomplete="off" autocapitalize="off" placeholder="Username" value="${esc(S.name||'')}">
