@@ -668,6 +668,18 @@ body.glass .xrow,body.glass .qrow{border-color:rgba(255,255,255,.18)}
 body.glass .toast{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);color:#0a2a66}
 body.glass .wrap :is(input,textarea){background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 body.glass .wrap :is(input,textarea)::placeholder{color:rgba(235,242,255,.7)}
+
+/* ---------- big menus stay small and scroll inside ---------- */
+.info{grid-template-rows:auto minmax(0,1fr);height:min(540px,78vh)}
+.pane{overflow-y:auto;overscroll-behavior:contain;padding-right:6px;margin-right:-6px}
+.store{max-height:min(540px,78vh);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:1351px){.info,.store{height:540px;max-height:none}}
+@media(min-width:761px) and (max-width:1350px){.store{height:auto;max-height:660px}.info{height:520px}}
+.pane,.store,.admbody,.songs{scrollbar-width:thin;scrollbar-color:oklch(60% 0.1 285 / .6) transparent}
+.pane::-webkit-scrollbar,.store::-webkit-scrollbar{width:8px}
+.pane::-webkit-scrollbar-thumb,.store::-webkit-scrollbar-thumb{background:oklch(60% 0.1 285 / .55);border-radius:9px}
+body.glass :is(.pane,.store){scrollbar-color:rgba(255,255,255,.5) transparent}
+body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45)}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -942,7 +954,7 @@ function renderPane(quiet){
   <textarea id="saveCode" aria-label="Save code" spellcheck="false" autocomplete="off" placeholder="Paste a save code here…"></textarea>
   <div class="flexb"><button class="btn" id="exp">Copy my save code</button><button class="btn ghost" id="imp">Load pasted code</button></div>
   <div class="row" style="margin-top:12px">${IMG('wastebasket',44)}<div><h3>Reset game</h3><p>Wipes everything. Tap twice to confirm.</p></div><button class="btn red" id="wipe">Reset</button></div>`;
- $('pane').innerHTML=h;stats();
+ {const pn=$('pane'),st=pn.scrollTop;pn.innerHTML=h;pn.scrollTop=quiet?st:0}stats();
  if(G&&booted&&!quiet)G.from('#pane > *',{y:14,opacity:0,duration:.35,stagger:.04,ease:'power2.out',clearProps:'transform,opacity'});
 }
 const qv=q=>q.stat=='upCount'?Object.keys(S.ups).length:q.stat=='helpers'?helpersOwned():S[q.stat];
