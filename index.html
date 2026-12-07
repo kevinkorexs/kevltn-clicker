@@ -782,6 +782,24 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 .rigst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .rigst label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--rc);filter:brightness(1.3)}
 .rigst input{width:100%;padding:6px 8px;border-radius:9px;background:#1b1c22;border:1px solid #2a2b33;color:#fff}
+
+/* ---------- color dice for brainrots ---------- */
+.brcard.col{border-color:var(--cc);box-shadow:0 0 18px -4px var(--cc),inset 0 0 22px -10px var(--cc)}
+.brcard[data-c=rainbow],.colist [data-c=rainbow] i,.cdie[data-c=rainbow]{animation:oghue 2s linear infinite}
+.cbadge{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:99px;background:var(--cc);color:#111;font-size:10px;font-weight:800;text-shadow:none}
+.cdbtn{width:100%;margin-top:6px;padding:5px 8px;min-height:32px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px}
+.cdbtn .i{width:18px;height:18px}
+.colist{display:flex;flex-wrap:wrap;gap:6px}
+.colist span{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:oklch(14% 0.06 285 / .6);border:1px solid var(--line);font-size:13px}
+.colist i{width:12px;height:12px;border-radius:4px;background:var(--cc)}
+.colist small{color:var(--dim)}
+.cdie{width:96px;height:96px;border-radius:22px;background:linear-gradient(145deg,color-mix(in oklab,var(--dc,#888) 65%,#fff),var(--dc,#888) 55%,color-mix(in oklab,var(--dc,#888) 70%,#000));box-shadow:inset 0 -7px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.45),0 16px 30px -10px #000;position:relative;animation:droll .18s linear infinite}
+.cdie::before,.cdie::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.8)}
+.cdie::before{top:18px;left:18px;box-shadow:44px 44px 0 rgba(255,255,255,.8)}
+.cdie::after{top:40px;left:40px}
+.cdie.land{animation:dland .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes droll{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-14px) rotate(25deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-8px) rotate(-25deg)}}
+@keyframes dland{from{transform:scale(1.35) rotate(-20deg)}}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1143,7 +1161,7 @@ addEventListener('hashchange',()=>{const k=Object.keys(HASH).find(k=>HASH[k]==lo
 let armed=false;
 $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.req){openReq();return}
- if(b.dataset.crate){openCrate(b.dataset.crate);return}if(b.dataset.lb){buyLB(b.dataset.lb);if(tab=='br')setTimeout(()=>renderPane(true),50);return}if(b.dataset.sell){sellBr(b.dataset.sell);return}if(b.dataset.trade){openTrade();return}
+ if(b.dataset.crate){openCrate(b.dataset.crate);return}if(b.dataset.lb){buyLB(b.dataset.lb);if(tab=='br')setTimeout(()=>renderPane(true),50);return}if(b.dataset.sell){sellBr(b.dataset.sell);return}if(b.dataset.cdice){colorDice(b.dataset.cdice);return}if(b.dataset.trade){openTrade();return}
  if(b.dataset.song!=null){musPlay(+b.dataset.song);return}if(b.dataset.shuf){musPlay(Math.floor(Math.random()*SONGS.length));return}if(b.dataset.mstop){musStop();return}
  if(b.dataset.perk){const p=PERKS.find(x=>x.id==b.dataset.perk);if(!p||perk(p.id)||starsAvail()<p.c)return;S.spent+=p.c;S.perks[p.id]=1;toast(p.n+' unlocked!',p.ic);sfx('quest');renderStore();renderPane();save();checkAch()}
  else if(b.dataset.claim){const q=QUESTS.find(x=>x.id==b.dataset.claim);if(qv(q)<q.need||S.claimed[q.id])return;S.claimed[q.id]=1;S.coins+=q.r;S.total+=q.r;S.run+=q.r;toast('Quest done! +'+short(q.r)+' coins',q.ic);sfx('quest');renderPane();save();checkAch()}
@@ -1275,12 +1293,19 @@ const BRS=[['noobini','Noobini Pizzanini','pizza','c'],['timcheese','Tim Cheese'
 const BRMAP={};BRS.forEach(b=>BRMAP[b.id]=b);
 const CRATES=[{id:'basic',n:'Basic Crate',ic:'wrapped-gift',price:1e3,odds:{c:55,u:25,r:15,e:5}},{id:'gold',n:'Golden Crate',ic:'trophy',price:1e6,odds:{c:15,u:20,r:35,e:21,l:8,m:1}},
  {id:'cosmic',n:'Cosmic Crate',ic:'ringed-planet',price:1e9,odds:{r:25,e:35,l:27,m:10,g:2.8,s:.2}},{id:'galaxy',n:'Galaxy Crate',ic:'shooting-star',price:1e12,odds:{e:20,l:35,m:30,g:13,s:2}},{id:'god',n:'Brainrot God Crate',ic:'crown',price:1e15,odds:{l:25,m:40,g:27.5,s:7,o:.5}}];
+// colors (rolled with the Color Dice) multiply a brainrot's coins. Saved as "id@color".
+const COLS=[{k:'gold',n:'Gold',col:'#facc15',m:1.25,w:34},{k:'diamond',n:'Diamond',col:'#67e8f9',m:1.5,w:25},{k:'blood',n:'Bloodrot',col:'#dc2626',m:2,w:16},{k:'candy',n:'Candy',col:'#f472b6',m:4,w:10},{k:'lava',n:'Lava',col:'#f97316',m:6,w:7},{k:'galaxy',n:'Galaxy',col:'#8b5cf6',m:7,w:5},{k:'rainbow',n:'Rainbow',col:'#ff3df5',m:10,w:3}];
+const CMAP={};COLS.forEach(c=>CMAP[c.k]=c);
+const bOf=key=>BRMAP[String(key).split('@')[0]],cOf=key=>CMAP[String(key).split('@')[1]]||null,mOf=key=>(cOf(key)||{m:1}).m;
+const bName=key=>{const b=bOf(key),c=cOf(key);return b?(c?c.n+' ':'')+b.n:key};
+const DCOST={c:1e3,u:3e3,r:2e4,e:5e5,l:1e7,m:5e8,g:5e10,s:5e12,o:5e15};
 const brN=id=>S.brs&&S.brs[id]||0;
-const brAll=()=>Object.entries(S.brs||{}).filter(([id,n])=>BRMAP[id]&&n>0);
-const brFlat=()=>brAll().reduce((a,[id,n])=>a+BRMAP[id].r.flat*n,0);
-const brPct=()=>brAll().reduce((a,[id,n])=>a+BRMAP[id].r.pct*n,0);
+const brHas=id=>Object.keys(S.brs||{}).some(k=>(k==id||k.startsWith(id+'@'))&&S.brs[k]>0);
+const brAll=()=>Object.entries(S.brs||{}).filter(([id,n])=>bOf(id)&&n>0);
+const brFlat=()=>brAll().reduce((a,[id,n])=>a+bOf(id).r.flat*n*mOf(id),0);
+const brPct=()=>brAll().reduce((a,[id,n])=>a+bOf(id).r.pct*n*mOf(id),0);
 const brCount=()=>brAll().reduce((a,[,n])=>a+n,0);
-function brAdd(id,n){if(!BRMAP[id])return;S.brs[id]=Math.max(0,brN(id)+n);if(!S.brs[id])delete S.brs[id]}
+function brAdd(id,n){if(!bOf(id)||(String(id).includes('@')&&!cOf(id)))return;S.brs[id]=Math.max(0,brN(id)+n);if(!S.brs[id])delete S.brs[id]}
 function rollCrate(c,real){if(real){const rq=Object.keys(S.rigQ||{}).find(id=>S.rigQ[id]>0&&BRMAP[id]);if(rq){S.rigQ[rq]--;if(!S.rigQ[rq])delete S.rigQ[rq];return BRMAP[rq]}}
  const L=luck(),W=Object.entries(c.odds).map(([k,w])=>[k,w*(RMAP[k].i>=4?L:RMAP[k].i>=2?Math.sqrt(L):1)]);let x=Math.random()*W.reduce((a,[,w])=>a+w,0),rk=W[0][0];for(const [k,w] of W){if((x-=w)<=0){rk=k;break}}
  const pool=BRS.filter(b=>b.r.k==rk);return pool[Math.floor(Math.random()*pool.length)]}
@@ -1294,7 +1319,17 @@ function openCrate(cid,obj){const c=obj||CRATES.find(x=>x.id==cid);if(!c)return;
  setTimeout(()=>{const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',got.r.col);r.innerHTML=`${IMG(got.ic,70)}<b>${esc(got.n)}</b><span>${got.r.n}</span><em>+${short(got.r.flat)}/s · +${Math.round(got.r.pct*100)}% coins</em>`;
   const bt=e.querySelector('button');bt.hidden=false;bt.onclick=()=>e.remove();if(got.r.i>=3){sfx('gold');setTimeout(()=>sfx('quest'),200);burst&&burst()}else sfx('buy');
   logEv('Unboxed '+got.n+' ('+got.r.n+')');if(tab=='br')renderPane(true)},2600)}
-function sellBr(id){const b=BRMAP[id];if(!b||brN(id)<1)return;brAdd(id,-1);S.coins+=b.r.sell;S.total+=b.r.sell;S.run+=b.r.sell;save();push();stats();toast('Sold '+b.n+' for '+short(b.r.sell),'money-bag');sfx('buy');renderPane(true)}
+
+function colorDice(key){const b=bOf(key);if(!b||brN(key)<1)return;const cost=DCOST[b.r.k];if(S.coins<cost&&!free()){toast('The Color Dice costs '+short(cost)+' for this one','locked');sfx('no');return}
+ if(!free())S.coins-=cost;const L=luck(),W=COLS.map(c=>c.w*(c.m>=4?L:1)),tw=W.reduce((a,b)=>a+b,0);let x=Math.random()*tw,col=COLS[0];for(let i=0;i<COLS.length;i++){if((x-=W[i])<=0){col=COLS[i];break}}
+ const base=b.id;brAdd(key,-1);brAdd(base+'@'+col.k,1);save();push();stats();
+ const e=document.createElement('div');e.className='brroll';e.innerHTML=`<div class="brrbox"><small>Color Dice · ${esc(b.n)}</small><div class="cdie"></div><div class="brres" hidden></div><button class="btn" hidden>Nice!</button></div>`;document.body.appendChild(e);
+ const d=e.querySelector('.cdie');let n=0;const iv=setInterval(()=>{d.style.setProperty('--dc',COLS[n++%COLS.length].col);if(n%2)sfx('click')},85);
+ setTimeout(()=>{clearInterval(iv);d.style.setProperty('--dc',col.col);d.classList.add('land');const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',col.col);
+  r.innerHTML=`${IMG(b.ic,70)}<b>${esc(col.n)} ${esc(b.n)}</b><span>${col.n} · ${col.m}× coins</span><em>+${short(b.r.flat*col.m)}/s · +${Math.round(b.r.pct*col.m*100)}% coins</em>`;
+  const bt=e.querySelector('button');bt.hidden=false;bt.onclick=()=>e.remove();if(col.m>=4){sfx('gold');setTimeout(()=>sfx('quest'),200);burst()}else sfx('buy');
+  logEv('Rolled '+col.n+' on '+b.n);if(tab=='br')renderPane(true)},1700)}
+function sellBr(id){const b=bOf(id);if(!b||brN(id)<1)return;const pr=b.r.sell*mOf(id);brAdd(id,-1);S.coins+=pr;S.total+=pr;S.run+=pr;save();push();stats();toast('Sold '+bName(id)+' for '+short(pr),'money-bag');sfx('buy');renderPane(true)}
 
 // ----- lucky block seller: shared stock for everyone, restocks every 5 minutes -----
 const LB=[{k:'u',price:1e4,ch:1,q:[2,6]},{k:'r',price:3e5,ch:.85,q:[1,5]},{k:'e',price:1e7,ch:.65,q:[1,4]},{k:'l',price:1e9,ch:.4,q:[1,3]},{k:'m',price:1e11,ch:.22,q:[1,2]},{k:'g',price:1e13,ch:.1,q:[1,1]},{k:'s',price:5e15,ch:.04,q:[1,1]},{k:'o',price:1e18,ch:.01,q:[1,1]}];
@@ -1310,18 +1345,19 @@ function luckyHtml(){const st=lbStock(),left=LBMS-((Date.now()+skew)%LBMS),m=Mat
  <div class="lbgrid">${st.map(b=>{const l=lbLeft(b),out=b.stock<1;return `<button class="lbcard${out?' out':''}" data-lb="${b.k}" data-r="${b.k}" style="--rc:${b.r.col}"${out||l<1?' disabled':''}>${IMG('gem-stone',38)}<b>${b.r.n}</b><small>Lucky Block</small><span class="num">${free()?'FREE':short(b.price)}</span><em>${out?'Not in stock':l<1?'Sold out':l+' left'}</em></button>`}).join('')}</div>
  <p class="sub" style="margin-top:6px">Everyone sees the same stock. Rare blocks only show up sometimes, OG is super rare.</p>`}
 setInterval(()=>{if(tab!='br')return;const t=$('lbT');if(!t)return;const left=LBMS-((Date.now()+skew)%LBMS);t.textContent=Math.floor(left/60000)+':'+String(Math.floor(left%60000/1000)).padStart(2,'0');if(left<1100)setTimeout(()=>renderPane(true),1200)},1000);
-function brPane(){const own=brAll().sort((a,b)=>BRMAP[b[0]].r.i-BRMAP[a[0]].r.i);
+function brPane(){const own=brAll().sort((a,b)=>(bOf(b[0]).r.i-bOf(a[0]).r.i)||(mOf(b[0])-mOf(a[0])));
  return `<div class="brstat"><div><span>Brainrots</span><b class="num">${brCount()}</b></div><div><span>Coins per second</span><b class="num">+${short(brFlat())}</b></div><div><span>Coin boost</span><b class="num">+${Math.round(brPct()*100)}%</b></div></div>
  ${luckyHtml()}
  <h3 class="brh">Crates</h3><div class="crates">${CRATES.map(c=>`<button class="crate" data-crate="${c.id}"${S.coins<c.price&&!free()?' data-poor="1"':''}>${IMG(c.ic,46)}<b>${c.n}</b><span class="num">${free()?'FREE':short(c.price)}</span><small>${Object.entries(c.odds).map(([k,w])=>`<i style="color:${RMAP[k].col==='#111'?'#e5e7eb':RMAP[k].col}">${RMAP[k].n} ${w}%</i>`).join('')}</small></button>`).join('')}</div>
  <div class="brhrow"><h3 class="brh">Your collection</h3>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button>`:''}</div>
- ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=BRMAP[id];return `<div class="brcard" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,52)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span><small>+${short(b.r.flat)}/s · +${Math.round(b.r.pct*100)}%</small><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${id}">Sell ${short(b.r.sell)}</button></div></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
- <h3 class="brh">All brainrots</h3><p class="sub" style="margin:-4px 0 8px">Found ${BRS.filter(b=>brN(b.id)).length} of ${BRS.length}. Secrets only show here once you find them (${BRS.filter(b=>b.r.k=='s'&&!brN(b.id)).length} secrets left).</p><div class="brgrid sm">${BRS.filter(b=>b.r.k!='s'||brN(b.id)).map(b=>`<div class="brcard${brN(b.id)?'':' lock'}" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,40)}<b>${brN(b.id)?esc(b.n):'???'}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
+ ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=bOf(id),c=cOf(id),m=mOf(id);return `<div class="brcard${c?' col':''}" data-r="${b.r.k}"${c?` data-c="${c.k}"`:''} style="--rc:${b.r.col};--cc:${c?c.col:'transparent'}">${c?`<span class="cbadge">${c.n} ${m}×</span>`:''}${IMG(b.ic,52)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span><small>+${short(b.r.flat*m)}/s · +${Math.round(b.r.pct*m*100)}%</small><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${esc(id)}">Sell ${short(b.r.sell*m)}</button></div><button class="btn cdbtn" data-cdice="${esc(id)}">${IMG('game-die',18)}${c?'Reroll':'Color'} · ${short(DCOST[b.r.k])}</button></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
+ <h3 class="brh">Color Dice</h3><p class="sub" style="margin:-4px 0 6px">Tap <b>Color</b> on a brainrot to roll a color on it. Colors multiply its coins:</p><div class="colist">${COLS.map(c=>`<span style="--cc:${c.col}" data-c="${c.k}"><i></i>${c.n} <b>${c.m}×</b> <small>${Math.round(c.w/COLS.reduce((a,b)=>a+b.w,0)*100)}%</small></span>`).join('')}</div>
+ <h3 class="brh">All brainrots</h3><p class="sub" style="margin:-4px 0 8px">Found ${BRS.filter(b=>brHas(b.id)).length} of ${BRS.length}. Secrets only show here once you find them (${BRS.filter(b=>b.r.k=='s'&&!brHas(b.id)).length} secrets left).</p><div class="brgrid sm">${BRS.filter(b=>b.r.k!='s'||brHas(b.id)).map(b=>`<div class="brcard${brHas(b.id)?'':' lock'}" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,40)}<b>${brHas(b.id)?esc(b.n):'???'}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
 
 // ----- trading brainrots (escrow: your side is held until they answer) -----
 let trOut={};try{trOut=JSON.parse(lsGet('kv-trout')||'{}')}catch(e){}
 const trShown={},trQ=[];let trBusy=false;const saveTr=()=>lsSet('kv-trout',JSON.stringify(trOut));
-const brList=m=>Object.entries(m||{}).filter(([id,n])=>BRMAP[id]&&n>0).map(([id,n])=>`${n>1?n+'× ':''}${BRMAP[id].n}`).join(', ')||'nothing';
+const brList=m=>Object.entries(m||{}).filter(([id,n])=>bOf(id)&&n>0).map(([id,n])=>`${n>1?n+'× ':''}${bName(id)}`).join(', ')||'nothing';
 function trStart(nk,L){L('trades/'+nk,'child_added',s=>{const t=s.val();if(t&&t.st=='pending'&&!trShown[s.key]){trShown[s.key]=1;trQ.push([s.key,t]);nextTrade()}});Object.keys(trOut).forEach(watchTrade)}
 function watchTrade(id){const o=trOut[id];if(!o||o.from!==acct)return;const r=db.ref('trades/'+o.to+'/'+id);
  r.on('value',s=>{const v=s.val();if(!v){if(o.done){r.off();delete trOut[id];saveTr()}return}
@@ -1329,8 +1365,8 @@ function watchTrade(id){const o=trOut[id];if(!o||o.from!==acct)return;const r=db
   else if(v.st=='declined'){r.off();for(const [k,n] of Object.entries(o.give||{}))brAdd(k,n);save();push();delete trOut[id];saveTr();r.remove().catch(()=>{});toast(o.toName+' declined your trade. Your brainrots are back.','locked');if(tab=='br')renderPane(true)}},()=>{})}
 function openTrade(){if(!db||!acct)return toast('Log in first to trade','locked');const others=lb.filter(([id])=>id!=acct);if(!others.length)return toast('No other players yet','locked');
  const give={},want={};let to=others[0][0];
- const theirs=()=>{const p=(lb.find(x=>x[0]==to)||[])[1]||{};return Object.entries(p.brs||{}).filter(([id,n])=>BRMAP[id]&&n>0)};
- const pick=(list,sel,side)=>list.length?list.map(([id,n])=>{const b=BRMAP[id],c=sel[id]||0;return `<button class="trpick${c?' on':''}" data-tp="${side}:${id}" style="--rc:${b.r.col}">${IMG(b.ic,30)}<span>${esc(b.n)}</span><em>${c?c+'/':''}${n}</em></button>`}).join(''):'<p class="sub">Nothing here.</p>';
+ const theirs=()=>{const p=(lb.find(x=>x[0]==to)||[])[1]||{};return Object.entries(p.brs||{}).filter(([id,n])=>bOf(id)&&n>0)};
+ const pick=(list,sel,side)=>list.length?list.map(([id,n])=>{const b=bOf(id),c=sel[id]||0;return `<button class="trpick${c?' on':''}" data-tp="${side}:${esc(id)}" style="--rc:${b.r.col}">${IMG(b.ic,30)}<span>${esc(bName(id))}</span><em>${c?c+'/':''}${n}</em></button>`}).join(''):'<p class="sub">Nothing here.</p>';
  const draw=()=>{$('mB').innerHTML=`<select id="trTo" style="width:100%">${others.map(([id,p])=>`<option value="${esc(id)}"${id==to?' selected':''}>${esc(p.name)}${isOn(p)?' (online)':''}</option>`).join('')}</select>
   <div class="trcols"><div><h4>You give</h4><div class="trlist">${pick(brAll(),give,'g')}</div></div><div><h4>You get</h4><div class="trlist">${pick(theirs(),want,'w')}</div></div></div><p class="sub">Tap to add, tap again for more. Hold Shift and tap to remove one.</p>`;
   $('trTo').onchange=e2=>{to=e2.target.value;for(const k in want)delete want[k];draw()};
