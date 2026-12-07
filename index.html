@@ -778,6 +778,10 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 [data-r=o]{animation:oghue 2.4s linear infinite}
 @keyframes oghue{to{filter:hue-rotate(360deg)}}
 .brcard.lock[data-r=o]{animation:none}
+
+.rigst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.rigst label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--rc);filter:brightness(1.3)}
+.rigst input{width:100%;padding:6px 8px;border-radius:9px;background:#1b1c22;border:1px solid #2a2b33;color:#fff}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -785,7 +789,7 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox"><h2 id="mT"></h2><div id="mB"></div><div id="mF"></div></div></div>
 <div id="block" hidden><div><img src="img/locked.webp" alt="" width="80" height="80"><h2 id="blkT"></h2><p id="blkM"></p><button class="btn" id="blkGo">Rejoin</button></div></div>
 <div class="kacc" id="kacc" hidden aria-live="assertive"><div class="kbig" aria-hidden="true">KEVIN SHOP ACCESS</div><div class="kstreak l"></div><div class="kstreak r"></div><div class="kcard"><div class="kemb"><div class="krays"></div><img src="img/kcoin.webp" alt="" width="130" height="130"></div><div class="kwrap"><div class="kbolt l"></div><div class="kshield"><div class="kin"><small>YOU FOUND</small><b>KEVIN SHOP<br>ACCESS</b><em id="kaccSub">Everything is FREE</em></div></div><div class="kbolt r"></div></div></div></div>
-<div class="adm" id="adm" hidden role="dialog" aria-label="Admin panel"><div class="admbox"><header class="admhd"><h2><img src="img/crown.webp" alt="" width="26" height="26">Admin Panel</h2><div class="admtabs"><button data-at="players">Players</button><button data-at="global">Global</button><button data-at="codes">Codes</button><button data-at="abuse">Abuse</button></div><input id="admSearch" type="search" placeholder="Search players" aria-label="Search players" autocomplete="off"><button id="admX" aria-label="Close admin panel">✕</button></header><div class="admbody" id="admBody"></div></div></div>
+<div class="adm" id="adm" hidden role="dialog" aria-label="Admin panel"><div class="admbox"><header class="admhd"><h2><img src="img/crown.webp" alt="" width="26" height="26">Admin Panel</h2><div class="admtabs"><button data-at="players">Players</button><button data-at="global">Global</button><button data-at="codes">Codes</button><button data-at="abuse">Abuse</button><button data-at="brad">Brainrots</button></div><input id="admSearch" type="search" placeholder="Search players" aria-label="Search players" autocomplete="off"><button id="admX" aria-label="Close admin panel">✕</button></header><div class="admbody" id="admBody"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="notes" id="notes" aria-live="polite"></div>
 <div class="tip" id="tip" aria-hidden="true"></div>
@@ -927,7 +931,7 @@ const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
 const fresh=()=>({v:4,coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
- perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},brs:{},lbB:{},lbSlot:0,maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
+ perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},brs:{},lbB:{},lbSlot:0,rigQ:{},lbRig:{},luckX:1,luckEnd:0,maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
  if(!o.v||o.v<4){// carry over the older kevltn saves
@@ -956,6 +960,7 @@ const starsAvail=()=>Math.max(0,S.stars-S.spent);
 const disc=()=>perk('discount')?.9:1;
 let boostG=null,skew=0,blocked=false;
 const free=()=>S.ktoken>Date.now();
+const luck=()=>S.luckEnd>Date.now()?Math.max(1,S.luckX||1):1;
 const boostMult=()=>(boostG&&boostG.end>Date.now()+skew?boostG.mult:1)*(S.cb&&S.cb.end>Date.now()?S.cb.m:1);
 const UPMAP=Object.fromEntries(UPS.map(u=>[u.id,u]));
 const prod=(k)=>UPS.filter(u=>u.k==k&&has(u.id)).reduce((a,u)=>a*u.v,1);
@@ -1074,7 +1079,7 @@ function stats(){
 }
 function renderBuffs(){const now=Date.now();S.buffs=S.buffs.filter(b=>b.end>now);
  document.body.classList.toggle('party',(S.party||0)>now);
- $('buffs').innerHTML=((S.party||0)>now?`<span class="buff" style="background:linear-gradient(90deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#b388ff)">${IMG('party-popper',24)}Rainbow party <span class="num">${Math.ceil((S.party-now)/1000)}s</span></span>`:'')+(S.cb&&S.cb.end>now?`<span class="buff c">${IMG('index-pointing-up',24)}Code boost x${S.cb.m} <span class="num">${Math.ceil((S.cb.end-now)/1000)}s</span></span>`:'')+S.buffs.map(b=>`<span class="buff${b.k=='cfrenzy'?' c':''}">${IMG(b.k=='cfrenzy'?'computer-mouse':'fire',24)}${b.k=='cfrenzy'?'Click Frenzy x77':'Frenzy x7'} <span class="num">${Math.ceil((b.end-now)/1000)}s</span></span>`).join('')}
+ $('buffs').innerHTML=(luck()>1?`<span class="buff" style="background:linear-gradient(90deg,#22c55e,#16a34a)">${IMG('four-leaf-clover',24)}Luck x${luck()} <span class="num">${Math.ceil((S.luckEnd-now)/1000)}s</span></span>`:'')+((S.party||0)>now?`<span class="buff" style="background:linear-gradient(90deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#b388ff)">${IMG('party-popper',24)}Rainbow party <span class="num">${Math.ceil((S.party-now)/1000)}s</span></span>`:'')+(S.cb&&S.cb.end>now?`<span class="buff c">${IMG('index-pointing-up',24)}Code boost x${S.cb.m} <span class="num">${Math.ceil((S.cb.end-now)/1000)}s</span></span>`:'')+S.buffs.map(b=>`<span class="buff${b.k=='cfrenzy'?' c':''}">${IMG(b.k=='cfrenzy'?'computer-mouse':'fire',24)}${b.k=='cfrenzy'?'Click Frenzy x77':'Frenzy x7'} <span class="num">${Math.ceil((b.end-now)/1000)}s</span></span>`).join('')}
 
 // ---------- achievements ----------
 function checkAch(){const fresh=[];for(const a of ACH){if(!S.ach[a.id]&&a.test(S)){S.ach[a.id]=Date.now();fresh.push(a)}}
@@ -1086,7 +1091,7 @@ function hit(x,y,auto){if(blocked||Date.now()<frozenTil)return;
  if(S.clicks==0)$('hint').classList.add('gone');
  const now=performance.now();combo=now-lastClick<650?Math.min(comboMax(),combo+.05):Math.max(1,combo-.5);lastClick=now;S.maxCombo=Math.max(S.maxCombo,+combo.toFixed(2));
  const crit=Math.random()<critChance(),v=perClick()*(crit?critPow():1);S.coins+=v;S.total+=v;S.run+=v;S.clicks++;if(crit)S.crits++;
- if(!auto&&Math.random()<1/11000){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
+ if(!auto&&Math.random()<luck()/11000){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
  pop(x,y,(crit?'CRIT! +':'+')+short(v),crit);if(!auto||Math.random()<.15)sfx(crit?'crit':'click');spray(x,y,crit?12:3+Math.round(combo));
  const c=$('coin');if(G){const r=c.getBoundingClientRect(),tx=(x-r.left)/r.width-.5,ty=(y-r.top)/r.height-.5;G.fromTo(c,{scale:crit?.84:.9,rotationY:tx*34,rotationX:-ty*34},{scale:1,rotationX:0,rotationY:0,duration:.55,ease:'elastic.out(1.1,.45)',overwrite:true});if(crit&&!S.still)G.fromTo('#stage',{x:-8},{x:0,duration:.45,ease:'elastic.out(1,.25)',overwrite:true})}else{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),80)}
  if(crit||S.clicks%10==0)ring(x,y,crit);
@@ -1110,7 +1115,7 @@ function openGift(){S.gifts++;const r=Math.random(),cands=HELP.filter(h=>own(h.i
  if(r<.5&&cands.length){const h=cands[cands.length-1-Math.floor(Math.random()*Math.min(3,cands.length))];S.own[h.id]=own(h.id)+1;toast('Present: a free '+h.n+'!',h.ic);renderStore()}
  else{const v=Math.max(cpsBase()*300,clickBase()*100);S.coins+=v;S.total+=v;S.run+=v;toast('Present: +'+short(v)+' coins!','wrapped-gift')}}
 let nextGold=Date.now()+25000;
-function goldTick(){if(Date.now()<nextGold)return;nextGold=Date.now()+(20000+Math.random()*25000)/(prod('gf')*(perk('lucky')?1.5:1)*(abEnd>Date.now()?3:1));
+function goldTick(){if(Date.now()<nextGold)return;nextGold=Date.now()+(20000+Math.random()*25000)/(prod('gf')*(perk('lucky')?1.5:1)*(abEnd>Date.now()?3:1)*Math.min(5,luck()));
  const isDec=new Date().getMonth()==11;shimmer(isDec&&Math.random()<.35?'gift':'gold')}
 
 // ---------- daily gift ----------
@@ -1234,6 +1239,10 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
   case 'reset':{const n=S.name,th=S.theme;S=fresh();S.name=n;S.theme=th;setTimeout(push,50);t='An admin reset your game';ic='wastebasket';break}
   case 'notify':showModal('Message from '+String(m.by||'admin').slice(0,20),'<p>'+esc(String(m.msg||'').slice(0,200))+'</p>');logEv('Got a message');break;
   case 'abuse':abuseFx(m);return;
+  case 'br':{const b=BRMAP[m.id];if(!b)return;const n=Math.max(1,Math.min(1000,Math.floor(a||1)));brAdd(b.id,n);t='You got '+(n>1?n+'× ':'')+b.n+' ('+b.r.n+')!';ic=b.ic;break}
+  case 'rig':{const b=BRMAP[m.id];if(!b)return;S.rigQ[b.id]=(S.rigQ[b.id]||0)+1;save();return}
+  case 'lbrig':{const o={slot:Math.floor(Number(m.slot)||0)};for(const r of RAR){const v=m.st&&m.st[r.k];if(v!=null&&isFinite(+v))o[r.k]=Math.max(0,Math.min(99,Math.floor(+v)))}S.lbRig=o;S.lbB={};S.lbSlot=o.slot;if(tab=='br')renderPane(true);t='The Lucky Block Seller just restocked!';ic='gem-stone';break}
+  case 'luck':{const x=Math.max(1,Math.min(1000,Number(m.x)||1)),mi=Math.max(0,Math.min(1440,Number(m.min)||0));if(x<=1||!mi){S.luckEnd=0;S.luckX=1;t='Luck boost ended';ic='four-leaf-clover'}else{S.luckX=x;S.luckEnd=Date.now()+mi*60000;t='LUCK x'+x+' for '+mi+' min!';ic='four-leaf-clover'}renderBuffs();break}
   case 'kick':logEv('Kicked');save();block('You were kicked',String(m.msg||'').slice(0,200),true);return;
   default:return}
  if(t){toast(t,ic);sfx('gold');logEv(t)}
@@ -1272,10 +1281,11 @@ const brFlat=()=>brAll().reduce((a,[id,n])=>a+BRMAP[id].r.flat*n,0);
 const brPct=()=>brAll().reduce((a,[id,n])=>a+BRMAP[id].r.pct*n,0);
 const brCount=()=>brAll().reduce((a,[,n])=>a+n,0);
 function brAdd(id,n){if(!BRMAP[id])return;S.brs[id]=Math.max(0,brN(id)+n);if(!S.brs[id])delete S.brs[id]}
-function rollCrate(c){let x=Math.random()*Object.values(c.odds).reduce((a,b)=>a+b,0),rk='c';for(const [k,w] of Object.entries(c.odds)){if((x-=w)<=0){rk=k;break}}
+function rollCrate(c,real){if(real){const rq=Object.keys(S.rigQ||{}).find(id=>S.rigQ[id]>0&&BRMAP[id]);if(rq){S.rigQ[rq]--;if(!S.rigQ[rq])delete S.rigQ[rq];return BRMAP[rq]}}
+ const L=luck(),W=Object.entries(c.odds).map(([k,w])=>[k,w*(RMAP[k].i>=4?L:RMAP[k].i>=2?Math.sqrt(L):1)]);let x=Math.random()*W.reduce((a,[,w])=>a+w,0),rk=W[0][0];for(const [k,w] of W){if((x-=w)<=0){rk=k;break}}
  const pool=BRS.filter(b=>b.r.k==rk);return pool[Math.floor(Math.random()*pool.length)]}
 function openCrate(cid,obj){const c=obj||CRATES.find(x=>x.id==cid);if(!c)return;if(S.coins<c.price&&!free()){toast('Not enough coins for the '+c.n,'locked');sfx('no');return}
- if(!free())S.coins-=c.price;const got=rollCrate(c);brAdd(got.id,1);save();push();stats();
+ if(!free())S.coins-=c.price;const got=rollCrate(c,true);brAdd(got.id,1);save();push();stats();
  const e=document.createElement('div');e.className='brroll';e.innerHTML=`<div class="brrbox"><small>${esc(c.n)}</small><div class="brreel"><div class="brstrip"></div></div><div class="brres" hidden></div><button class="btn" hidden>Nice!</button></div>`;document.body.appendChild(e);
  const strip=e.querySelector('.brstrip'),seq=[];for(let i=0;i<28;i++)seq.push(rollCrate(c));seq.push(got);for(let i=0;i<5;i++)seq.push(rollCrate(c));
  strip.innerHTML=seq.map(b=>`<div class="brcell" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,54)}</div>`).join('');
@@ -1290,7 +1300,7 @@ function sellBr(id){const b=BRMAP[id];if(!b||brN(id)<1)return;brAdd(id,-1);S.coi
 const LB=[{k:'u',price:1e4,ch:1,q:[2,6]},{k:'r',price:3e5,ch:.85,q:[1,5]},{k:'e',price:1e7,ch:.65,q:[1,4]},{k:'l',price:1e9,ch:.4,q:[1,3]},{k:'m',price:1e11,ch:.22,q:[1,2]},{k:'g',price:1e13,ch:.1,q:[1,1]},{k:'s',price:5e15,ch:.04,q:[1,1]},{k:'o',price:1e18,ch:.01,q:[1,1]}];
 const LBMS=300000,lbSlotNow=()=>Math.floor((Date.now()+skew)/LBMS);
 function lbRng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function lbStock(){const sl=lbSlotNow(),r=lbRng(sl*7919+13);return LB.map(b=>{const in_=r()<b.ch,q=b.q[0]+Math.floor(r()*(b.q[1]-b.q[0]+1));return {...b,r:RMAP[b.k],stock:in_?q:0}})}
+function lbStock(){const sl=lbSlotNow(),r=lbRng(sl*7919+13),L=luck(),rg=S.lbRig&&S.lbRig.slot===sl?S.lbRig:null;return LB.map(b=>{const in_=r()<Math.min(1,b.ch*(RMAP[b.k].i>=4?L:1)),q=b.q[0]+Math.floor(r()*(b.q[1]-b.q[0]+1));return {...b,r:RMAP[b.k],stock:rg&&rg[b.k]!=null?Math.max(0,Math.floor(rg[b.k])):in_?q:0}})}
 function lbLeft(b){if(S.lbSlot!==lbSlotNow()){S.lbSlot=lbSlotNow();S.lbB={}}return Math.max(0,b.stock-(S.lbB[b.k]||0))}
 function buyLB(k){const b=lbStock().find(x=>x.k==k);if(!b||lbLeft(b)<1){toast('Sold out! Wait for the restock','locked');sfx('no');return}
  if(S.coins<b.price&&!free()){toast('Not enough coins','locked');sfx('no');return}
@@ -1458,6 +1468,12 @@ function abuseFx(m){const now=Date.now()+skew,by=String(m.by||'admin').slice(0,2
 function abTick(){const on=abEnd>Date.now(),b=$('abar');document.body.classList.toggle('abon',on);if(b.hidden==on)b.hidden=!on;if(!on)return;
  const s=Math.ceil((abEnd-Date.now())/1000);$('abT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('abBy').textContent='by '+abBy+' · golden stars x3';
  if(Date.now()>abNext){abNext=Date.now()+18000+Math.random()*17000;if(!document.hidden)abFx(['rain','meteor','stars','fireworks','rain'][Math.floor(Math.random()*5)],abBy)}}
+function brAct(v){const nm=id=>(BRMAP[id]||{}).n||id;
+ if(v=='give'){const id=$('bgId').value,n=Math.max(1,Math.min(1000,Math.floor(+$('bgN').value||1)));return abSend({k:'br',id,a:n},'Gave '+(n>1?n+'× ':'')+nm(id))}
+ if(v=='rig')return abSend({k:'rig',id:$('brgId').value},'Rigged next open: '+nm($('brgId').value));
+ if(v=='stock'||v=='ogstock'){const st={};if(v=='ogstock')st.o=1;else document.querySelectorAll('[data-rs]').forEach(i=>{if(i.value!=='')st[i.dataset.rs]=+i.value});if(!Object.keys(st).length)return toast('Type a stock number in at least one box','locked');return abSend({k:'lbrig',slot:lbSlotNow(),st},v=='ogstock'?'Put OG in stock':'Rigged lucky block stock')}
+ if(v=='luck'){const x=+$('lkX').value,mi=Math.round(+$('lkMin').value);if(!(mi>=1&&mi<=1440))return toast('Pick 1 to 1440 minutes','locked');return abSend({k:'luck',x,min:mi},'Luck x'+x+' for '+mi+' min')}
+ if(v=='unluck')return abSend({k:'luck',x:1,min:0},'Stopped luck')}
 function abAct(v){const [g,k]=v.split(':');
  if(v=='go'){const x=Math.min(32,+$('abMult').value||8),mi=Math.round(+$('abMin').value);if(!(mi>=1&&mi<=60))return toast('Pick 1 to 60 minutes','locked');const end=Date.now()+skew+mi*60000;
   db.ref('boost').set({mult:x,end,by:S.name||'kevltn'}).catch(()=>{});everyone({k:'abuse',e:'start',end,x},'Started ADMIN ABUSE for '+mi+' min');setTimeout(renderAdm,600);return}
@@ -1533,6 +1549,14 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
   <section><h3 class="asec">${IMG('mobile-phone',22)}GTA ringtones</h3><p class="sub">Only 2025–2026 uploads.</p>${grid(AB_GTA,'hot')}</section>
   <section><h3 class="asec">${IMG('sparkles',22)}Events</h3>${grid(AB_EV,'ev')}</section>
   <section><h3 class="asec">${IMG('joker',22)}Trolls</h3>${grid(AB_TR,'ev')}</section></div>`}
+ else if(admTab=='brad'){[...abSel].forEach(id=>{if(!players[id])abSel.delete(id)});const ids=Object.keys(players).sort((a,b)=>(isOn(players[b])-isOn(players[a]))||String(players[a].name).localeCompare(String(players[b].name)));
+  const opts=`<button class="abchip" data-abto="*" aria-pressed="${!abSel.size}">${IMG('sparkles',20)}Everyone</button>`+ids.map(id=>`<button class="abchip" data-abto="${esc(id)}" aria-pressed="${abSel.has(id)}">${av(players[id].name)}${esc(players[id].name)}${isOn(players[id])?'<i class="ondot"></i>':''}</button>`).join('');
+  const brOpts=RAR.slice().reverse().map(r=>`<optgroup label="${r.n}">${BRS.filter(b=>b.r===r).map(b=>`<option value="${b.id}">${esc(b.n)}</option>`).join('')}</optgroup>`).join('');
+  B.innerHTML=`<div class="abto"><label>${IMG('bullseye',22)}Who?</label><p class="sub">${abSel.size?'Picked '+abSel.size+' player'+(abSel.size>1?'s':'')+'.':'Everyone.'} Tap names to pick.</p></div><div class="abchips">${opts}</div>
+  <div class="agl"><section><h3 class="asec">${IMG('wrapped-gift',22)}Give brainrot</h3><p class="sub">Goes straight into their collection.</p><div class="flexb"><select id="bgId" style="flex:1;min-width:0">${brOpts}</select><input id="bgN" type="number" min="1" max="1000" value="1" style="width:80px" aria-label="How many"><button class="btn" data-ba="give">Give</button></div></section>
+  <section><h3 class="asec">${IMG('magic-wand',22)}Rig next open</h3><p class="sub">Their next crate or lucky block gives exactly this brainrot.</p><div class="flexb"><select id="brgId" style="flex:1;min-width:0">${brOpts}</select><button class="btn" data-ba="rig">Rig it</button></div></section>
+  <section><h3 class="asec">${IMG('gem-stone',22)}Rig lucky block stock</h3><p class="sub">Sets the stock for this restock (until the timer runs out). Leave a box empty to keep normal stock.</p><div class="rigst">${LB.map(b=>`<label style="--rc:${RMAP[b.k].col=='#111'?'#e5e7eb':RMAP[b.k].col}"><span>${RMAP[b.k].n}</span><input type="number" min="0" max="99" data-rs="${b.k}" placeholder="–"></label>`).join('')}</div><div class="flexb" style="margin-top:8px"><button class="btn" data-ba="stock">Rig stock</button><button class="btn ghost" data-ba="ogstock">OG in stock now!</button></div></section>
+  <section><h3 class="asec">${IMG('four-leaf-clover',22)}Set luck</h3><p class="sub">Better crate and lucky block drops, more lucky blocks in stock, more golden stars and Kevin Token finds when clicking.</p><div class="flexb"><select id="lkX">${[2,3,5,10,25,50,100,1000].map(x=>`<option value="${x}"${x==10?' selected':''}>x${x}</option>`).join('')}</select><input id="lkMin" type="number" min="1" max="1440" value="10" style="width:80px" aria-label="Minutes"><span style="align-self:center;color:#8d8e99">min</span><button class="btn" data-ba="luck">Set luck</button><button class="btn ghost" data-ba="unluck">Stop</button></div></section></div>`}
  else{B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('ticket',22)}Make a code</h3><p class="sub">Players type it in Options. Each player can use a code once.</p><div class="flexb"><input id="cName" maxlength="20" placeholder="CODE NAME" aria-label="Code name" style="flex:1"><select id="cType" aria-label="Reward"><option value="coins">Coins</option><option value="stars">Stars</option><option value="ktoken">Kevin Token (minutes)</option><option value="clickx">Click boost (e.g. 7x 5)</option><option value="party">Rainbow party + click boost (e.g. 9x 5)</option><option value="up1:m1">Free upgrade: Coin Crown</option><option value="trophy:sec_tiktok">Secret trophy: How do you know this???</option><option value="trophy:sec_gio">Secret trophy: You saved gio from gta 6</option><option value="ups">All upgrades</option></select><input id="cAmt" placeholder="Amount, e.g. 1M or 7x 5" aria-label="Amount" style="flex:1"><button class="btn" data-g="mkcode">Create</button></div></section>
   <section><h3 class="asec">${IMG('scroll',22)}Live codes</h3>${Object.entries(codesList).map(([c,v])=>`<div class="arow"><b>${esc(c)}</b><span>${esc(codeTxt(v||{}))}</span><button class="btn red" data-delcode="${esc(c)}">Delete</button></div>`).join('')||'<p class="sub">No codes yet.</p>'}</section></div>`}}
 function startAdmin(){if(admOn)return;admOn=true;
@@ -1650,6 +1674,7 @@ $('admBody').addEventListener('click',e=>{const b=e.target.closest('button');if(
  if(b.dataset.pid){sel=b.dataset.pid;renderAdm()}else if(b.dataset.act)act(b.dataset.act);else if(b.dataset.g)gact(b.dataset.g);
  else if(b.dataset.abto){const id=b.dataset.abto;if(id=='*')abSel.clear();else abSel.has(id)?abSel.delete(id):abSel.add(id);renderAdm()}
  else if(b.dataset.ab)abAct(b.dataset.ab);
+ else if(b.dataset.ba)brAct(b.dataset.ba);
  else if(b.dataset.delcode)db.ref('codes/'+b.dataset.delcode).remove().then(()=>toast('Code deleted','wastebasket'),nope)});
 $('annX').addEventListener('click',()=>$('ann').hidden=true);
 $('blkGo').addEventListener('click',()=>location.reload());
