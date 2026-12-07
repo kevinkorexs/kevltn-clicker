@@ -766,6 +766,18 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 .trpick.on{background:color-mix(in oklab,var(--rc) 35%,transparent);border-color:var(--rc)}
 .trpick .i{width:30px;height:30px}
 @media(max-width:560px){.brstat{grid-template-columns:1fr}.trcols{grid-template-columns:1fr}}
+
+.lbt{color:var(--dim);font-size:14px}.lbt b{color:var(--gold)}
+.lbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.lbcard{display:grid;justify-items:center;gap:1px;padding:10px 6px;border-radius:14px;text-align:center;background:linear-gradient(180deg,color-mix(in oklab,var(--rc) 35%,transparent),oklch(16% 0.06 285 / .75));border:2px solid var(--rc);transition:transform .15s}
+.lbcard:not([disabled]):hover{transform:translateY(-3px)}
+.lbcard .i{width:38px;height:38px;filter:drop-shadow(0 0 8px var(--rc))}
+.lbcard b{font-size:14px}.lbcard small{color:var(--dim);font-size:11px}.lbcard .num{color:var(--gold);font-weight:800;font-size:14px}.lbcard em{font-style:normal;font-size:11px;color:var(--dim)}
+.lbcard.out{opacity:.35;filter:grayscale(1)}
+.lbcard[disabled]{cursor:not-allowed}
+[data-r=o]{animation:oghue 2.4s linear infinite}
+@keyframes oghue{to{filter:hue-rotate(360deg)}}
+.brcard.lock[data-r=o]{animation:none}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -915,7 +927,7 @@ const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
 const fresh=()=>({v:4,coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
- perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},brs:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
+ perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},brs:{},lbB:{},lbSlot:0,maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
  if(!o.v||o.v<4){// carry over the older kevltn saves
@@ -1126,7 +1138,7 @@ addEventListener('hashchange',()=>{const k=Object.keys(HASH).find(k=>HASH[k]==lo
 let armed=false;
 $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.req){openReq();return}
- if(b.dataset.crate){openCrate(b.dataset.crate);return}if(b.dataset.sell){sellBr(b.dataset.sell);return}if(b.dataset.trade){openTrade();return}
+ if(b.dataset.crate){openCrate(b.dataset.crate);return}if(b.dataset.lb){buyLB(b.dataset.lb);if(tab=='br')setTimeout(()=>renderPane(true),50);return}if(b.dataset.sell){sellBr(b.dataset.sell);return}if(b.dataset.trade){openTrade();return}
  if(b.dataset.song!=null){musPlay(+b.dataset.song);return}if(b.dataset.shuf){musPlay(Math.floor(Math.random()*SONGS.length));return}if(b.dataset.mstop){musStop();return}
  if(b.dataset.perk){const p=PERKS.find(x=>x.id==b.dataset.perk);if(!p||perk(p.id)||starsAvail()<p.c)return;S.spent+=p.c;S.perks[p.id]=1;toast(p.n+' unlocked!',p.ic);sfx('quest');renderStore();renderPane();save();checkAch()}
  else if(b.dataset.claim){const q=QUESTS.find(x=>x.id==b.dataset.claim);if(qv(q)<q.need||S.claimed[q.id])return;S.claimed[q.id]=1;S.coins+=q.r;S.total+=q.r;S.run+=q.r;toast('Quest done! +'+short(q.r)+' coins',q.ic);sfx('quest');renderPane();save();checkAch()}
@@ -1241,8 +1253,8 @@ $('mdNext').addEventListener('click',()=>musPlay(musNow+1));
 $('mdX').addEventListener('click',musStop);
 
 // ---------- brainrots: collect from crates, better rarity = more coins, trade with players ----------
-const RAR=[{k:'c',n:'Common',col:'#9ca3af',flat:5,pct:.01,sell:200},{k:'r',n:'Rare',col:'#3b82f6',flat:60,pct:.03,sell:2e3},{k:'e',n:'Epic',col:'#a855f7',flat:800,pct:.08,sell:5e4},
- {k:'l',n:'Legendary',col:'#f59e0b',flat:12e3,pct:.2,sell:1e6},{k:'m',n:'Mythic',col:'#ef4444',flat:2e5,pct:.5,sell:5e7},{k:'g',n:'Brainrot God',col:'#22d3ee',flat:4e6,pct:1.25,sell:5e9},{k:'s',n:'Secret',col:'#111',flat:1e8,pct:3,sell:5e11}];
+const RAR=[{k:'c',n:'Common',col:'#9ca3af',flat:5,pct:.01,sell:200},{k:'u',n:'Uncommon',col:'#22c55e',flat:20,pct:.02,sell:700},{k:'r',n:'Rare',col:'#3b82f6',flat:60,pct:.03,sell:2e3},{k:'e',n:'Epic',col:'#a855f7',flat:800,pct:.08,sell:5e4},
+ {k:'l',n:'Legendary',col:'#f59e0b',flat:12e3,pct:.2,sell:1e6},{k:'m',n:'Mythic',col:'#ef4444',flat:2e5,pct:.5,sell:5e7},{k:'g',n:'Brainrot God',col:'#22d3ee',flat:4e6,pct:1.25,sell:5e9},{k:'s',n:'Secret',col:'#111',flat:1e8,pct:3,sell:5e11},{k:'o',n:'OG',col:'#ff3df5',flat:5e9,pct:10,sell:5e14}];
 const RMAP={};RAR.forEach((r,i)=>{r.i=i;RMAP[r.k]=r});
 const BRS=[['noobini','Noobini Pizzanini','pizza','c'],['timcheese','Tim Cheese','cookie','c'],['lirili','Lirilì Larilà','herb','c'],['pipikiwi','Pipi Kiwi','cherries','c'],
  ['trippi','Trippi Troppi','dolphin','r'],['tungtung','Tung Tung Tung Sahur','wood','r'],['boneca','Boneca Ambalabu','mushroom','r'],
@@ -1250,10 +1262,10 @@ const BRS=[['noobini','Noobini Pizzanini','pizza','c'],['timcheese','Tim Cheese'
  ['tralalero','Tralalero Tralala','shark','l'],['bombardiro','Bombardiro Crocodilo','rocket','l'],['ballerina','Ballerina Cappuccina','butterfly','l'],
  ['frigo','Frigo Camelo','ice','m'],['bombombini','Bombombini Gusini','eagle','m'],['orangutini','Orangutini Ananassini','lion','m'],
  ['vacca','La Vacca Saturno Saturnita','ringed-planet','g'],['cocofanto','Cocofanto Elefanto','moai','g'],
- ['combinasion','La Grande Combinasion','crown','s'],['garama','Garama and Madundung','dragon','s'],['fluriflura','Fluriflura','feather','c'],['talpa','Talpa Di Fero','hammer','c'],['svinina','Svinina Bombardino','firecracker','c'],['footera','Gangster Footera','soccer-ball','r'],['bandito','Bandito Bobritto','boxing-glove','r'],['cacto','Cacto Hipopotamo','coral','r'],['tatata','Ta Ta Ta Ta Sahur','drum','r'],['trictrac','Tric Trac Baraboom','collision','r'],['trulimero','Trulimero Trulicina','cat','e'],['crostini','Bambini Crostini','doughnut','e'],['bananita','Bananita Dolphinita','water-wave','e'],['perochello','Perochello Lemonchello','lollipop','e'],['bicus','Brri Brri Bicus Dicus Bombicus','bow-and-arrow','e'],['burbaloni','Burbaloni Loliloli','bubbles','l'],['crabracadabra','Chef Crabracadabra','magic-wand','l'],['cactuseli','Lionel Cactuseli','sports-medal','l'],['glorbo','Glorbo Fruttodrillo','balloon','l'],['octopusini','Blueberrinni Octopusini','octopus','l'],['toasterino','Rhino Toasterino','brick','m'],['cavallo','Cavallo Virtuoso','guitar','m'],['gorillo','Gorillo Watermelondrillo','flexed-biceps','m'],['girafa','Girafa Celestre','telescope','g'],['gattatino','Gattatino Neonino','light-bulb','g'],['odin','Odin Din Din Dun','bell','g'],['trenostruzzo','Trenostruzzo Turbo 3000','delivery-truck','g'],['tralaleritos','Los Tralaleritos','dna','s'],['graipuss','Graipuss Medussi','crystal-ball','s'],['pothotspot','Pot Hotspot','satellite','s'],['chicleteira','Chicleteira Bicicleteira','yo-yo','s'],['nuclearo','Nuclearo Dinossauro','atom-symbol','s'],['strawberry','Strawberry Elephant','unicorn','s'],['cannelloni','Dragon Cannelloni','volcano','s']].map(([id,n,ic,r])=>({id,n,ic,r:RMAP[r]}));
+ ['combinasion','La Grande Combinasion','crown','s'],['garama','Garama and Madundung','dragon','s'],['fluriflura','Fluriflura','feather','c'],['talpa','Talpa Di Fero','hammer','c'],['svinina','Svinina Bombardino','firecracker','c'],['footera','Gangster Footera','soccer-ball','r'],['bandito','Bandito Bobritto','boxing-glove','r'],['cacto','Cacto Hipopotamo','coral','r'],['tatata','Ta Ta Ta Ta Sahur','drum','r'],['trictrac','Tric Trac Baraboom','collision','r'],['trulimero','Trulimero Trulicina','cat','e'],['crostini','Bambini Crostini','doughnut','e'],['bananita','Bananita Dolphinita','water-wave','e'],['perochello','Perochello Lemonchello','lollipop','e'],['bicus','Brri Brri Bicus Dicus Bombicus','bow-and-arrow','e'],['burbaloni','Burbaloni Loliloli','bubbles','l'],['crabracadabra','Chef Crabracadabra','magic-wand','l'],['cactuseli','Lionel Cactuseli','sports-medal','l'],['glorbo','Glorbo Fruttodrillo','balloon','l'],['octopusini','Blueberrinni Octopusini','octopus','l'],['toasterino','Rhino Toasterino','brick','m'],['cavallo','Cavallo Virtuoso','guitar','m'],['gorillo','Gorillo Watermelondrillo','flexed-biceps','m'],['girafa','Girafa Celestre','telescope','g'],['gattatino','Gattatino Neonino','light-bulb','g'],['odin','Odin Din Din Dun','bell','g'],['trenostruzzo','Trenostruzzo Turbo 3000','delivery-truck','g'],['tralaleritos','Los Tralaleritos','dna','s'],['graipuss','Graipuss Medussi','crystal-ball','s'],['pothotspot','Pot Hotspot','satellite','s'],['chicleteira','Chicleteira Bicicleteira','yo-yo','s'],['nuclearo','Nuclearo Dinossauro','atom-symbol','s'],['strawberry','Strawberry Elephant','unicorn','o'],['kevintoken','Kevin Token','kcoin','o'],['cannelloni','Dragon Cannelloni','volcano','s'],['pipiwatermelon','Pipi Watermelon','cherries','u'],['tracoducotulu','Tracoducotulu Delapeladustuz','paw-prints','u'],['penguino','Penguino Cocosino','snowman','u'],['salamino','Salamino Penguino','ice','u'],['pipicorni','Pipi Corni','herb','u'],['trippatroppa','Trippa Troppa Tralala','dolphin','u'],['frulli','Frulli Frulla','bubbles','u'],['ganganzelli','Ganganzelli Trulala','yo-yo','u'],['spiderini','Chimpanzini Spiderini','bow-and-arrow','s'],['agarrini','Agarrini la Palini','hammer','s'],['tralaleritas','Las Tralaleritas','shark','s'],['vaquitas','Las Vaquitas Saturnitas','ringed-planet','s'],['jobjob','Job Job Job Sahur','wood','s'],['losmatteos','Los Matteos','ninja','s'],['esok','Esok Sekolah','scroll','s'],['combinasionas','Los Combinasionas','crown','s'],['ketupat','Ketupat Kepat','wrapped-gift','s'],['tralaledon','Tralaledon','dragon','s'],['supreme','La Supreme Combinasion','gem-stone','s'],['hotspotsitos','Los Hotspotsitos','satellite','s'],['sahurcombi','La Sahur Combinasion','drum','s'],['ketchuru','Ketchuru and Musturu','hot-pepper','s'],['spaghetti','Spaghetti Tualetti','water-wave','s'],['noomyhotspot','Los Nooo My Hotspotsitos','mobile-phone','s'],['tacorita','Tacorita Bicicleta','delivery-truck','s'],['tictac','Tictac Sahur','alarm-clock','s'],['extinct','La Extinct Grande','volcano','s'],['celularcini','Celularcini Viciosini','mobile-phone','s'],['losbros','Los Bros','raised-fist','s'],['lassis','Las Sis','love-you-gesture','s'],['puggy','Money Money Puggy','money-bag','s'],['torrtuginni','Torrtuginni Dragonfrutini','dragon','s'],['chicleteiras','Los Chicleteiras','yo-yo','s'],['mariachi','Mariachi Corazoni','guitar','s'],['quesadilla','Quesadilla Crocodila','pizza','s'],['sixseven','67','game-die','s'],['burguro','Burguro and Fryuro','cookie','s'],['eviledon','Eviledon','ghost','s'],['lavadorito','Lavadorito Spinito','cyclone','s'],['fragola','Fragola La La La','cherries','s'],['losprimos','Los Primos','victory-hand','s'],['tangtang','Tang Tang Keletang','drum','s'],['gobblino','Gobblino Uniciclino','eagle','s'],['meowl','Meowl','owl','s'],['moby','Capitano Moby','anchor','s'],['swagsoda','Swag Soda','test-tube','s'],['chillin','Chillin Chili','hot-pepper','s'],['spaghettis','Los Spaghettis','water-wave','s'],['spookygrande','La Spooky Grande','ghost','s'],['spookypumpky','Spooky and Pumpky','candy','s'],['horseman','Headless Horseman','crossed-swords','s'],['sammyni','Sammyni Spyderini','bow-and-arrow','s'],['mobilis','Los Mobilis','laptop','s'],['worl','W or L','trophy','s'],['los67','Los 67','game-die','s'],['cookimilki','Cooki and Milki','cookie','s'],['rangring','Rang Ring Bus','delivery-truck','s'],['guest666','Guest 666','alien','s']].map(([id,n,ic,r])=>({id,n,ic,r:RMAP[r]}));
 const BRMAP={};BRS.forEach(b=>BRMAP[b.id]=b);
-const CRATES=[{id:'basic',n:'Basic Crate',ic:'wrapped-gift',price:1e3,odds:{c:70,r:25,e:5}},{id:'gold',n:'Golden Crate',ic:'trophy',price:1e6,odds:{c:30,r:40,e:22,l:7,m:1}},
- {id:'cosmic',n:'Cosmic Crate',ic:'ringed-planet',price:1e9,odds:{r:25,e:35,l:27,m:10,g:2.8,s:.2}},{id:'galaxy',n:'Galaxy Crate',ic:'shooting-star',price:1e12,odds:{e:20,l:35,m:30,g:13,s:2}},{id:'god',n:'Brainrot God Crate',ic:'crown',price:1e15,odds:{l:25,m:40,g:28,s:7}}];
+const CRATES=[{id:'basic',n:'Basic Crate',ic:'wrapped-gift',price:1e3,odds:{c:55,u:25,r:15,e:5}},{id:'gold',n:'Golden Crate',ic:'trophy',price:1e6,odds:{c:15,u:20,r:35,e:21,l:8,m:1}},
+ {id:'cosmic',n:'Cosmic Crate',ic:'ringed-planet',price:1e9,odds:{r:25,e:35,l:27,m:10,g:2.8,s:.2}},{id:'galaxy',n:'Galaxy Crate',ic:'shooting-star',price:1e12,odds:{e:20,l:35,m:30,g:13,s:2}},{id:'god',n:'Brainrot God Crate',ic:'crown',price:1e15,odds:{l:25,m:40,g:27.5,s:7,o:.5}}];
 const brN=id=>S.brs&&S.brs[id]||0;
 const brAll=()=>Object.entries(S.brs||{}).filter(([id,n])=>BRMAP[id]&&n>0);
 const brFlat=()=>brAll().reduce((a,[id,n])=>a+BRMAP[id].r.flat*n,0);
@@ -1262,23 +1274,39 @@ const brCount=()=>brAll().reduce((a,[,n])=>a+n,0);
 function brAdd(id,n){if(!BRMAP[id])return;S.brs[id]=Math.max(0,brN(id)+n);if(!S.brs[id])delete S.brs[id]}
 function rollCrate(c){let x=Math.random()*Object.values(c.odds).reduce((a,b)=>a+b,0),rk='c';for(const [k,w] of Object.entries(c.odds)){if((x-=w)<=0){rk=k;break}}
  const pool=BRS.filter(b=>b.r.k==rk);return pool[Math.floor(Math.random()*pool.length)]}
-function openCrate(cid){const c=CRATES.find(x=>x.id==cid);if(!c)return;if(S.coins<c.price&&!free()){toast('Not enough coins for the '+c.n,'locked');sfx('no');return}
+function openCrate(cid,obj){const c=obj||CRATES.find(x=>x.id==cid);if(!c)return;if(S.coins<c.price&&!free()){toast('Not enough coins for the '+c.n,'locked');sfx('no');return}
  if(!free())S.coins-=c.price;const got=rollCrate(c);brAdd(got.id,1);save();push();stats();
  const e=document.createElement('div');e.className='brroll';e.innerHTML=`<div class="brrbox"><small>${esc(c.n)}</small><div class="brreel"><div class="brstrip"></div></div><div class="brres" hidden></div><button class="btn" hidden>Nice!</button></div>`;document.body.appendChild(e);
  const strip=e.querySelector('.brstrip'),seq=[];for(let i=0;i<28;i++)seq.push(rollCrate(c));seq.push(got);for(let i=0;i<5;i++)seq.push(rollCrate(c));
- strip.innerHTML=seq.map(b=>`<div class="brcell" style="--rc:${b.r.col}">${IMG(b.ic,54)}</div>`).join('');
+ strip.innerHTML=seq.map(b=>`<div class="brcell" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,54)}</div>`).join('');
  requestAnimationFrame(()=>{strip.style.transform=`translateX(calc(-${(seq.length-6)*96}px + 50% - 45px))`});
  let tk=0;const ti=setInterval(()=>{if(++tk<22)sfx('click');else clearInterval(ti)},110);
  setTimeout(()=>{const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',got.r.col);r.innerHTML=`${IMG(got.ic,70)}<b>${esc(got.n)}</b><span>${got.r.n}</span><em>+${short(got.r.flat)}/s · +${Math.round(got.r.pct*100)}% coins</em>`;
   const bt=e.querySelector('button');bt.hidden=false;bt.onclick=()=>e.remove();if(got.r.i>=3){sfx('gold');setTimeout(()=>sfx('quest'),200);burst&&burst()}else sfx('buy');
   logEv('Unboxed '+got.n+' ('+got.r.n+')');if(tab=='br')renderPane(true)},2600)}
 function sellBr(id){const b=BRMAP[id];if(!b||brN(id)<1)return;brAdd(id,-1);S.coins+=b.r.sell;S.total+=b.r.sell;S.run+=b.r.sell;save();push();stats();toast('Sold '+b.n+' for '+short(b.r.sell),'money-bag');sfx('buy');renderPane(true)}
+
+// ----- lucky block seller: shared stock for everyone, restocks every 5 minutes -----
+const LB=[{k:'u',price:1e4,ch:1,q:[2,6]},{k:'r',price:3e5,ch:.85,q:[1,5]},{k:'e',price:1e7,ch:.65,q:[1,4]},{k:'l',price:1e9,ch:.4,q:[1,3]},{k:'m',price:1e11,ch:.22,q:[1,2]},{k:'g',price:1e13,ch:.1,q:[1,1]},{k:'s',price:5e15,ch:.04,q:[1,1]},{k:'o',price:1e18,ch:.01,q:[1,1]}];
+const LBMS=300000,lbSlotNow=()=>Math.floor((Date.now()+skew)/LBMS);
+function lbRng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function lbStock(){const sl=lbSlotNow(),r=lbRng(sl*7919+13);return LB.map(b=>{const in_=r()<b.ch,q=b.q[0]+Math.floor(r()*(b.q[1]-b.q[0]+1));return {...b,r:RMAP[b.k],stock:in_?q:0}})}
+function lbLeft(b){if(S.lbSlot!==lbSlotNow()){S.lbSlot=lbSlotNow();S.lbB={}}return Math.max(0,b.stock-(S.lbB[b.k]||0))}
+function buyLB(k){const b=lbStock().find(x=>x.k==k);if(!b||lbLeft(b)<1){toast('Sold out! Wait for the restock','locked');sfx('no');return}
+ if(S.coins<b.price&&!free()){toast('Not enough coins','locked');sfx('no');return}
+ S.lbB[k]=(S.lbB[k]||0)+1;openCrate(null,{id:'lb_'+k,n:b.r.n+' Lucky Block',price:b.price,odds:{[k]:1}})}
+function luckyHtml(){const st=lbStock(),left=LBMS-((Date.now()+skew)%LBMS),m=Math.floor(left/60000),sc=Math.floor(left%60000/1000);
+ return `<div class="brhrow"><h3 class="brh">Lucky Block Seller</h3><span class="lbt">Restock in <b class="num" id="lbT">${m}:${String(sc).padStart(2,'0')}</b></span></div>
+ <div class="lbgrid">${st.map(b=>{const l=lbLeft(b),out=b.stock<1;return `<button class="lbcard${out?' out':''}" data-lb="${b.k}" data-r="${b.k}" style="--rc:${b.r.col}"${out||l<1?' disabled':''}>${IMG('gem-stone',38)}<b>${b.r.n}</b><small>Lucky Block</small><span class="num">${free()?'FREE':short(b.price)}</span><em>${out?'Not in stock':l<1?'Sold out':l+' left'}</em></button>`}).join('')}</div>
+ <p class="sub" style="margin-top:6px">Everyone sees the same stock. Rare blocks only show up sometimes, OG is super rare.</p>`}
+setInterval(()=>{if(tab!='br')return;const t=$('lbT');if(!t)return;const left=LBMS-((Date.now()+skew)%LBMS);t.textContent=Math.floor(left/60000)+':'+String(Math.floor(left%60000/1000)).padStart(2,'0');if(left<1100)setTimeout(()=>renderPane(true),1200)},1000);
 function brPane(){const own=brAll().sort((a,b)=>BRMAP[b[0]].r.i-BRMAP[a[0]].r.i);
  return `<div class="brstat"><div><span>Brainrots</span><b class="num">${brCount()}</b></div><div><span>Coins per second</span><b class="num">+${short(brFlat())}</b></div><div><span>Coin boost</span><b class="num">+${Math.round(brPct()*100)}%</b></div></div>
+ ${luckyHtml()}
  <h3 class="brh">Crates</h3><div class="crates">${CRATES.map(c=>`<button class="crate" data-crate="${c.id}"${S.coins<c.price&&!free()?' data-poor="1"':''}>${IMG(c.ic,46)}<b>${c.n}</b><span class="num">${free()?'FREE':short(c.price)}</span><small>${Object.entries(c.odds).map(([k,w])=>`<i style="color:${RMAP[k].col==='#111'?'#e5e7eb':RMAP[k].col}">${RMAP[k].n} ${w}%</i>`).join('')}</small></button>`).join('')}</div>
  <div class="brhrow"><h3 class="brh">Your collection</h3>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button>`:''}</div>
- ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=BRMAP[id];return `<div class="brcard" style="--rc:${b.r.col}">${IMG(b.ic,52)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span><small>+${short(b.r.flat)}/s · +${Math.round(b.r.pct*100)}%</small><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${id}">Sell ${short(b.r.sell)}</button></div></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
- <h3 class="brh">All brainrots</h3><div class="brgrid sm">${BRS.map(b=>`<div class="brcard${brN(b.id)?'':' lock'}" style="--rc:${b.r.col}">${IMG(b.ic,40)}<b>${brN(b.id)?esc(b.n):'???'}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
+ ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=BRMAP[id];return `<div class="brcard" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,52)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span><small>+${short(b.r.flat)}/s · +${Math.round(b.r.pct*100)}%</small><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${id}">Sell ${short(b.r.sell)}</button></div></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
+ <h3 class="brh">All brainrots</h3><div class="brgrid sm">${BRS.map(b=>`<div class="brcard${brN(b.id)?'':' lock'}" data-r="${b.r.k}" style="--rc:${b.r.col}">${IMG(b.ic,40)}<b>${brN(b.id)?esc(b.n):'???'}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
 
 // ----- trading brainrots (escrow: your side is held until they answer) -----
 let trOut={};try{trOut=JSON.parse(lsGet('kv-trout')||'{}')}catch(e){}
