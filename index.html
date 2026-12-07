@@ -333,6 +333,25 @@ body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 .abjump .i{width:min(80vw,80vh);height:min(80vw,80vh)}
 .abto .i,.abhero .asec .i{width:22px;height:22px}
 .agl section.abhero{background:linear-gradient(135deg,#3a0f18,#121317);border-color:#6a1a28}
+
+/* ---------- music dock (Spotify player) ---------- */
+.mdock{position:fixed;left:12px;bottom:12px;z-index:62;width:min(340px,calc(100vw - 24px));background:#121317;border:1px solid #2a2b33;border-radius:16px;padding:8px;box-shadow:0 14px 34px -10px #000}
+.mdock[hidden]{display:block!important;visibility:hidden;pointer-events:none;position:fixed;left:-9999px}
+.mdhd{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
+.mdhd .i{width:24px;height:24px}
+.mdhd div{flex:1;min-width:0}
+.mdhd small{display:block;color:#8d8e99;font-size:11px}
+.mdhd b{display:block;font:700 14px 'Rubik',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdhd button{width:34px;height:34px;border-radius:9px;background:#1f2027;color:#fff;font-size:15px}
+#spHost,#spHost iframe{display:block;width:100%;border:0;border-radius:12px}
+.songs{display:grid;gap:6px;margin-top:12px}
+.song{display:grid;grid-template-columns:34px minmax(0,1fr) 30px;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:12px;background:oklch(18% 0.06 285 / .7);border:1px solid var(--line);color:var(--ink);font:600 15px 'Rubik',sans-serif}
+.song:hover{background:oklch(24% 0.08 285 / .8)}
+.song.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.song span:first-child{color:var(--dim);font-weight:800;text-align:center}
+.song b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.song i{font-style:normal;text-align:center}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -502,6 +521,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
     <button class="tab" data-t="quest"><img src="img/scroll.webp" alt="" width="26" height="26">Quests<b class="dot"></b></button>
     <button class="tab" data-t="reb"><img src="img/counterclockwise-arrows-button.webp" alt="" width="26" height="26">Rebirth<b class="dot"></b></button>
     <button class="tab" data-t="stats"><img src="img/bar-chart.webp" alt="" width="26" height="26">Stats</button>
+    <button class="tab" data-t="music"><img src="img/headphone.webp" alt="" width="26" height="26">Music</button>
     <button class="tab" data-t="set"><img src="img/gear.webp" alt="" width="26" height="26">Options</button>
   </div>
   <div class="pane" id="pane"></div>
@@ -583,6 +603,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
+<div class="mdock" id="mdock" hidden role="region" aria-label="Music player"><div class="mdhd"><img class="i" src="img/headphone.webp" alt="" width="24" height="24"><div><small id="mdBy">Now playing</small><b id="mdT"></b></div><button id="mdNext" aria-label="Next song">⏭</button><button id="mdX" aria-label="Stop music and close">✕</button></div><div id="spHost"></div></div>
 <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox"><h2 id="mT"></h2><div id="mB"></div><div id="mF"></div></div></div>
 <div id="block" hidden><div><img src="img/locked.webp" alt="" width="80" height="80"><h2 id="blkT"></h2><p id="blkM"></p><button class="btn" id="blkGo">Rejoin</button></div></div>
 <div class="kacc" id="kacc" hidden aria-live="assertive"><div class="kbig" aria-hidden="true">KEVIN SHOP ACCESS</div><div class="kstreak l"></div><div class="kstreak r"></div><div class="kcard"><div class="kemb"><div class="krays"></div><img src="img/kcoin.webp" alt="" width="130" height="130"></div><div class="kwrap"><div class="kbolt l"></div><div class="kshield"><div class="kin"><small>YOU FOUND</small><b>KEVIN SHOP<br>ACCESS</b><em id="kaccSub">Everything is FREE</em></div></div><div class="kbolt r"></div></div></div></div>
@@ -723,7 +744,7 @@ const PERKS=[
  {id:'auto',n:'Auto Clicker',ic:'robot',d:'Clicks the coin 5 times every second for you.',c:20},
  {id:'starpow',n:'Star Power',ic:'glowing-star',d:'Each star gives +15% instead of +10%.',c:30},
  {id:'discount',n:'Coin Coupon',ic:'ticket',d:'Helpers cost 10% less.',c:50}];
-const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'rebirth',stats:'stats',set:'options'};
+const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'rebirth',stats:'stats',music:'music',set:'options'};
 
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
@@ -839,6 +860,7 @@ function renderPane(quiet){
   <p class="sub num" id="rebTxt" style="text-align:center;margin-top:6px">Next star at ${short(Math.pow(st+1,2)*1e6)} coins this run</p>
   <p class="warn">Rebirth resets your coins, helpers and upgrades. You keep trophies, quests, stars and star perks.</p>
   <button class="btn" id="doReb" style="width:100%;min-height:52px;font-size:20px" ${st<1?'disabled':''}>${st<1?'Earn 1M coins this run to rebirth':'Rebirth for '+st+' star'+(st>1?'s':'')}</button>`+starShop()}
+ else if(tab=='music'){h=H('headphone','Music','Edit Funks by kevltn, played with Spotify. Signed in to Spotify? You get full songs. If not, 30-second previews.')+`<div class="mrow"><button class="btn" data-shuf="1">${IMG('game-die',20)}Shuffle</button>${musNow>=0?'<button class="btn ghost" data-mstop="1">Stop</button>':''}</div><div class="songs">${SONGS.map(([t],i)=>`<button class="song${i==musNow?' on':''}" data-song="${i}"><span>${i+1}</span><b>${esc(t)}</b><i>${i==musNow?IMG('speaker-high-volume',22):'▶'}</i></button>`).join('')}</div>`}
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
  else h=H('gear','Options','Your game saves in this browser automatically.')+
   `${online?`<div class="row">${IMG('waving-hand',44)}<div><h3>Account</h3><p>${acct?'Logged in as '+esc(S.name):'Not logged in'}</p></div>${acct?'<button class="btn ghost" id="logout">Log out</button>':'<button class="btn" id="login">Log in</button>'}</div>`:`<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>`}
@@ -936,6 +958,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)re
 addEventListener('hashchange',()=>{const k=Object.keys(HASH).find(k=>HASH[k]==location.hash.slice(1));if(k&&k!=tab){tab=k;renderPane()}});
 let armed=false;
 $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.song!=null){musPlay(+b.dataset.song);return}if(b.dataset.shuf){musPlay(Math.floor(Math.random()*SONGS.length));return}if(b.dataset.mstop){musStop();return}
  if(b.dataset.perk){const p=PERKS.find(x=>x.id==b.dataset.perk);if(!p||perk(p.id)||starsAvail()<p.c)return;S.spent+=p.c;S.perks[p.id]=1;toast(p.n+' unlocked!',p.ic);sfx('quest');renderStore();renderPane();save();checkAch()}
  else if(b.dataset.claim){const q=QUESTS.find(x=>x.id==b.dataset.claim);if(qv(q)<q.need||S.claimed[q.id])return;S.claimed[q.id]=1;S.coins+=q.r;S.total+=q.r;S.run+=q.r;toast('Quest done! +'+short(q.r)+' coins',q.ic);sfx('quest');renderPane();save();checkAch()}
  else if(b.id=='doReb'){const st=starsFor();if(st<1)return;S.stars+=st;S.reb++;S.coins=0;S.run=0;S.own=perk('kit')?{noob:15,robot:5}:{};S.ups={};S.buffs=[];combo=1;toast('Reborn with '+st+' new star'+(st>1?'s':'')+'!','counterclockwise-arrows-button');renderStore();renderPane();renderBuffs();save();checkAch()}
@@ -1035,6 +1058,18 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
  if(t){toast(t,ic);sfx('gold');logEv(t)}
  lastSig='';renderStore();renderPane(true);renderBuffs();stats();save();checkAch()}
 
+// ----- music: the "Edit Funks" Spotify playlist, played with Spotify's own embed player -----
+const SONGS=[["MONTAGEM RADICATE - Slowed", "6cYXcGkGfaWO8sevns2ZnP"], ["MONTAGEM PEGADORA - Slowed", "1xKMSHgGIQ26RhDDxmIjan"], ["MI MI MI - TRVXER, HEXDLESS, LXST GARDEN HARDTEKK SUPER SLOWED MIX", "06mVOsM1fBvwxFSRyZzKMO"], ["MONTAGEM RITMO ASTRAL (SLOWED)", "1wOgtAfNr4ybN8SlUZS7bb"], ["Meow Meow - Slowed", "4NtjLD6HIXwWRwdUF8ua9n"], ["MONTAGEM BATIMENTO 2 - ALT VER - Ultra Slowed", "6gBLuwKKgd7KqiyGfJlEHb"], ["MONTAGEM ORBITA ESPECIAL 2", "6fmm08xNTDHvP6a0TxAR6M"], ["AQUATIC FUNK", "1b4rrLrIjBYvbwXuCSp1bh"], ["SEEK PHONK - Slowed", "7FEazRyo2Tw1jq1Kupz7ro"], ["Montagem Fluxo Torcido", "20hsTsT1TfrRnBnpv99WSu"], ["MONTAGEM TAGOS - SUPER SLOWED", "5nMFlknsrOtBbuZHM40Blx"], ["MONTAGEM VOZES ESPAÇO - Super Slowed", "0Av5PRWSnROk7ViaoampOv"], ["EZ WIN - Ultra Slowed", "61gJetzrI6yl8gT2TJv4tS"], ["MONTAGEM BATIMENTO - Super Slowed", "6wlk9fkLl6B2W1cQ513uX8"], ["Montagem Erva - Slowed", "60VuIPXpsCgNhh8hkmsA7b"], ["MONTAGEM DANZA - Slowed", "2XAnztlg7XMUL8Fpf0udLo"], ["TRILLIUM HARDTEKK", "7hPwUxGo7YgQFFYDynDQwp"], ["Funk Do Nuh - Super Slowed", "5p5HLUwOaTDZmpuNFMfSBg"], ["MONTAGEM ÁUREA - Ultra Slowed", "12GmgOdhHFVqMpUwmyqZnq"], ["MONTAGEM UNNAMED - Mega Slowed", "1zaBvgXXHhBHK4gA9TIA1a"], ["NATI NATI - Slowed", "34P9yL4o8wcR4jBhU5oHD0"], ["CHOP MAGIA - Ultra Slowed", "0GXlPnwVKA3k3lk2S8a46g"], ["MONTAGEM LUNAR TALENTO - Super Slowed", "5uUZotlmEXYYavJgV2fp42"], ["Montagem Inferno Renicht - Super Slowed", "2ivrxn5uv8zMl0tu9w2Y90"], ["Noite De Esmeralda - Super Slowed", "1HnVuaP7cHtoPol0rTpDlN"], ["LAST CHANCE FUNK - Alt Version Ultra Slowed", "5SlF56vCc24nkwWF6QjGFH"], ["MONTAGEM PORRADAO - Slowed", "1msYYfqdyUvPYFPQjxaKzm"], ["MONTAGEM VOZES ALCANCAR - Super Slowed", "0EApm1nUl9XD2eOL8RNkGK"], ["REALMENTE FUNK - Super Slowed", "1FcBps2X1Q0ntHp2tMxlUU"], ["LUA MORTE - Ultra Slowed", "0IrRGutc3vgeP6bqdbLEAA"], ["Super Fenix Ritmada - Slowed", "2baWHdQ36CpWLVMeSkptnp"], ["MONTAGEM BOULEVARD - Super Slowed", "7FaHdWmjSRfomoLsTkMbSJ"], ["MONTAGEM ECLIPSE - Super Slowed", "2sSuUb3lQigBcQ16U8lDtN"], ["MONTAGEM PRAGA CAVALONA 2 - Super Slowed", "6EXPdaBhYGFaHQ5ymAyr7N"], ["Montagem Rebirth Invulnera - Super Slowed", "0NfmB4LVjonfNZ4rkHr0lO"], ["SENTANA VIKI - Ultra Slowed", "20xU1WOViQ5BGYWDBgz5lb"], ["Sem Tempo (Hardstyle Remix) - Slowed", "4Bba78XTiZKGtQRsBSSX0j"], ["NOOT NOOT FUNK (Slowed)", "2Q8i14hwpIYoIU70rKUzPl"], ["MONTAGEM LIMITADO PRIMEIRO - Slowed", "6nqXNofhx6rRYq02WGisMm"], ["MONTAGEM VOZES ESTRELA - Ultra Slowed", "7bN3VBlRgXqFsoCIn0itpI"], ["BRISA TE LEVAR - SUPER SLOWED", "3nAWDZR895qtXw7Ij6YQfH"], ["Si si siii Funk", "37SuxyKDrlFJ7Ol1ylPMr6"], ["MONTAGEM VOZES MELODICAO - Super Slowed", "0xDd50g1P1dJ4j4Np4uD9H"], ["MONTAGEM VAI TOMA - Ultra Slowed", "0fzJHtnnurO2IGOMzWyfMA"], ["MONTAGEM INFERNO SURREAL 2.0 - Super Slowed", "6iPHnZL7RLSUt6X3szymwX"], ["MONTAGEM PERIGOSA - Slowed", "234KD55nuUtWSIvXFW1kJY"], ["MANDE MANDE - Ultra Slowed", "6aXyzdSQcuNdmcWY3GHvzF"], ["MONTAGEM GEMINI - ULTRA SLOWED", "2WTVGxrTzqV4Rh7FIcAAss"], ["BIRDS FUNK - Slowed", "4M5DxCGk8b4cLlyiEI6Luz"], ["MOVIMENTACAO - Slowed", "5KcJIGhdofPxiHgHOHRcXq"], ["Montagem Vai Brincar", "0vr2QDwniVA442plx8c7cD"], ["WA WA WA FUNK", "6qGSV7RNGF0MgP5pAH7Tsx"], ["MONTAGEM CONTAGION - Ultra Slowed", "59nDEhR6JFpqZlygumQAa9"], ["MONTAGEM FUEGO HARDSTYLE (ULTRA SLOWED)", "5iIM4ecTnWsf0TWjkzv23N"], ["SUA CAVALONA - Hardstyle Remix - Ultra Slowed", "1aZ0bDhREd7qjxHywN6xdw"], ["SEM CONTROLE - Slowed", "74cfBO16aY8GVfy9EfeCgl"], ["MONTAGEM ESTRELA ZZXWNCH - Slowed", "0kpfCqUaOllz1ro0kTfeRw"], ["MONTAGEM OURO - Ultra Slowed", "1F0mLOTy1noISHMiNTHyZb"], ["MONTAGEM CHATEADO - Super Slowed", "0YGNtrdcLxvSktphmvTuws"], ["GLOW - Super Slowed", "5zz02mgSYlv6jXCEFXi1FM"], ["Montagem Vai Brincar - Super Slowed", "7ancXQViib5V2XCvLcqG10"], ["pyro - slowed", "1Un1WVE52eaDIGRXNQqGej"], ["We Know Better", "3IRLTkKCF3x3w73D0jCMFQ"], ["MONTAGEM TOZES AEI - Super Slowed", "3bjpx0GdaYwvxOuhyuCahf"], ["MONTAGEM URANIUM - Slowed", "7N3H0T7EgeflYdKd68lvIV"], ["SUA CHAMA - Super Slowed", "37ehHXzfLcrXpieqnMqFUx"], ["RETINES TEKK - Super Slowed", "7zmcfxs6oKR7KV64yfXzZg"], ["Party Funk - Slowed", "0Dlyxgz1tyQO6hWdZJKsY3"]];
+let spCtl=null,spWant=false,musNow=-1;
+window.onSpotifyIframeApiReady=API=>{API.createController($('spHost'),{width:'100%',height:80,uri:'spotify:track:'+SONGS[Math.max(0,musNow)][1]},c=>{spCtl=c;
+ c.addListener('ready',()=>{if(spWant){spWant=false;try{c.play()}catch(e){}}});
+ c.addListener('playback_update',e=>{const d=e&&e.data;if(d&&!d.isPaused&&d.duration&&d.position>=d.duration-600&&musNow>=0&&!c._adv){c._adv=1;setTimeout(()=>{c._adv=0;musPlay(musNow+1)},800)}});
+ if(musNow>=0)musPlay(musNow)})};
+function musPlay(i,by){i=((i%SONGS.length)+SONGS.length)%SONGS.length;musNow=i;const d=$('mdock');d.hidden=false;$('mdT').textContent=SONGS[i][0];$('mdBy').textContent=by?'Played by '+by:'Now playing';
+ if(tab=='music')renderPane(true);if(!spCtl)return;spWant=true;spCtl.loadUri('spotify:track:'+SONGS[i][1]);setTimeout(()=>{if(spWant){spWant=false;try{spCtl.play()}catch(e){}}},1500)}
+function musStop(){musNow=-1;spWant=false;try{spCtl&&spCtl.pause()}catch(e){}$('mdock').hidden=true;if(tab=='music')renderPane(true)}
+$('mdNext').addEventListener('click',()=>musPlay(musNow+1));
+$('mdX').addEventListener('click',musStop);
 // ----- admin abuse: sounds, events and trolls for everyone (like Steal a Brainrot) -----
 let abEnd=0,abBy='',abNext=0,frozenTil=0,abTo='all';
 const AB_SND=[['airhorn','Air horn','speaker-high-volume'],['boom','Vine boom','collision'],['bruh','Bruh','moai'],['alarm','Alarm','alarm-clock'],['siren','Siren','bell'],['applause','Applause','clapping-hands'],['drum','Drumroll','drum'],['tada','Ta-da!','party-popper'],['laugh','Laugh','joker'],['oof','Oof','boxing-glove']];
@@ -1097,6 +1132,9 @@ function abFx(k,by){const st=$('stage');switch(k){
 function abuseFx(m){const now=Date.now()+skew,by=String(m.by||'admin').slice(0,20);
  if(m.e=='start'){if(!(+m.end>now))return;abEnd=+m.end-skew;abBy=by;abNext=Date.now()+4000;abSound('airhorn');burst();burst();toast(by+' started ADMIN ABUSE!','fire');abTick();return}
  if(m.e=='stop'){abEnd=0;abTick();toast('Admin abuse is over','fire');return}
+ if(now-(+m.t||now)>120000&&m.e!='start')return;
+ if(m.e=='song'){const i=SONGS.findIndex(x=>x[1]==m.s);if(i<0)return;musPlay(i,by);toast(by+' is playing: '+SONGS[i][0],'headphone');return}
+ if(m.e=='mstop'){musStop();toast(by+' stopped the music','headphone');return}
  if(now-(+m.t||now)>120000)return;
  const n=AB_NAME[m.e=='snd'||m.e=='hot'?m.s:m.e];if(!n)return;
  if(m.e=='hot'){abHot(m.s);toast(by+' played: '+n[0],n[1]);return}
@@ -1108,6 +1146,8 @@ function abTick(){const on=abEnd>Date.now(),b=$('abar');document.body.classList.
 function abAct(v){const [g,k]=v.split(':');
  if(v=='go'){const x=Math.min(32,+$('abMult').value||8),mi=Math.round(+$('abMin').value);if(!(mi>=1&&mi<=60))return toast('Pick 1 to 60 minutes','locked');const end=Date.now()+skew+mi*60000;
   db.ref('boost').set({mult:x,end,by:S.name||'kevltn'}).catch(()=>{});everyone({k:'abuse',e:'start',end,x},'Started ADMIN ABUSE for '+mi+' min');setTimeout(renderAdm,600);return}
+ if(v=='song'||v=='rsong'){const id=v=='rsong'?SONGS[Math.floor(Math.random()*SONGS.length)][1]:$('abSong').value,t=(SONGS.find(x=>x[1]==id)||['song'])[0],msg={k:'abuse',e:'song',s:id};if(abTo=='all'||!players[abTo])everyone(msg,'Playing '+t+' for everyone');else sendTo(abTo,msg,'Playing '+t+' for '+players[abTo].name);return}
+ if(v=='mstop'){const msg={k:'abuse',e:'mstop'};if(abTo=='all'||!players[abTo])everyone(msg,'Stopped the music');else sendTo(abTo,msg,'Stopped music for '+players[abTo].name);return}
  if(v=='stop'){db.ref('boost').set(null).catch(()=>{});everyone({k:'abuse',e:'stop'},'Stopped admin abuse');setTimeout(renderAdm,600);return}
  const n=AB_NAME[k];if(!n)return;const msg=g=='snd'||g=='hot'?{k:'abuse',e:g,s:k}:{k:'abuse',e:k};
  if(abTo=='all'||!players[abTo])everyone(msg,n[0]+' for everyone');else sendTo(abTo,msg,n[0]+' on '+players[abTo].name)}
@@ -1171,6 +1211,7 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
   const grid=(L,pre)=>`<div class="abgrid">${L.map(([k,t,ic,d])=>`<button data-ab="${pre}:${k}" title="${esc(d||t)}">${IMG(ic,32)}<span>${t}</span></button>`).join('')}</div>`;
   B.innerHTML=`<div class="abto"><label for="abTo">${IMG('bullseye',22)}Send to</label><select id="abTo">${opts}</select><p class="sub">Only players who are online right now see it.</p></div>
   <div class="agl"><section class="abhero"><h3 class="asec">${IMG('fire',22)}ADMIN ABUSE event</h3><p class="sub">${on?'Running now! Ends in '+$('abT').textContent+'.':'Big ADMIN ABUSE banner for everyone, a global click boost, golden stars 3x as often, and random coin rain, meteors and fireworks the whole time.'}</p><div class="flexb"><select id="abMult" aria-label="Click boost">${Array.from({length:16},(_,i)=>`<option value="${(i+1)*2}"${i==3?' selected':''}>x${(i+1)*2}</option>`).join('')}</select><input id="abMin" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="How many minutes" style="width:80px"><span style="align-self:center;color:#8d8e99">min</span><button class="btn" data-ab="go">Start abuse</button><button class="btn ghost" data-ab="stop">Stop</button></div><p class="sub" style="margin-top:8px">The event always goes to everyone.</p></section>
+  <section><h3 class="asec">${IMG('headphone',22)}Play a song</h3><p class="sub">From the Edit Funks playlist. Plays in their music player.</p><div class="flexb"><select id="abSong" aria-label="Song" style="flex:1;min-width:0">${SONGS.map(([t,id])=>`<option value="${id}"${musNow>=0&&SONGS[musNow][1]==id?' selected':''}>${esc(t)}</option>`).join('')}</select></div><div class="flexb" style="margin-top:8px"><button class="btn" data-ab="song">Play</button><button class="btn" data-ab="rsong">Random</button><button class="btn ghost" data-ab="mstop">Stop music</button></div></section>
   <section><h3 class="asec">${IMG('chart-increasing',22)}Trending sounds</h3><p class="sub">Trending clips from myinstants, only 2025–2026 uploads.</p>${grid(AB_HOT,'hot')}</section>
   <section><h3 class="asec">${IMG('mobile-phone',22)}GTA ringtones</h3><p class="sub">Only 2025–2026 uploads.</p>${grid(AB_GTA,'hot')}</section>
   <section><h3 class="asec">${IMG('sparkles',22)}Events</h3>${grid(AB_EV,'ev')}</section>
@@ -1299,5 +1340,6 @@ setTimeout(checkAch,1500);
 booted=true;
 }
 </script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
