@@ -536,6 +536,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
     <button class="tab" data-t="quest"><img src="img/scroll.webp" alt="" width="26" height="26">Quests<b class="dot"></b></button>
     <button class="tab" data-t="reb"><img src="img/counterclockwise-arrows-button.webp" alt="" width="26" height="26">Rebirth<b class="dot"></b></button>
     <button class="tab" data-t="stats"><img src="img/bar-chart.webp" alt="" width="26" height="26">Stats</button>
+    <button class="tab" data-t="br"><img src="img/brain.webp" alt="" width="26" height="26">Brainrots</button>
     <button class="tab" data-t="music"><img src="img/headphone.webp" alt="" width="26" height="26">Music</button>
     <button class="tab" data-t="set"><img src="img/gear.webp" alt="" width="26" height="26">Options</button>
   </div>
@@ -624,7 +625,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
 
 @media(min-width:1351px){
  .wrap{max-width:1840px}
- .tabs,body.rbx .tabs{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .tabs,body.rbx .tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
  .extras2{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
  .stage,.info,.store{align-self:stretch}
  .extras{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -724,6 +725,47 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 .kpcheck path{fill:none;stroke:#0a84ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:kpdraw .35s .45s ease-out forwards}
 @keyframes kpdraw{to{stroke-dashoffset:0}}
 .kpbig{font-size:22px;font-weight:700}.kpsmall{margin:0;color:#8e8e93;font-size:15px}
+
+/* ---------- brainrots ---------- */
+.brstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}
+.brstat div{background:oklch(10% 0.05 285 / .45);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.brstat span{display:block;color:var(--dim);font-size:13px}.brstat b{font-size:20px}
+.brh{font-size:17px;margin:14px 0 8px}
+.brhrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.brhrow .btn{padding:6px 14px;min-height:38px}
+.crates{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.crate{display:grid;justify-items:center;gap:3px;padding:12px 8px;border-radius:16px;background:linear-gradient(180deg,oklch(30% 0.1 285 / .8),oklch(22% 0.08 285 / .8));border:1px solid var(--line);text-align:center;transition:transform .15s}
+.crate:hover{transform:translateY(-3px)}.crate:active{transform:scale(.96)}
+.crate[data-poor]{opacity:.55}
+.crate .i{width:46px;height:46px}.brcard .i{width:52px;height:52px}.brgrid.sm .brcard .i{width:40px;height:40px}.brstat .i{width:22px}
+#trTo,#rqTo{padding:10px 12px;border-radius:12px;font-size:15px}
+.crate b{font-size:15px}.crate .num{color:var(--gold);font-weight:800}
+.crate small{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;font-size:11px}.crate small i{font-style:normal;font-weight:700}
+.brgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.brgrid.sm{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.brcard{position:relative;display:grid;justify-items:center;gap:3px;padding:12px 8px 10px;border-radius:16px;text-align:center;background:linear-gradient(180deg,color-mix(in oklab,var(--rc) 28%,transparent),oklch(18% 0.06 285 / .7));border:2px solid color-mix(in oklab,var(--rc) 70%,transparent)}
+.brcard b{font-size:14px;line-height:1.2}.brcard small{color:var(--dim);font-size:12px}
+.brrar{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--rc);filter:brightness(1.4)}
+.brcard.lock{opacity:.45;filter:grayscale(.8)}
+.brfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:4px}.brfoot .btn{padding:4px 10px;min-height:32px;font-size:12px}
+.brroll{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:16px;background:rgba(5,5,15,.78);backdrop-filter:blur(6px);animation:abin .25s}
+.brrbox{width:min(560px,100%);display:grid;justify-items:center;gap:14px;padding:22px;border-radius:24px;background:#141427;border:1px solid #2a2a44;color:#fff}
+.brrbox small{color:#a5a6c4;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.brreel{position:relative;width:100%;height:110px;overflow:hidden;border-radius:16px;background:#0b0b18}
+.brreel::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#ffd60a;box-shadow:0 0 12px #ffd60a}
+.brstrip{display:flex;gap:6px;padding:10px 0;transition:transform 2.4s cubic-bezier(.1,.8,.15,1)}
+.brcell{flex:none;width:90px;height:90px;display:grid;place-items:center;border-radius:14px;background:color-mix(in oklab,var(--rc) 30%,#0b0b18);border:2px solid var(--rc)}
+.brcell .i{width:54px;height:54px}
+.brres{display:grid;justify-items:center;gap:2px;text-align:center;animation:abjz .4s cubic-bezier(.2,1.6,.4,1)}
+.brres .i{width:70px;height:70px;filter:drop-shadow(0 0 16px var(--rc))}
+.brres b{font-size:22px}.brres span{color:var(--rc);filter:brightness(1.4);font-weight:800;text-transform:uppercase;letter-spacing:.06em}.brres em{font-style:normal;color:#a5a6c4}
+.trcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.trcols h4{margin:0 0 6px;font-size:14px;color:var(--dim)}
+.trlist{display:grid;gap:6px;max-height:260px;overflow-y:auto}
+.trpick{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:2px solid color-mix(in oklab,var(--rc) 50%,transparent);background:oklch(18% 0.06 285 / .6);text-align:left;font-size:13px}
+.trpick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trpick em{font-style:normal;color:var(--dim);font-size:12px}
+.trpick.on{background:color-mix(in oklab,var(--rc) 35%,transparent);border-color:var(--rc)}
+.trpick .i{width:30px;height:30px}
+@media(max-width:560px){.brstat{grid-template-columns:1fr}.trcols{grid-template-columns:1fr}}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -868,12 +910,12 @@ const PERKS=[
  {id:'auto',n:'Auto Clicker',ic:'robot',d:'Clicks the coin 5 times every second for you.',c:20},
  {id:'starpow',n:'Star Power',ic:'glowing-star',d:'Each star gives +15% instead of +10%.',c:30},
  {id:'discount',n:'Coin Coupon',ic:'ticket',d:'Helpers cost 10% less.',c:50}];
-const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'rebirth',stats:'stats',music:'music',set:'options'};
+const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'rebirth',stats:'stats',br:'brainrots',music:'music',set:'options'};
 
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
 const fresh=()=>({v:4,coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
- perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
+ perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},brs:{},maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
  if(!o.v||o.v<4){// carry over the older kevltn saves
@@ -909,7 +951,7 @@ const sumv=(k)=>UPS.filter(u=>u.k==k&&has(u.id)).reduce((a,u)=>a+u.v,0);
 const achCount=()=>Object.keys(S.ach).length;
 const allMult=()=>(1+0.02*achCount())*(1+starRate()*S.stars);
 const helperRate=h=>h.cps*(perk('spirit')?2:1)*UPS.filter(u=>u.k=='hm'&&u.h==h.id&&has(u.id)).reduce((a,u)=>a*u.v,1)*prod('gm')*allMult();
-const cpsBase=()=>HELP.reduce((a,h)=>a+helperRate(h)*own(h.id),0);
+const cpsBase=()=>(HELP.reduce((a,h)=>a+helperRate(h)*own(h.id),0)+brFlat())*(1+brPct());
 const helpersOwned=()=>Object.values(S.own).reduce((a,b)=>a+b,0);
 const buff=k=>S.buffs.find(b=>b.k==k&&b.end>Date.now());
 const cps=()=>cpsBase()*(buff('frenzy')?7:1);
@@ -984,6 +1026,7 @@ function renderPane(quiet){
   <p class="sub num" id="rebTxt" style="text-align:center;margin-top:6px">Next star at ${short(Math.pow(st+1,2)*1e6)} coins this run</p>
   <p class="warn">Rebirth resets your coins, helpers and upgrades. You keep trophies, quests, stars and star perks.</p>
   <button class="btn" id="doReb" style="width:100%;min-height:52px;font-size:20px" ${st<1?'disabled':''}>${st<1?'Earn 1M coins this run to rebirth':'Rebirth for '+st+' star'+(st>1?'s':'')}</button>`+starShop()}
+ else if(tab=='br'){h=H('brain','Brainrots','Open crates to collect brainrots. Better rarity = more coins every second.')+brPane()}
  else if(tab=='music'){h=H('headphone','Music','Edit Funks by kevltn, played with Spotify. Signed in to Spotify? You get full songs. If not, 30-second previews.')+`<div class="mrow"><button class="btn" data-shuf="1">${IMG('game-die',20)}Shuffle</button>${musNow>=0?'<button class="btn ghost" data-mstop="1">Stop</button>':''}</div><div class="songs">${SONGS.map(([t],i)=>`<button class="song${i==musNow?' on':''}" data-song="${i}"><span>${i+1}</span><b>${esc(t)}</b><i>${i==musNow?IMG('speaker-high-volume',22):'▶'}</i></button>`).join('')}</div>`}
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
  else h=H('gear','Options','Your game saves in this browser automatically.')+
@@ -1083,6 +1126,7 @@ addEventListener('hashchange',()=>{const k=Object.keys(HASH).find(k=>HASH[k]==lo
 let armed=false;
 $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.req){openReq();return}
+ if(b.dataset.crate){openCrate(b.dataset.crate);return}if(b.dataset.sell){sellBr(b.dataset.sell);return}if(b.dataset.trade){openTrade();return}
  if(b.dataset.song!=null){musPlay(+b.dataset.song);return}if(b.dataset.shuf){musPlay(Math.floor(Math.random()*SONGS.length));return}if(b.dataset.mstop){musStop();return}
  if(b.dataset.perk){const p=PERKS.find(x=>x.id==b.dataset.perk);if(!p||perk(p.id)||starsAvail()<p.c)return;S.spent+=p.c;S.perks[p.id]=1;toast(p.n+' unlocked!',p.ic);sfx('quest');renderStore();renderPane();save();checkAch()}
  else if(b.dataset.claim){const q=QUESTS.find(x=>x.id==b.dataset.claim);if(qv(q)<q.need||S.claimed[q.id])return;S.claimed[q.id]=1;S.coins+=q.r;S.total+=q.r;S.run+=q.r;toast('Quest done! +'+short(q.r)+' coins',q.ic);sfx('quest');renderPane();save();checkAch()}
@@ -1160,7 +1204,7 @@ function announce(a){$('annBy').textContent='Announcement from '+String(a.by||'k
  if(G)G.from(e,{y:-30,opacity:0,duration:.5,ease:'back.out(2)',clearProps:'transform,opacity'});clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,15000)}
 function logEv(ev){if(!db||!uid)return;db.ref('log').push({uid,nk:acct||'',name:S.name||'?',ev:String(ev).slice(0,80),t:TS()}).catch(()=>{})}
 const cap=n=>Math.floor(Math.min(Number(n)||0,1e300));
-function push(){if(!db||!uid||!acct||!S.name)return;db.ref('players/'+acct).update({name:S.name,total:cap(S.total),coins:cap(S.coins),cps:cap(cps()),clicks:S.clicks,reb:S.reb,stars:S.stars,ktok:free(),seen:TS()}).catch(()=>{});db.ref('saves/'+acct).set(JSON.stringify(S)).catch(()=>{})}
+function push(){if(!db||!uid||!acct||!S.name)return;db.ref('players/'+acct).update({brs:S.brs||{},name:S.name,total:cap(S.total),coins:cap(S.coins),cps:cap(cps()),clicks:S.clicks,reb:S.reb,stars:S.stars,ktok:free(),seen:TS()}).catch(()=>{});db.ref('saves/'+acct).set(JSON.stringify(S)).catch(()=>{})}
 function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let t='',ic='wrapped-gift';
  switch(m.k){
   case 'coins':S.coins+=a;S.total+=a;S.run+=a;t='You got '+short(a)+' coins!';ic='money-bag';break;
@@ -1195,6 +1239,75 @@ function musPlay(i,by){i=((i%SONGS.length)+SONGS.length)%SONGS.length;musNow=i;c
 function musStop(){musNow=-1;spWant=false;try{spCtl&&spCtl.pause()}catch(e){}$('mdock').hidden=true;if(tab=='music')renderPane(true)}
 $('mdNext').addEventListener('click',()=>musPlay(musNow+1));
 $('mdX').addEventListener('click',musStop);
+
+// ---------- brainrots: collect from crates, better rarity = more coins, trade with players ----------
+const RAR=[{k:'c',n:'Common',col:'#9ca3af',flat:5,pct:.01,sell:200},{k:'r',n:'Rare',col:'#3b82f6',flat:60,pct:.03,sell:2e3},{k:'e',n:'Epic',col:'#a855f7',flat:800,pct:.08,sell:5e4},
+ {k:'l',n:'Legendary',col:'#f59e0b',flat:12e3,pct:.2,sell:1e6},{k:'m',n:'Mythic',col:'#ef4444',flat:2e5,pct:.5,sell:5e7},{k:'g',n:'Brainrot God',col:'#22d3ee',flat:4e6,pct:1.25,sell:5e9},{k:'s',n:'Secret',col:'#111',flat:1e8,pct:3,sell:5e11}];
+const RMAP={};RAR.forEach((r,i)=>{r.i=i;RMAP[r.k]=r});
+const BRS=[['noobini','Noobini Pizzanini','pizza','c'],['timcheese','Tim Cheese','cookie','c'],['lirili','Lirilì Larilà','herb','c'],['pipikiwi','Pipi Kiwi','cherries','c'],
+ ['trippi','Trippi Troppi','dolphin','r'],['tungtung','Tung Tung Tung Sahur','wood','r'],['boneca','Boneca Ambalabu','mushroom','r'],
+ ['cappuccino','Cappuccino Assassino','ninja','e'],['brrbrr','Brr Brr Patapim','owl','e'],['chimpanzini','Chimpanzini Bananini','candy','e'],
+ ['tralalero','Tralalero Tralala','shark','l'],['bombardiro','Bombardiro Crocodilo','rocket','l'],['ballerina','Ballerina Cappuccina','butterfly','l'],
+ ['frigo','Frigo Camelo','ice','m'],['bombombini','Bombombini Gusini','eagle','m'],['orangutini','Orangutini Ananassini','lion','m'],
+ ['vacca','La Vacca Saturno Saturnita','ringed-planet','g'],['cocofanto','Cocofanto Elefanto','moai','g'],
+ ['combinasion','La Grande Combinasion','crown','s'],['garama','Garama and Madundung','dragon','s']].map(([id,n,ic,r])=>({id,n,ic,r:RMAP[r]}));
+const BRMAP={};BRS.forEach(b=>BRMAP[b.id]=b);
+const CRATES=[{id:'basic',n:'Basic Crate',ic:'wrapped-gift',price:1e3,odds:{c:70,r:25,e:5}},{id:'gold',n:'Golden Crate',ic:'trophy',price:1e6,odds:{c:30,r:40,e:22,l:7,m:1}},
+ {id:'cosmic',n:'Cosmic Crate',ic:'ringed-planet',price:1e9,odds:{r:25,e:35,l:27,m:10,g:2.8,s:.2}},{id:'galaxy',n:'Galaxy Crate',ic:'shooting-star',price:1e12,odds:{e:20,l:35,m:30,g:13,s:2}}];
+const brN=id=>S.brs&&S.brs[id]||0;
+const brAll=()=>Object.entries(S.brs||{}).filter(([id,n])=>BRMAP[id]&&n>0);
+const brFlat=()=>brAll().reduce((a,[id,n])=>a+BRMAP[id].r.flat*n,0);
+const brPct=()=>brAll().reduce((a,[id,n])=>a+BRMAP[id].r.pct*n,0);
+const brCount=()=>brAll().reduce((a,[,n])=>a+n,0);
+function brAdd(id,n){if(!BRMAP[id])return;S.brs[id]=Math.max(0,brN(id)+n);if(!S.brs[id])delete S.brs[id]}
+function rollCrate(c){let x=Math.random()*Object.values(c.odds).reduce((a,b)=>a+b,0),rk='c';for(const [k,w] of Object.entries(c.odds)){if((x-=w)<=0){rk=k;break}}
+ const pool=BRS.filter(b=>b.r.k==rk);return pool[Math.floor(Math.random()*pool.length)]}
+function openCrate(cid){const c=CRATES.find(x=>x.id==cid);if(!c)return;if(S.coins<c.price&&!free()){toast('Not enough coins for the '+c.n,'locked');sfx('no');return}
+ if(!free())S.coins-=c.price;const got=rollCrate(c);brAdd(got.id,1);save();push();stats();
+ const e=document.createElement('div');e.className='brroll';e.innerHTML=`<div class="brrbox"><small>${esc(c.n)}</small><div class="brreel"><div class="brstrip"></div></div><div class="brres" hidden></div><button class="btn" hidden>Nice!</button></div>`;document.body.appendChild(e);
+ const strip=e.querySelector('.brstrip'),seq=[];for(let i=0;i<28;i++)seq.push(rollCrate(c));seq.push(got);for(let i=0;i<5;i++)seq.push(rollCrate(c));
+ strip.innerHTML=seq.map(b=>`<div class="brcell" style="--rc:${b.r.col}">${IMG(b.ic,54)}</div>`).join('');
+ requestAnimationFrame(()=>{strip.style.transform=`translateX(calc(-${(seq.length-6)*96}px + 50% - 45px))`});
+ let tk=0;const ti=setInterval(()=>{if(++tk<22)sfx('click');else clearInterval(ti)},110);
+ setTimeout(()=>{const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',got.r.col);r.innerHTML=`${IMG(got.ic,70)}<b>${esc(got.n)}</b><span>${got.r.n}</span><em>+${short(got.r.flat)}/s · +${Math.round(got.r.pct*100)}% coins</em>`;
+  const bt=e.querySelector('button');bt.hidden=false;bt.onclick=()=>e.remove();if(got.r.i>=3){sfx('gold');setTimeout(()=>sfx('quest'),200);burst&&burst()}else sfx('buy');
+  logEv('Unboxed '+got.n+' ('+got.r.n+')');if(tab=='br')renderPane(true)},2600)}
+function sellBr(id){const b=BRMAP[id];if(!b||brN(id)<1)return;brAdd(id,-1);S.coins+=b.r.sell;S.total+=b.r.sell;S.run+=b.r.sell;save();push();stats();toast('Sold '+b.n+' for '+short(b.r.sell),'money-bag');sfx('buy');renderPane(true)}
+function brPane(){const own=brAll().sort((a,b)=>BRMAP[b[0]].r.i-BRMAP[a[0]].r.i);
+ return `<div class="brstat"><div><span>Brainrots</span><b class="num">${brCount()}</b></div><div><span>Coins per second</span><b class="num">+${short(brFlat())}</b></div><div><span>Coin boost</span><b class="num">+${Math.round(brPct()*100)}%</b></div></div>
+ <h3 class="brh">Crates</h3><div class="crates">${CRATES.map(c=>`<button class="crate" data-crate="${c.id}"${S.coins<c.price&&!free()?' data-poor="1"':''}>${IMG(c.ic,46)}<b>${c.n}</b><span class="num">${free()?'FREE':short(c.price)}</span><small>${Object.entries(c.odds).map(([k,w])=>`<i style="color:${RMAP[k].col==='#111'?'#e5e7eb':RMAP[k].col}">${RMAP[k].n} ${w}%</i>`).join('')}</small></button>`).join('')}</div>
+ <div class="brhrow"><h3 class="brh">Your collection</h3>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button>`:''}</div>
+ ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=BRMAP[id];return `<div class="brcard" style="--rc:${b.r.col}">${IMG(b.ic,52)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span><small>+${short(b.r.flat)}/s · +${Math.round(b.r.pct*100)}%</small><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${id}">Sell ${short(b.r.sell)}</button></div></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
+ <h3 class="brh">All brainrots</h3><div class="brgrid sm">${BRS.map(b=>`<div class="brcard${brN(b.id)?'':' lock'}" style="--rc:${b.r.col}">${IMG(b.ic,40)}<b>${brN(b.id)?esc(b.n):'???'}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
+
+// ----- trading brainrots (escrow: your side is held until they answer) -----
+let trOut={};try{trOut=JSON.parse(lsGet('kv-trout')||'{}')}catch(e){}
+const trShown={},trQ=[];let trBusy=false;const saveTr=()=>lsSet('kv-trout',JSON.stringify(trOut));
+const brList=m=>Object.entries(m||{}).filter(([id,n])=>BRMAP[id]&&n>0).map(([id,n])=>`${n>1?n+'× ':''}${BRMAP[id].n}`).join(', ')||'nothing';
+function trStart(nk,L){L('trades/'+nk,'child_added',s=>{const t=s.val();if(t&&t.st=='pending'&&!trShown[s.key]){trShown[s.key]=1;trQ.push([s.key,t]);nextTrade()}});Object.keys(trOut).forEach(watchTrade)}
+function watchTrade(id){const o=trOut[id];if(!o||o.from!==acct)return;const r=db.ref('trades/'+o.to+'/'+id);
+ r.on('value',s=>{const v=s.val();if(!v){if(o.done){r.off();delete trOut[id];saveTr()}return}
+  if(v.st=='accepted'){r.off();for(const [k,n] of Object.entries(o.want||{}))brAdd(k,n);save();push();delete trOut[id];saveTr();r.remove().catch(()=>{});paySound();payDone(null,'Trade done','with '+o.toName);logEv('Traded with '+o.toName);if(tab=='br')renderPane(true)}
+  else if(v.st=='declined'){r.off();for(const [k,n] of Object.entries(o.give||{}))brAdd(k,n);save();push();delete trOut[id];saveTr();r.remove().catch(()=>{});toast(o.toName+' declined your trade. Your brainrots are back.','locked');if(tab=='br')renderPane(true)}},()=>{})}
+function openTrade(){if(!db||!acct)return toast('Log in first to trade','locked');const others=lb.filter(([id])=>id!=acct);if(!others.length)return toast('No other players yet','locked');
+ const give={},want={};let to=others[0][0];
+ const theirs=()=>{const p=(lb.find(x=>x[0]==to)||[])[1]||{};return Object.entries(p.brs||{}).filter(([id,n])=>BRMAP[id]&&n>0)};
+ const pick=(list,sel,side)=>list.length?list.map(([id,n])=>{const b=BRMAP[id],c=sel[id]||0;return `<button class="trpick${c?' on':''}" data-tp="${side}:${id}" style="--rc:${b.r.col}">${IMG(b.ic,30)}<span>${esc(b.n)}</span><em>${c?c+'/':''}${n}</em></button>`}).join(''):'<p class="sub">Nothing here.</p>';
+ const draw=()=>{$('mB').innerHTML=`<select id="trTo" style="width:100%">${others.map(([id,p])=>`<option value="${esc(id)}"${id==to?' selected':''}>${esc(p.name)}${isOn(p)?' (online)':''}</option>`).join('')}</select>
+  <div class="trcols"><div><h4>You give</h4><div class="trlist">${pick(brAll(),give,'g')}</div></div><div><h4>You get</h4><div class="trlist">${pick(theirs(),want,'w')}</div></div></div><p class="sub">Tap to add, tap again for more. Hold Shift and tap to remove one.</p>`;
+  $('trTo').onchange=e2=>{to=e2.target.value;for(const k in want)delete want[k];draw()};
+  $('mB').querySelectorAll('[data-tp]').forEach(b=>b.onclick=ev=>{const [side,id]=b.dataset.tp.split(':'),sel=side=='g'?give:want,max=side=='g'?brN(id):(theirs().find(x=>x[0]==id)||[0,0])[1];
+   if(ev.shiftKey)sel[id]=Math.max(0,(sel[id]||0)-1);else sel[id]=(sel[id]||0)>=max?0:(sel[id]||0)+1;if(!sel[id])delete sel[id];draw()})};
+ showModal('Trade brainrots','',[['Send trade',()=>{if(!Object.keys(give).length&&!Object.keys(want).length){toast('Pick something to trade','locked');return false}
+   for(const [k,n] of Object.entries(give))if(brN(k)<n){toast('You don\'t have that many','locked');return false}
+   const p=(lb.find(x=>x[0]==to)||[])[1]||{},toName=p.name||to,ref=db.ref('trades/'+to).push();
+   ref.set({from:acct,name:S.name||acct,give,want,t:TS(),st:'pending'}).then(()=>{for(const [k,n] of Object.entries(give))brAdd(k,-n);save();push();trOut[ref.key]={from:acct,to,toName,give,want};saveTr();watchTrade(ref.key);toast('Trade sent to '+toName,'crossed-swords');logEv('Sent a trade to '+toName);if(tab=='br')renderPane(true)},()=>toast('Trading is not switched on yet','locked'))}],['Cancel',()=>1,'ghost']]);draw()}
+function nextTrade(){if(trBusy||!trQ.length||!$('modal').hidden||document.querySelector('.kpay'))return;const [id,t]=trQ.shift();trBusy=true;const nm=String(t.name||t.from).slice(0,20);
+ showModal('Trade from '+nm,`<div class="trcols"><div><h4>${esc(nm)} gives</h4><p>${esc(brList(t.give))}</p></div><div><h4>You give</h4><p>${esc(brList(t.want))}</p></div></div>`,
+  [['Accept',()=>{trBusy=false;for(const [k,n] of Object.entries(t.want||{}))if(brN(k)<n){toast('You don\'t have those brainrots anymore','locked');db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});return true}
+    db.ref('trades/'+acct+'/'+id).update({st:'accepted'}).then(()=>{for(const [k,n] of Object.entries(t.want||{}))brAdd(k,-n);for(const [k,n] of Object.entries(t.give||{}))brAdd(k,n);save();push();paySound();payDone(null,'Trade done','with '+nm);logEv('Accepted a trade from '+nm);if(tab=='br')renderPane(true)},()=>toast('Could not finish the trade','locked'));setTimeout(nextTrade,2800)}],
+   ['Decline',()=>{trBusy=false;db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});toast('Trade declined','locked');setTimeout(nextTrade,400)},'ghost']])}
+setInterval(()=>{if(trQ.length)nextTrade()},3000);
 // ----- coin requests + kevltn Pay (confirm with username + PIN) -----
 let reqOut={};try{reqOut=JSON.parse(lsGet('kv-reqout')||'{}')}catch(e){}
 const reqQ=[],reqShown={};let reqBusy=false;
@@ -1440,7 +1553,7 @@ function attachAcct(nk){acct=nk;lsSet('kv-acct',nk);accRefs.forEach(r=>r.off());
  L('bans/'+nk,'value',s=>{if(s.val())block('You are banned','An admin banned you from kevltn Clicker.',false);else unblock()});
  L('inbox/'+nk,'child_added',s=>{const m=s.val();s.ref.remove().catch(()=>{});applyMsg(m)});
  L('logins/'+nk+'/'+uid,'value',s=>{if(!s.exists()&&acct===nk)logout(true)});
- reqStart(nk,L);
+ reqStart(nk,L);trStart(nk,L);
  push();logEv('Logged in');if(tab=='set')renderPane(true)}
 function authBody(mode){return `<p class="sub">${mode=='up'?'Make an account so your coins are saved online and you can play on any device.':'Welcome back! Type your username and PIN.'}</p>
  <input id="auName" maxlength="16" autocomplete="off" autocapitalize="off" placeholder="Username" value="${esc(S.name||'')}">
