@@ -811,6 +811,16 @@ body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,25
 .tevbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 12px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,rgba(139,92,246,.45),rgba(236,72,153,.35));border:1px solid rgba(236,72,153,.6)}
 .tevbar .i{width:28px;height:28px}.tevbar span{color:var(--dim);font-size:13px}
 @media(max-width:760px){.brstat{grid-template-columns:repeat(2,1fr)}}
+
+.scrtimer{position:fixed;left:50%;translate:-50% 0;top:72px;z-index:64;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:18px;background:linear-gradient(135deg,rgba(20,20,40,.92),rgba(40,20,70,.92));border:2px solid #ffd60a;box-shadow:0 0 22px -4px #ffd60a,0 12px 30px -10px #000;color:#fff;backdrop-filter:blur(8px);animation:abin .3s}
+.scrtimer .i{width:30px;height:30px}
+.scrtimer small{display:block;font-size:12px;font-weight:700;color:#ffd60a;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scrtimer b{display:block;font:900 26px var(--game);line-height:1.05}
+.scrtimer.urgent{border-color:#ff453a;box-shadow:0 0 26px -2px #ff453a;animation:tmpulse .5s ease-in-out infinite alternate}
+.scrtimer.done{border-color:#4ade80;box-shadow:0 0 30px #4ade80}
+@keyframes tmpulse{to{transform:scale(1.06)}}
+body.abon .scrtimer{top:132px}
+@media(max-width:560px){.scrtimer{top:62px}}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1271,7 +1281,9 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
   case 'br':{const b=BRMAP[m.id];if(!b)return;const n=Math.max(1,Math.min(1000,Math.floor(a||1)));brAdd(b.id,n);t='You got '+(n>1?n+'× ':'')+b.n+' ('+b.r.n+')!';ic=b.ic;break}
   case 'rig':{const b=BRMAP[m.id];if(!b)return;S.rigQ[b.id]=(S.rigQ[b.id]||0)+1;save();return}
   case 'lbrig':{const o={slot:Math.floor(Number(m.slot)||0)};for(const r of RAR){const v=m.st&&m.st[r.k];if(v!=null&&isFinite(+v))o[r.k]=Math.max(0,Math.min(99,Math.floor(+v)))}S.lbRig=o;S.lbB={};S.lbSlot=o.slot;if(tab=='br')renderPane(true);t='The Lucky Block Seller just restocked!';ic='gem-stone';break}
-  case 'trait':{const tr=TMAP[m.t];if(!tr)return;const end=Number(m.end)-skew;if(!(end>Date.now())){if(m.stop){S.tevEnd=0;t='The trait event ended';ic='sparkles';break}return}S.tev=tr.k;S.tevEnd=end;tevNext=Date.now()+5000;t=tr.n.toUpperCase()+' EVENT! Your brainrots can get the '+tr.n+' trait';ic=tr.ic;if(tab=='br')renderPane(true);break}
+  case 'trait':{const tr=TMAP[m.t];if(!tr)return;if(Date.now()+skew-(+m.t0||Date.now()+skew)>300000)return;const got=traitSnap(tr,Math.max(1,Math.min(100,Math.floor(+m.snaps||1))));S.tev=tr.k;S.tevEnd=Date.now()+12000;
+   t=got.length?tr.n+' x'+got.length+'! '+(got.length==1?'Your '+got[0]+' got it':got.length+' brainrots got it')+' ('+tr.m+'×)':tr.n.toUpperCase()+' snap! You need brainrots to get traits';ic=tr.ic;if(got.length){sfx('quest');burst();burst()}if(tab=='br')renderPane(true);break}
+  case 'timer':{const end=Number(m.end)-skew;if(!(end>Date.now())){scrTimer=null;tmDraw();t='The timer was stopped';ic='stopwatch';break}scrTimer={title:String(m.title||'Timer').slice(0,40),end,by:String(m.by||'admin').slice(0,20)};tmDraw();t='New timer: '+scrTimer.title;ic='stopwatch';break}
   case 'luck':{const x=Math.max(1,Math.min(1000,Number(m.x)||1)),mi=Math.max(0,Math.min(1440,Number(m.min)||0));if(x<=1||!mi){S.luckEnd=0;S.luckX=1;t='Luck boost ended';ic='four-leaf-clover'}else{S.luckX=x;S.luckEnd=Date.now()+mi*60000;t='LUCK x'+x+' for '+mi+' min!';ic='four-leaf-clover'}renderBuffs();break}
   case 'kick':logEv('Kicked');save();block('You were kicked',String(m.msg||'').slice(0,200),true);return;
   default:return}
@@ -1347,12 +1359,21 @@ function openCrate(cid,obj){const c=obj||CRATES.find(x=>x.id==cid);if(!c)return;
 // ----- trait events (started by admins): every 20s a random brainrot may get the trait -----
 const tevOn=()=>!!(S.tev&&TMAP[S.tev]&&S.tevEnd>Date.now());
 let tevNext=0;
-function tevTick(){if(!tevOn())return;const t=TMAP[S.tev];if(!document.hidden&&Math.random()<.08)fall(t.ic,6,2500,0);
- if(Date.now()<tevNext)return;tevNext=Date.now()+20000;if(Math.random()>.4)return;
- const cand=brAll().filter(([k])=>!tOf(k).some(x=>x.k==t.k));if(!cand.length)return;
- const tot=cand.reduce((a,[,n])=>a+n,0);let x=Math.random()*tot,pick=cand[0][0];for(const [k,n] of cand){if((x-=n)<=0){pick=k;break}}
- const b=bOf(pick),c=cOf(pick);brAdd(pick,-1);brAdd(mkKey(b.id,c?c.k:'',[...tOf(pick).map(z=>z.k),t.k]),1);save();push();stats();
- toast('Your '+b.n+' got the '+t.n+' trait! ('+t.m+'×)',t.ic);sfx('gold');burst();logEv(b.n+' got '+t.n);if(tab=='br')renderPane(true)}
+
+// ----- screen timer set by admins -----
+let scrTimer=null;
+function tmDraw(){let e=$('scrTimer');if(!scrTimer){if(e)e.remove();return}
+ if(!e){e=document.createElement('div');e.id='scrTimer';e.className='scrtimer';e.setAttribute('role','timer');document.body.appendChild(e)}
+ const left=Math.max(0,scrTimer.end-Date.now()),s=Math.ceil(left/1000),h=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;
+ e.innerHTML=`${IMG('stopwatch',30)}<div><small>${esc(scrTimer.title)}</small><b class="num">${left>0?(h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0'):'TIME!'}</b></div>`;
+ e.classList.toggle('urgent',left>0&&left<=10000);e.classList.toggle('done',left<=0);
+ if(left<=0&&!scrTimer.rang){scrTimer.rang=1;sfx('quest');setTimeout(()=>sfx('gold'),250);burst();setTimeout(()=>{if(scrTimer&&scrTimer.end<=Date.now()){scrTimer=null;tmDraw()}},6000)}}
+setInterval(()=>{if(scrTimer)tmDraw()},250);
+function traitSnap(t,n){const got=[];for(let i=0;i<n;i++){const cand=brAll().filter(([k])=>!tOf(k).some(x=>x.k==t.k));if(!cand.length)break;
+  const tot=cand.reduce((a,[,c])=>a+c,0);let x=Math.random()*tot,pick=cand[0][0];for(const [k,c] of cand){if((x-=c)<=0){pick=k;break}}
+  const b=bOf(pick),c=cOf(pick);brAdd(pick,-1);brAdd(mkKey(b.id,c?c.k:'',[...tOf(pick).map(z=>z.k),t.k]),1);got.push(b.n)}
+ if(got.length){save();push();stats();logEv(got.length+' brainrots got '+t.n)}fall(t.ic,24,3000,0);return got}
+function tevTick(){if(!tevOn())return;const t=TMAP[S.tev];if(!document.hidden&&Math.random()<.15)fall(t.ic,5,2000,0)}
 setInterval(tevTick,1000);
 function colorDice(key){const b=bOf(key);if(!b||brN(key)<1)return;const cost=DCOST[b.r.k];if(S.coins<cost&&!free()){toast('The Color Dice costs '+short(cost)+' for this one','locked');sfx('no');return}
  if(!free())S.coins-=cost;const L=luck(),W=COLS.map(c=>c.w*(c.m>=4?L:1)),tw=W.reduce((a,b)=>a+b,0);let x=Math.random()*tw,col=COLS[0];for(let i=0;i<COLS.length;i++){if((x-=W[i])<=0){col=COLS[i];break}}
@@ -1381,7 +1402,7 @@ function luckyHtml(){const st=lbStock(),left=LBMS-((Date.now()+skew)%LBMS),m=Mat
 setInterval(()=>{if(tab!='br')return;const t=$('lbT');if(!t)return;const left=LBMS-((Date.now()+skew)%LBMS);t.textContent=Math.floor(left/60000)+':'+String(Math.floor(left%60000/1000)).padStart(2,'0');if(left<1100)setTimeout(()=>renderPane(true),1200)},1000);
 function brPane(){const own=brAll().sort((a,b)=>(bOf(b[0]).r.i-bOf(a[0]).r.i)||(mOf(b[0])-mOf(a[0])));
  return `<div class="brstat"><div><span>Brainrots</span><b class="num">${brCount()}</b></div><div><span>Coins per second</span><b class="num">+${short(brFlat())}</b></div><div><span>Coin boost</span><b class="num">+${Math.round(brPct()*100)}%</b></div><div title="Garama and Madundung"><span>Worth (G&M)</span><b class="num">${gmTxt(brAll().reduce((a,[k,n])=>a+gmOf(k)*n,0))}</b></div></div>
- ${tevOn()?`<div class="tevbar">${IMG(TMAP[S.tev].ic,28)}<b>${esc(TMAP[S.tev].n)} event!</b><span>Your brainrots can get the ${esc(TMAP[S.tev].n)} trait (${TMAP[S.tev].m}×)</span></div>`:''}
+ ${tevOn()?`<div class="tevbar">${IMG(TMAP[S.tev].ic,28)}<b>${esc(TMAP[S.tev].n)} event!</b><span>Brainrots just got the ${esc(TMAP[S.tev].n)} trait (${TMAP[S.tev].m}×)</span></div>`:''}
  ${luckyHtml()}
  <h3 class="brh">Crates</h3><div class="crates">${CRATES.map(c=>`<button class="crate" data-crate="${c.id}"${S.coins<c.price&&!free()?' data-poor="1"':''}>${IMG(c.ic,46)}<b>${c.n}</b><span class="num">${free()?'FREE':short(c.price)}</span><small>${Object.entries(c.odds).map(([k,w])=>`<i style="color:${RMAP[k].col==='#111'?'#e5e7eb':RMAP[k].col}">${RMAP[k].n} ${w}%</i>`).join('')}</small></button>`).join('')}</div>
  <div class="brhrow"><h3 class="brh">Your collection</h3>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button>`:''}</div>
@@ -1550,8 +1571,9 @@ function abAct(v){const [g,k]=v.split(':');
   db.ref('boost').set({mult:x,end,by:S.name||'kevltn'}).catch(()=>{});everyone({k:'abuse',e:'start',end,x},'Started ADMIN ABUSE for '+mi+' min');setTimeout(renderAdm,600);return}
  if(v=='song'||v=='rsong'){const id=v=='rsong'?SONGS[Math.floor(Math.random()*SONGS.length)][1]:$('abSong').value,t=(SONGS.find(x=>x[1]==id)||['song'])[0],msg={k:'abuse',e:'song',s:id};abSend(msg,'Playing '+t);return}
  if(v=='mstop'){const msg={k:'abuse',e:'mstop'};abSend(msg,'Stopped the music');return}
- if(g=='tev'){const t=TMAP[k];if(!t)return;const mi=Math.max(1,Math.min(120,Math.round(+$('tevMin').value||5)));return abSend({k:'trait',t:k,end:Date.now()+skew+mi*60000},t.n+' event for '+mi+' min')}
- if(v=='tevstop')return abSend({k:'trait',t:'rain',end:0,stop:1},'Stopped trait event');
+ if(g=='tev'){const t=TMAP[k];if(!t)return;const n=Math.max(1,Math.min(100,Math.round(+$('tevSnaps').value||1)));return abSend({k:'trait',t:k,snaps:n,t0:Date.now()+skew},t.n+' snap x'+n)}
+ if(v=='tmgo'){const ti=($('tmTitle').value||'').trim().slice(0,40)||'Timer',mi=Math.max(0,+$('tmMin').value||0),se=Math.max(0,+$('tmSec').value||0),ms=(mi*60+se)*1000;if(ms<1000||ms>864e5)return toast('Pick a time between 1 second and 24 hours','locked');return abSend({k:'timer',title:ti,end:Date.now()+skew+ms},'Timer: '+ti)}
+ if(v=='tmstop')return abSend({k:'timer',end:0},'Stopped the timer');
  if(v=='stop'){db.ref('boost').set(null).catch(()=>{});everyone({k:'abuse',e:'stop'},'Stopped admin abuse');setTimeout(renderAdm,600);return}
  const n=AB_NAME[k];if(!n)return;const msg=g=='snd'||g=='hot'||g=='vid'?{k:'abuse',e:g,s:k}:{k:'abuse',e:k};
  abSend(msg,n[0])}
@@ -1614,6 +1636,7 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
   const grid=(L,pre)=>`<div class="abgrid">${L.map(([k,t,ic,d])=>`<button data-ab="${pre}:${k}" title="${esc(d||t)}">${IMG(ic,32)}<span>${t}</span></button>`).join('')}</div>`;
   B.innerHTML=`<div class="abto"><label>${IMG('bullseye',22)}Prank who?</label><p class="sub">${abSel.size?'Picked '+abSel.size+' player'+(abSel.size>1?'s':'')+'. Tap names to add or remove.':'Everyone. Tap names to pick only some players.'} Only online players see it.</p></div><div class="abchips">${opts}</div>
   <div class="agl"><section class="abhero"><h3 class="asec">${IMG('fire',22)}ADMIN ABUSE event</h3><p class="sub">${on?'Running now! Ends in '+$('abT').textContent+'.':'Big ADMIN ABUSE banner for everyone, a global click boost, golden stars 3x as often, and random coin rain, meteors and fireworks the whole time.'}</p><div class="flexb"><select id="abMult" aria-label="Click boost">${Array.from({length:16},(_,i)=>`<option value="${(i+1)*2}"${i==3?' selected':''}>x${(i+1)*2}</option>`).join('')}</select><input id="abMin" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="How many minutes" style="width:80px"><span style="align-self:center;color:#8d8e99">min</span><button class="btn" data-ab="go">Start abuse</button><button class="btn ghost" data-ab="stop">Stop</button></div><p class="sub" style="margin-top:8px">The event always goes to everyone.</p></section>
+  <section><h3 class="asec">${IMG('stopwatch',22)}Screen timer</h3><p class="sub">Shows a countdown on their screen. Great for events: "OG drop in", "Trade party ends"...</p><input id="tmTitle" maxlength="40" placeholder="Title, e.g. Admin abuse starts in" style="width:100%;margin-bottom:8px"><div class="flexb"><input id="tmMin" type="number" min="0" max="1440" value="5" style="width:72px" aria-label="Minutes"><span style="align-self:center;color:#8d8e99">min</span><input id="tmSec" type="number" min="0" max="59" value="0" style="width:64px" aria-label="Seconds"><span style="align-self:center;color:#8d8e99">sec</span><button class="btn" data-ab="tmgo">Start</button><button class="btn ghost" data-ab="tmstop">Stop</button></div></section>
   <section><h3 class="asec">${IMG('headphone',22)}Play a song</h3><p class="sub">From the Edit Funks playlist. Plays in their music player.</p><div class="flexb"><select id="abSong" aria-label="Song" style="flex:1;min-width:0">${SONGS.map(([t,id])=>`<option value="${id}"${musNow>=0&&SONGS[musNow][1]==id?' selected':''}>${esc(t)}</option>`).join('')}</select></div><div class="flexb" style="margin-top:8px"><button class="btn" data-ab="song">Play</button><button class="btn" data-ab="rsong">Random</button><button class="btn ghost" data-ab="mstop">Stop music</button></div></section>
   <section><h3 class="asec">${IMG('video-game',22)}Videos</h3><p class="sub">Plays full screen with sound for the players you picked.</p><div class="abgrid abvids">${AB_VID.map(([k,t,ic,src,cr])=>`<button data-ab="vid:${k}" title="Edit by ${esc(cr)}"><img src="${src.replace('.mp4','.jpg')}" alt="" loading="lazy"><span>${esc(t)}</span><small>${esc(cr)}</small></button>`).join('')}</div></section>
   <section><h3 class="asec">${IMG('chart-increasing',22)}Trending sounds</h3><p class="sub">Trending clips from myinstants, only 2025–2026 uploads.</p>${grid(AB_HOT,'hot')}</section>
@@ -1621,7 +1644,7 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
   <section><h3 class="asec">${IMG('video-game',22)}TikTok sounds</h3><p class="sub">From myinstants' TikTok Trends board, 2025–2026 uploads.</p>${grid(AB_TT,'hot')}</section>
   <section><h3 class="asec">${IMG('mobile-phone',22)}GTA ringtones</h3><p class="sub">Only 2025–2026 uploads.</p>${grid(AB_GTA,'hot')}</section>
   <section><h3 class="asec">${IMG('sparkles',22)}Events</h3>${grid(AB_EV,'ev')}</section>
-  <section><h3 class="asec">${IMG('dna',22)}Trait events</h3><p class="sub">While it runs, every 20 seconds there's a chance one of their brainrots gets the trait.</p><div class="flexb" style="margin-bottom:8px"><input id="tevMin" type="number" min="1" max="120" value="5" style="width:80px" aria-label="Minutes"><span style="align-self:center;color:#8d8e99">min</span><button class="btn ghost" data-ab="tevstop">Stop event</button></div><div class="abgrid">${TRAITS.filter(t=>!t.ctry).map(t=>`<button data-ab="tev:${t.k}" title="${esc(t.n)} ${t.m}×">${IMG(t.ic,30)}<span>${esc(t.n)}</span><small style="color:#8d8e99">${t.m}×</small></button>`).join('')}</div><h3 class="asec" style="margin-top:14px">${IMG('compass',22)}Country traits (5×)</h3><input id="ctryQ" placeholder="Search a country, e.g. Iran" style="width:100%;margin:6px 0 8px" autocomplete="off"><div class="abgrid ctrygrid">${TRAITS.filter(t=>t.ctry).map(t=>`<button data-ab="tev:${t.k}" data-cn="${esc(t.n.toLowerCase())}">${IMG('compass',24)}<span>${esc(t.n)}</span></button>`).join('')}</div></section>
+  <section><h3 class="asec">${IMG('dna',22)}Trait events</h3><p class="sub">Tap a trait and it snaps right away: that many of their brainrots get it instantly.</p><div class="flexb" style="margin-bottom:8px"><span style="align-self:center;color:#8d8e99">Snaps</span><input id="tevSnaps" type="number" min="1" max="100" value="1" style="width:80px" aria-label="Snaps (how many brainrots get it)"><span style="align-self:center;color:#8d8e99">brainrots each</span></div><div class="abgrid">${TRAITS.filter(t=>!t.ctry).map(t=>`<button data-ab="tev:${t.k}" title="${esc(t.n)} ${t.m}×">${IMG(t.ic,30)}<span>${esc(t.n)}</span><small style="color:#8d8e99">${t.m}×</small></button>`).join('')}</div><h3 class="asec" style="margin-top:14px">${IMG('compass',22)}Country traits (5×)</h3><input id="ctryQ" placeholder="Search a country, e.g. Iran" style="width:100%;margin:6px 0 8px" autocomplete="off"><div class="abgrid ctrygrid">${TRAITS.filter(t=>t.ctry).map(t=>`<button data-ab="tev:${t.k}" data-cn="${esc(t.n.toLowerCase())}">${IMG('compass',24)}<span>${esc(t.n)}</span></button>`).join('')}</div></section>
   <section><h3 class="asec">${IMG('joker',22)}Trolls</h3>${grid(AB_TR,'ev')}</section></div>`}
  else if(admTab=='brad'){[...abSel].forEach(id=>{if(!players[id])abSel.delete(id)});const ids=Object.keys(players).sort((a,b)=>(isOn(players[b])-isOn(players[a]))||String(players[a].name).localeCompare(String(players[b].name)));
   const opts=`<button class="abchip" data-abto="*" aria-pressed="${!abSel.size}">${IMG('sparkles',20)}Everyone</button>`+ids.map(id=>`<button class="abchip" data-abto="${esc(id)}" aria-pressed="${abSel.has(id)}">${av(players[id].name)}${esc(players[id].name)}${isOn(players[id])?'<i class="ondot"></i>':''}</button>`).join('');
