@@ -1040,7 +1040,9 @@ let abEnd=0,abBy='',abNext=0,frozenTil=0,abTo='all';
 const AB_SND=[['airhorn','Air horn','speaker-high-volume'],['boom','Vine boom','collision'],['bruh','Bruh','moai'],['alarm','Alarm','alarm-clock'],['siren','Siren','bell'],['applause','Applause','clapping-hands'],['drum','Drumroll','drum'],['tada','Ta-da!','party-popper'],['laugh','Laugh','joker'],['oof','Oof','boxing-glove']];
 const AB_EV=[['rain','Coin rain','money-bag','Coins fall from the sky. Click them for big coins'],['meteor','Meteors','comet','Meteors fly across the screen. Click one for 6x coins'],['stars','Star storm','glowing-star','8 golden stars pop up'],['disco','Disco','rainbow','Flashing rainbow party for 20 seconds'],['fireworks','Fireworks','fireworks','Confetti fireworks'],['snow','Snow','snowflake','Snow falls for 10 seconds']];
 const AB_TR=[['shake','Earthquake','volcano','Screen shakes for 3 seconds'],['spin','Spin','cyclone','The whole game does a flip'],['flip','Upside down','counterclockwise-arrows-button','Game goes upside down for 10 seconds'],['giant','Giant coin','flexed-biceps','Huge coin for 30 seconds'],['tiny','Tiny coin','microscope','Tiny coin for 30 seconds'],['dark','Lights out','light-bulb','Dark screen with a flashlight for 15 seconds'],['freeze','Freeze','ice','Nobody can click for 8 seconds'],['jump','Jumpscare','ghost','Loud scary ghost'],['fakeban','Fake ban','shield','Says they are banned, then JUST KIDDING']];
-const AB_NAME={};[AB_SND,AB_EV,AB_TR].forEach(L=>L.forEach(([k,t,ic])=>AB_NAME[k]=[t,ic]));
+const AB_HOT=[['faaah','FAAAH','exploding-head','faaah.mp3'],['fahhh','FAHHHHHH','fire','fahhhhhhhhhhhhhh.mp3'],['ogfah','Original fah','moai','original-fah.mp3'],['huss','HUSS HUSS Phonk','headphone','huss-huss-huss-phonk.mp3'],['huss2','Huss Huss Huss','microphone','huss-huss-huss_LEJDb5h.mp3'],['phone','Yo phone is ringing','mobile-phone','yo-phone-is-ringing-your-phone-was-ringing.mp3'],['slip','Slip fart','water-wave','slip-fart-cuffem.mp3'],['dexter','Dexter meme','ninja','dexter-meme.mp3'],['capcut','CapCut explosion','firecracker','capcut-explosion-sound.mp3'],['bark','Bark & fart','paw-prints','bark-fart_XRsy1HE.mp3'],['keys','KEYS KEYS KEYS','old-key','keys-keys-keys-o-algo-o-algo.mp3'],['samsung','Samsung alarm','alarm-clock','samsung-bass-boosted-alarm.mp3'],['chicken','Chicken scream','eagle','chicken-on-tree-screaming.mp3']];
+const AB_NAME={};[AB_SND,AB_HOT,AB_EV,AB_TR].forEach(L=>L.forEach(([k,t,ic])=>AB_NAME[k]=[t,ic]));
+let abAud=null;function abHot(k){const h=AB_HOT.find(x=>x[0]==k);if(!h||S.mute)return;try{if(abAud)abAud.pause();abAud=new Audio('https://www.myinstants.com/media/sounds/'+h[3]);abAud.volume=.8;abAud.play().catch(()=>{})}catch(e){}}
 function abAC(){if(S.mute)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC}catch(e){return null}}
 function tn(c,out,f,f2,d,v,type,at){const t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}
@@ -1095,7 +1097,8 @@ function abuseFx(m){const now=Date.now()+skew,by=String(m.by||'admin').slice(0,2
  if(m.e=='start'){if(!(+m.end>now))return;abEnd=+m.end-skew;abBy=by;abNext=Date.now()+4000;abSound('airhorn');burst();burst();toast(by+' started ADMIN ABUSE!','fire');abTick();return}
  if(m.e=='stop'){abEnd=0;abTick();toast('Admin abuse is over','fire');return}
  if(now-(+m.t||now)>120000)return;
- const n=AB_NAME[m.e=='snd'?m.s:m.e];if(!n)return;
+ const n=AB_NAME[m.e=='snd'||m.e=='hot'?m.s:m.e];if(!n)return;
+ if(m.e=='hot'){abHot(m.s);toast(by+' played: '+n[0],n[1]);return}
  if(m.e=='snd'){abSound(m.s);toast(by+' played: '+n[0],n[1]);return}
  abFx(m.e,by);if(m.e!='jump'&&m.e!='fakeban')toast(by+': '+n[0]+'!',n[1])}
 function abTick(){const on=abEnd>Date.now(),b=$('abar');document.body.classList.toggle('abon',on);if(b.hidden==on)b.hidden=!on;if(!on)return;
@@ -1105,7 +1108,7 @@ function abAct(v){const [g,k]=v.split(':');
  if(v=='go'){const x=Math.min(32,+$('abMult').value||8),mi=Math.round(+$('abMin').value);if(!(mi>=1&&mi<=60))return toast('Pick 1 to 60 minutes','locked');const end=Date.now()+skew+mi*60000;
   db.ref('boost').set({mult:x,end,by:S.name||'kevltn'}).catch(()=>{});everyone({k:'abuse',e:'start',end,x},'Started ADMIN ABUSE for '+mi+' min');setTimeout(renderAdm,600);return}
  if(v=='stop'){db.ref('boost').set(null).catch(()=>{});everyone({k:'abuse',e:'stop'},'Stopped admin abuse');setTimeout(renderAdm,600);return}
- const n=AB_NAME[k];if(!n)return;const msg=g=='snd'?{k:'abuse',e:'snd',s:k}:{k:'abuse',e:k};
+ const n=AB_NAME[k];if(!n)return;const msg=g=='snd'||g=='hot'?{k:'abuse',e:g,s:k}:{k:'abuse',e:k};
  if(abTo=='all'||!players[abTo])everyone(msg,n[0]+' for everyone');else sendTo(abTo,msg,n[0]+' on '+players[abTo].name)}
 $('admBody').addEventListener('change',e=>{if(e.target.id=='abTo')abTo=e.target.value});
 
@@ -1167,6 +1170,7 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
   const grid=(L,pre)=>`<div class="abgrid">${L.map(([k,t,ic,d])=>`<button data-ab="${pre}:${k}" title="${esc(d||t)}">${IMG(ic,32)}<span>${t}</span></button>`).join('')}</div>`;
   B.innerHTML=`<div class="abto"><label for="abTo">${IMG('bullseye',22)}Send to</label><select id="abTo">${opts}</select><p class="sub">Only players who are online right now see it.</p></div>
   <div class="agl"><section class="abhero"><h3 class="asec">${IMG('fire',22)}ADMIN ABUSE event</h3><p class="sub">${on?'Running now! Ends in '+$('abT').textContent+'.':'Big ADMIN ABUSE banner for everyone, a global click boost, golden stars 3x as often, and random coin rain, meteors and fireworks the whole time.'}</p><div class="flexb"><select id="abMult" aria-label="Click boost">${Array.from({length:16},(_,i)=>`<option value="${(i+1)*2}"${i==3?' selected':''}>x${(i+1)*2}</option>`).join('')}</select><input id="abMin" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="How many minutes" style="width:80px"><span style="align-self:center;color:#8d8e99">min</span><button class="btn" data-ab="go">Start abuse</button><button class="btn ghost" data-ab="stop">Stop</button></div><p class="sub" style="margin-top:8px">The event always goes to everyone.</p></section>
+  <section><h3 class="asec">${IMG('chart-increasing',22)}Trending sounds</h3><p class="sub">Real clips trending on myinstants right now (2025–2026 uploads).</p>${grid(AB_HOT,'hot')}</section>
   <section><h3 class="asec">${IMG('speaker-high-volume',22)}Play a sound</h3>${grid(AB_SND,'snd')}</section>
   <section><h3 class="asec">${IMG('sparkles',22)}Events</h3>${grid(AB_EV,'ev')}</section>
   <section><h3 class="asec">${IMG('joker',22)}Trolls</h3>${grid(AB_TR,'ev')}</section></div>`}
