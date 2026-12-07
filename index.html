@@ -681,6 +681,12 @@ body.glass .wrap :is(input,textarea)::placeholder{color:rgba(235,242,255,.7)}
 .pane::-webkit-scrollbar-thumb,.store::-webkit-scrollbar-thumb{background:oklch(60% 0.1 285 / .55);border-radius:9px}
 body.glass :is(.pane,.store){scrollbar-color:rgba(255,255,255,.5) transparent}
 body.glass :is(.pane,.store)::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45)}
+
+/* abuse menu: each section scrolls inside its own box */
+.agl section .abgrid{max-height:268px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#4a4b55 transparent}
+.agl section .abgrid::-webkit-scrollbar{width:7px}
+.agl section .abgrid::-webkit-scrollbar-thumb{background:#4a4b55;border-radius:9px}
+.abchips{max-height:100px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4a4b55 transparent}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
