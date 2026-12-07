@@ -278,6 +278,61 @@ body.party .panel{box-shadow:0 0 30px -4px oklch(80% 0.2 calc(var(--pt,0)*1deg))
 .arow span{color:#9a9ba6}
 .admbody select,.admbody input,.admbody textarea{background:#15161b;border-color:#2b2c33}
 @media(max-width:900px){.apl{grid-template-columns:1fr}.admbox{height:100%}}
+
+/* ---------- admin abuse ---------- */
+.abar{position:fixed;top:72px;left:50%;translate:-50% 0;z-index:65;display:flex;align-items:center;gap:12px;padding:8px 18px;border-radius:99px;background:linear-gradient(90deg,#ff2d55,#ff9f0a,#ff2d55,#ff9f0a);background-size:400% 100%;animation:rainbow 3s linear infinite;box-shadow:0 0 30px #ff2d55aa,0 10px 30px -8px #000;color:#fff;pointer-events:none;white-space:nowrap}
+.abar b{display:block;font:900 24px var(--game);letter-spacing:.04em;text-shadow:0 2px 0 #7a0016,0 0 6px #000}
+.abar small{display:block;font-size:12px;opacity:.95}
+.abar .num{font:800 22px var(--game);background:#0006;padding:2px 10px;border-radius:10px}
+body.abon .ann{top:136px}
+.abfx{position:fixed;inset:0;z-index:64;pointer-events:none;overflow:hidden}
+.abdrop{position:absolute;top:-90px;padding:0;background:none;border:0;animation:abfall 4s linear forwards}
+.abdrop img{display:block}
+.abdrop.hit{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 0 10px oklch(92% 0.18 95))}
+.abdrop.met{animation-name:abmet;filter:drop-shadow(0 0 16px #ff6a00)}
+@keyframes abfall{to{transform:translateY(calc(100vh + 140px)) rotate(300deg)}}
+@keyframes abmet{to{transform:translate(-45vw,calc(100vh + 180px))}}
+.abconf{position:absolute;width:10px;height:14px;border-radius:2px;animation:abconf 1.3s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes abconf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.abpop{position:fixed;z-index:66;pointer-events:none;font:800 26px var(--game);color:#ffd60a;text-shadow:0 3px 0 #000,0 0 10px #000;translate:-50% -50%;animation:up 1s ease-out forwards;white-space:nowrap}
+body.ab-shake main.wrap,body.ab-shake header.top{animation:abshake .1s linear infinite}
+@keyframes abshake{25%{transform:translate(-6px,3px) rotate(-1deg)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,5px) rotate(1deg)}}
+main.wrap{transition:rotate .8s cubic-bezier(.6,0,.3,1)}
+body.ab-spin main.wrap{animation:abspin 1.6s cubic-bezier(.6,0,.3,1)}
+@keyframes abspin{to{transform:rotate(1turn)}}
+body.ab-flip main.wrap{rotate:180deg}
+.coin{transition:filter .15s,scale .45s cubic-bezier(.3,1.6,.6,1)}
+#stage.ab-giant .coin{scale:1.7}
+#stage.ab-tiny .coin{scale:.35}
+body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#b388ff,#ff4d6d);background-size:400% 400%;opacity:.6;mix-blend-mode:screen;animation:rainbow 1.2s linear infinite,abstrobe .5s steps(2) infinite}
+@keyframes abstrobe{50%{opacity:.25}}
+@keyframes abin{from{opacity:0}}
+.abdark{position:fixed;inset:0;z-index:63;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent 0 70px,#000 170px);animation:abin .6s}
+.abfrz{position:fixed;inset:0;z-index:63;pointer-events:none;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;background:radial-gradient(ellipse at center,#bfe9ff22,#8fd3ff88);box-shadow:inset 0 0 120px 40px #e8f7ff;backdrop-filter:blur(2px) saturate(.6);animation:abin .3s}
+.abfrz b{font:900 54px var(--game);color:#fff;text-shadow:0 3px 0 #2b6c8f,0 0 20px #8fd3ff}
+.abfrz small{font:700 16px 'Rubik',sans-serif;color:#fff;text-shadow:0 1px 4px #000}
+.abjump{position:fixed;inset:0;z-index:97;display:grid;place-items:center;background:#000;pointer-events:none}
+.abjump img{width:min(80vw,80vh);height:auto;animation:abjz .3s cubic-bezier(.2,1.8,.4,1) both,abshake .07s .3s linear infinite}
+@keyframes abjz{from{transform:scale(.1)}}
+.abban{position:fixed;inset:0;z-index:96;display:grid;place-content:center;justify-items:center;gap:8px;padding:20px;text-align:center;background:oklch(10% 0.05 285 / .96)}
+.abban h2{font-size:38px}
+.abban p{color:var(--dim)}
+.abban.jk h2{color:#ffd60a;animation:abjz .4s cubic-bezier(.2,1.8,.4,1)}
+.abto{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.abto label{display:flex;align-items:center;gap:8px;font-weight:700}
+.abto select{min-width:200px}
+.abto .sub{color:#8d8e99;margin:0}
+.abgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.abgrid button{display:grid;justify-items:center;align-content:center;gap:4px;padding:10px 6px;min-height:78px;border-radius:12px;background:#1b1c22;border:1px solid #2a2b33;color:#e8e8ee;font:600 14px 'Rubik',sans-serif;transition:transform .12s,background .12s}
+.abgrid button:hover{background:#25262e;transform:translateY(-2px)}
+.abgrid button:active{transform:scale(.95)}
+.abdrop .i{width:var(--s,54px);height:var(--s,54px)}
+.abgrid .i{width:34px;height:34px}
+.abfrz .i{width:120px;height:120px}
+.abban .i{width:96px;height:96px}
+.abjump .i{width:min(80vw,80vh);height:min(80vw,80vh)}
+.abto .i,.abhero .asec .i{width:22px;height:22px}
+.agl section.abhero{background:linear-gradient(135deg,#3a0f18,#121317);border-color:#6a1a28}
 </style>
 </head>
 <body>
@@ -527,10 +582,11 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
 ::view-transition-old(pane-title),::view-transition-new(pane-title){animation-duration:.25s}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
+<div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
 <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox"><h2 id="mT"></h2><div id="mB"></div><div id="mF"></div></div></div>
 <div id="block" hidden><div><img src="img/locked.webp" alt="" width="80" height="80"><h2 id="blkT"></h2><p id="blkM"></p><button class="btn" id="blkGo">Rejoin</button></div></div>
 <div class="kacc" id="kacc" hidden aria-live="assertive"><div class="kbig" aria-hidden="true">KEVIN SHOP ACCESS</div><div class="kstreak l"></div><div class="kstreak r"></div><div class="kcard"><div class="kemb"><div class="krays"></div><img src="img/kcoin.webp" alt="" width="130" height="130"></div><div class="kwrap"><div class="kbolt l"></div><div class="kshield"><div class="kin"><small>YOU FOUND</small><b>KEVIN SHOP<br>ACCESS</b><em id="kaccSub">Everything is FREE</em></div></div><div class="kbolt r"></div></div></div></div>
-<div class="adm" id="adm" hidden role="dialog" aria-label="Admin panel"><div class="admbox"><header class="admhd"><h2><img src="img/crown.webp" alt="" width="26" height="26">Admin Panel</h2><div class="admtabs"><button data-at="players">Players</button><button data-at="global">Global</button><button data-at="codes">Codes</button></div><input id="admSearch" type="search" placeholder="Search players" aria-label="Search players" autocomplete="off"><button id="admX" aria-label="Close admin panel">✕</button></header><div class="admbody" id="admBody"></div></div></div>
+<div class="adm" id="adm" hidden role="dialog" aria-label="Admin panel"><div class="admbox"><header class="admhd"><h2><img src="img/crown.webp" alt="" width="26" height="26">Admin Panel</h2><div class="admtabs"><button data-at="players">Players</button><button data-at="global">Global</button><button data-at="codes">Codes</button><button data-at="abuse">Abuse</button></div><input id="admSearch" type="search" placeholder="Search players" aria-label="Search players" autocomplete="off"><button id="admX" aria-label="Close admin panel">✕</button></header><div class="admbody" id="admBody"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="notes" id="notes" aria-live="polite"></div>
 <div class="tip" id="tip" aria-hidden="true"></div>
@@ -825,7 +881,7 @@ function checkAch(){const fresh=[];for(const a of ACH){if(!S.ach[a.id]&&a.test(S
  if(fresh.length){if(tab=='ach')renderPane();renderStore()}}
 
 // ---------- clicking ----------
-function hit(x,y,auto){if(blocked)return;
+function hit(x,y,auto){if(blocked||Date.now()<frozenTil)return;
  if(S.clicks==0)$('hint').classList.add('gone');
  const now=performance.now();combo=now-lastClick<650?Math.min(comboMax(),combo+.05):Math.max(1,combo-.5);lastClick=now;S.maxCombo=Math.max(S.maxCombo,+combo.toFixed(2));
  const crit=Math.random()<critChance(),v=perClick()*(crit?critPow():1);S.coins+=v;S.total+=v;S.run+=v;S.clicks++;if(crit)S.crits++;
@@ -853,7 +909,7 @@ function openGift(){S.gifts++;const r=Math.random(),cands=HELP.filter(h=>own(h.i
  if(r<.5&&cands.length){const h=cands[cands.length-1-Math.floor(Math.random()*Math.min(3,cands.length))];S.own[h.id]=own(h.id)+1;toast('Present: a free '+h.n+'!',h.ic);renderStore()}
  else{const v=Math.max(cpsBase()*300,clickBase()*100);S.coins+=v;S.total+=v;S.run+=v;toast('Present: +'+short(v)+' coins!','wrapped-gift')}}
 let nextGold=Date.now()+25000;
-function goldTick(){if(Date.now()<nextGold)return;nextGold=Date.now()+(20000+Math.random()*25000)/(prod('gf')*(perk('lucky')?1.5:1));
+function goldTick(){if(Date.now()<nextGold)return;nextGold=Date.now()+(20000+Math.random()*25000)/(prod('gf')*(perk('lucky')?1.5:1)*(abEnd>Date.now()?3:1));
  const isDec=new Date().getMonth()==11;shimmer(isDec&&Math.random()<.35?'gift':'gold')}
 
 // ---------- daily gift ----------
@@ -909,7 +965,7 @@ let last=performance.now();
 setInterval(()=>{const now=performance.now(),dt=Math.min(now-last,60000)/1000;last=now;const v=cps()*dt;S.coins+=v;S.total+=v;S.run+=v;
  if(now-lastClick>1200&&combo>1){combo=Math.max(1,combo-dt*1.5)}
  const cb=$('combo');cb.classList.toggle('on',combo>1.02);$('comboBar').style.width=((combo-1)/(comboMax()-1)*100)+'%';$('comboTxt').textContent='x'+combo.toFixed(1);
- goldTick();stats()},100);
+ goldTick();abTick();stats()},100);
 setInterval(()=>{renderBuffs();checkAch();
  if(perk('auto')&&!document.hidden){const v=clickBase()*(buff('cfrenzy')?77:1)*boostMult()*5;S.coins+=v;S.total+=v;S.run+=v;S.clicks+=5;const r=$('coin').getBoundingClientRect();if(r.width&&!S.still)pop(r.left+r.width*.5,r.top+r.height*.12,'AUTO +'+short(v))}},1000);
 setInterval(()=>{if(S.coins>0)renderStoreSoft()},1000);
@@ -973,10 +1029,85 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
   case 'unktoken':S.ktoken=0;t='Your Kevin Token was taken away';ic='locked';break;
   case 'reset':{const n=S.name,th=S.theme;S=fresh();S.name=n;S.theme=th;setTimeout(push,50);t='An admin reset your game';ic='wastebasket';break}
   case 'notify':showModal('Message from '+String(m.by||'admin').slice(0,20),'<p>'+esc(String(m.msg||'').slice(0,200))+'</p>');logEv('Got a message');break;
+  case 'abuse':abuseFx(m);return;
   case 'kick':logEv('Kicked');save();block('You were kicked',String(m.msg||'').slice(0,200),true);return;
   default:return}
  if(t){toast(t,ic);sfx('gold');logEv(t)}
  lastSig='';renderStore();renderPane(true);renderBuffs();stats();save();checkAch()}
+
+// ----- admin abuse: sounds, events and trolls for everyone (like Steal a Brainrot) -----
+let abEnd=0,abBy='',abNext=0,frozenTil=0,abTo='all';
+const AB_SND=[['airhorn','Air horn','speaker-high-volume'],['boom','Vine boom','collision'],['bruh','Bruh','moai'],['alarm','Alarm','alarm-clock'],['siren','Siren','bell'],['applause','Applause','clapping-hands'],['drum','Drumroll','drum'],['tada','Ta-da!','party-popper'],['laugh','Laugh','joker'],['oof','Oof','boxing-glove']];
+const AB_EV=[['rain','Coin rain','money-bag','Coins fall from the sky. Click them for big coins'],['meteor','Meteors','comet','Meteors fly across the screen. Click one for 6x coins'],['stars','Star storm','glowing-star','8 golden stars pop up'],['disco','Disco','rainbow','Flashing rainbow party for 20 seconds'],['fireworks','Fireworks','fireworks','Confetti fireworks'],['snow','Snow','snowflake','Snow falls for 10 seconds']];
+const AB_TR=[['shake','Earthquake','volcano','Screen shakes for 3 seconds'],['spin','Spin','cyclone','The whole game does a flip'],['flip','Upside down','counterclockwise-arrows-button','Game goes upside down for 10 seconds'],['giant','Giant coin','flexed-biceps','Huge coin for 30 seconds'],['tiny','Tiny coin','microscope','Tiny coin for 30 seconds'],['dark','Lights out','light-bulb','Dark screen with a flashlight for 15 seconds'],['freeze','Freeze','ice','Nobody can click for 8 seconds'],['jump','Jumpscare','ghost','Loud scary ghost'],['fakeban','Fake ban','shield','Says they are banned, then JUST KIDDING']];
+const AB_NAME={};[AB_SND,AB_EV,AB_TR].forEach(L=>L.forEach(([k,t,ic])=>AB_NAME[k]=[t,ic]));
+function abAC(){if(S.mute)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC}catch(e){return null}}
+function tn(c,out,f,f2,d,v,type,at){const t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}
+function nz(c,out,d,v,at,lp,hp){const t=c.currentTime+(at||0),n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+ const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=lp||8000;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);
+ if(hp){const h=c.createBiquadFilter();h.type='highpass';h.frequency.value=hp;f.connect(h);h.connect(g)}else f.connect(g);g.connect(out);s.start(t);s.stop(t+d+.02)}
+function lpf(c,out,hz){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=hz;f.connect(out);return f}
+const SND={
+ airhorn:(c,o)=>{[0,.42,.84].forEach((at,i)=>[466,554,698].forEach(f=>tn(c,o,f,f*.97,i==2?.8:.32,.1,'sawtooth',at)))},
+ boom:(c,o)=>{tn(c,o,120,38,1.1,.9,'sine');tn(c,o,80,30,.9,.5,'triangle');nz(c,o,.25,.5,0,300)},
+ bruh:(c,o)=>{const f=lpf(c,o,900);tn(c,f,165,150,.12,.5,'sawtooth');tn(c,f,150,98,.5,.5,'sawtooth',.1)},
+ alarm:(c,o)=>{for(let i=0;i<8;i++)tn(c,o,i%2?660:880,0,.28,.13,'square',i*.3)},
+ siren:(c,o)=>{for(let i=0;i<3;i++){tn(c,o,600,1250,.55,.25,'sine',i*1.1);tn(c,o,1250,600,.55,.25,'sine',i*1.1+.55)}},
+ applause:(c,o)=>{for(let i=0;i<110;i++)nz(c,o,.03+Math.random()*.05,.05+Math.random()*.12,Math.random()*2.6,6000,800)},
+ drum:(c,o)=>{for(let i=0;i<24;i++)nz(c,o,.06,.08+i*.01,i*.06,5000,1200);nz(c,o,1.4,.35,1.5,12000,3000);tn(c,o,150,50,.3,.8,'sine',1.5)},
+ tada:(c,o)=>{[523,659,784,1047].forEach((f,i)=>tn(c,o,f,0,.18,.2,'triangle',i*.12));[523,659,784,1047].forEach(f=>tn(c,o,f,0,1,.12,'triangle',.5))},
+ laugh:(c,o)=>{const f=lpf(c,o,1600);for(let i=0;i<6;i++)tn(c,f,380-i*20,300-i*20,.13,.3,'sawtooth',i*.18)},
+ oof:(c,o)=>{tn(c,lpf(c,o,1200),330,160,.3,.35,'square')},
+ pop:(c,o)=>{nz(c,o,.25,.4,0,3000);tn(c,o,200,60,.2,.3,'sine')},
+ scream:(c,o)=>{nz(c,o,1.2,.6,0,4000);tn(c,o,900,1400,1.1,.25,'sawtooth');tn(c,o,1300,700,1.1,.15,'square')},
+ crack:(c,o)=>{nz(c,o,.4,.6,0,9000,2000);tn(c,o,2400,600,.3,.1,'triangle')}};
+function abSound(k){const c=abAC();if(!c||!SND[k])return;try{const g=c.createGain();g.gain.value=.55;g.connect(c.destination);SND[k](c,g)}catch(e){}}
+function abLayer(){let L=$('abfx');if(!L){L=document.createElement('div');L.id='abfx';L.className='abfx';document.body.appendChild(L)}return L}
+function tcls(el,c,ms){el.classList.add(c);clearTimeout(el['_'+c]);el['_'+c]=setTimeout(()=>el.classList.remove(c),ms)}
+function floatTxt(x,y,t){const e=document.createElement('div');e.className='abpop';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
+function fall(img,n,spread,mult,met){const L=abLayer();for(let i=0;i<n;i++)setTimeout(()=>{const b=document.createElement(mult?'button':'div');b.className='abdrop'+(met?' met':'')+(mult?' hit':'');b.innerHTML=IMG(img,met?70:mult?54:30);
+  b.style.setProperty('--s',(met?80:mult?56:30)+'px');b.style.left=(met?20+Math.random()*90:Math.random()*94)+'vw';const d=met?2.6+Math.random()*1.4:mult?3.2+Math.random()*2:6+Math.random()*4;b.style.animationDuration=d+'s';
+  if(mult){b.setAttribute('aria-label',met?'Meteor, click for coins':'Falling coin, click for coins');b.onclick=e=>{const v=Math.max(cps()*15,perClick()*25,100)*mult;S.coins+=v;S.total+=v;S.run+=v;floatTxt(e.clientX,e.clientY,'+'+short(v));sfx(met?'crit':'gold');if(met){abSound('boom');burst(e.clientX,e.clientY)}b.remove();stats();save()}}
+  L.appendChild(b);setTimeout(()=>b.remove(),d*1000+150)},Math.random()*spread)}
+function burst(x,y){const L=abLayer(),C=['#ff4d6d','#ffb703','#06d6a0','#4cc9f0','#b388ff','#fff'];x=x==null?innerWidth*(.2+Math.random()*.6):x;y=y==null?innerHeight*(.25+Math.random()*.3):y;
+ for(let i=0;i<40;i++){const p=document.createElement('i'),an=Math.random()*6.28,d=80+Math.random()*220;p.className='abconf';p.style.cssText=`left:${x}px;top:${y}px;background:${C[i%6]};--x:${Math.cos(an)*d}px;--y:${Math.sin(an)*d+120}px`;L.appendChild(p);setTimeout(()=>p.remove(),1300)}}
+function overlay(cls,html,ms){const e=document.createElement('div');e.className=cls;e.innerHTML=html;document.body.appendChild(e);if(ms)setTimeout(()=>e.remove(),ms);return e}
+addEventListener('pointermove',e=>{const r=document.documentElement.style;r.setProperty('--mx',e.clientX+'px');r.setProperty('--my',e.clientY+'px')},{passive:true});
+function abFx(k,by){const st=$('stage');switch(k){
+ case 'rain':fall('coin',28,6000,1);abSound('tada');break;
+ case 'meteor':fall('comet',10,5000,6,true);abSound('siren');break;
+ case 'stars':for(let i=0;i<8;i++)setTimeout(()=>shimmer('gold'),i*450);sfx('gold');break;
+ case 'disco':tcls(document.body,'ab-disco',20000);abSound('tada');break;
+ case 'fireworks':for(let i=0;i<6;i++)setTimeout(()=>{burst();abSound('pop')},i*420);break;
+ case 'snow':fall('snowflake',60,9000,0);break;
+ case 'shake':tcls(document.body,'ab-shake',3000);abSound('boom');break;
+ case 'spin':tcls(document.body,'ab-spin',1700);break;
+ case 'flip':tcls(document.body,'ab-flip',10000);break;
+ case 'giant':st.classList.remove('ab-tiny');tcls(st,'ab-giant',30000);abSound('boom');break;
+ case 'tiny':st.classList.remove('ab-giant');tcls(st,'ab-tiny',30000);abSound('oof');break;
+ case 'dark':overlay('abdark','',15000);break;
+ case 'freeze':frozenTil=Date.now()+8000;overlay('abfrz',IMG('ice',120)+'<b>FROZEN!</b><small>'+esc(by||'An admin')+' froze you for 8 seconds</small>',8000);abSound('crack');break;
+ case 'jump':overlay('abjump',IMG('ghost',400),1400);abSound('scream');break;
+ case 'fakeban':{const e=overlay('abban',IMG('shield',96)+'<h2>You are banned</h2><p>Reason: clicking way too much.</p>');sfx('no');
+  setTimeout(()=>{e.classList.add('jk');e.innerHTML=IMG('joker',96)+'<h2>JUST KIDDING!</h2><p>Admin abuse by '+esc(by||'admin')+'</p>';abSound('laugh')},3500);setTimeout(()=>e.remove(),6000);break}}}
+function abuseFx(m){const now=Date.now()+skew,by=String(m.by||'admin').slice(0,20);
+ if(m.e=='start'){if(!(+m.end>now))return;abEnd=+m.end-skew;abBy=by;abNext=Date.now()+4000;abSound('airhorn');burst();burst();toast(by+' started ADMIN ABUSE!','fire');abTick();return}
+ if(m.e=='stop'){abEnd=0;abTick();toast('Admin abuse is over','fire');return}
+ if(now-(+m.t||now)>120000)return;
+ const n=AB_NAME[m.e=='snd'?m.s:m.e];if(!n)return;
+ if(m.e=='snd'){abSound(m.s);toast(by+' played: '+n[0],n[1]);return}
+ abFx(m.e,by);if(m.e!='jump'&&m.e!='fakeban')toast(by+': '+n[0]+'!',n[1])}
+function abTick(){const on=abEnd>Date.now(),b=$('abar');document.body.classList.toggle('abon',on);if(b.hidden==on)b.hidden=!on;if(!on)return;
+ const s=Math.ceil((abEnd-Date.now())/1000);$('abT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('abBy').textContent='by '+abBy+' · golden stars x3';
+ if(Date.now()>abNext){abNext=Date.now()+18000+Math.random()*17000;if(!document.hidden)abFx(['rain','meteor','stars','fireworks','rain'][Math.floor(Math.random()*5)],abBy)}}
+function abAct(v){const [g,k]=v.split(':');
+ if(v=='go'){const x=Math.min(32,+$('abMult').value||8),mi=Math.round(+$('abMin').value);if(!(mi>=1&&mi<=60))return toast('Pick 1 to 60 minutes','locked');const end=Date.now()+skew+mi*60000;
+  db.ref('boost').set({mult:x,end,by:S.name||'kevltn'}).catch(()=>{});everyone({k:'abuse',e:'start',end,x},'Started ADMIN ABUSE for '+mi+' min');setTimeout(renderAdm,600);return}
+ if(v=='stop'){db.ref('boost').set(null).catch(()=>{});everyone({k:'abuse',e:'stop'},'Stopped admin abuse');setTimeout(renderAdm,600);return}
+ const n=AB_NAME[k];if(!n)return;const msg=g=='snd'?{k:'abuse',e:'snd',s:k}:{k:'abuse',e:k};
+ if(abTo=='all'||!players[abTo])everyone(msg,n[0]+' for everyone');else sendTo(abTo,msg,n[0]+' on '+players[abTo].name)}
+$('admBody').addEventListener('change',e=>{if(e.target.id=='abTo')abTo=e.target.value});
 
 // ----- admin -----
 let roles={},pins={};
@@ -1031,6 +1162,14 @@ function renderAdm(){if($('adm').hidden)return;document.querySelectorAll('[data-
   B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('bell',22)}Announcement</h3><p class="sub">Pops up as a big banner for every player online, anywhere in the world.</p><textarea id="annIn" maxlength="200" placeholder="Type your announcement…"></textarea><div class="flexb"><button class="btn" data-g="ann">Send to everyone</button></div></section>
   <section><h3 class="asec">${IMG('high-voltage',22)}Global click boost</h3><p class="sub">${b>1?'Running now: x'+b+' for everyone.':'A countdown multiplier on everyone\'s clicks.'}</p><div class="flexb"><select id="bMult" aria-label="Multiplier">${Array.from({length:16},(_,i)=>`<option value="${(i+1)*2}">x${(i+1)*2}${i==15?' (best)':''}</option>`).join('')}</select><input id="bMin" type="number" inputmode="numeric" min="1" max="1440" value="5" aria-label="How many minutes" style="width:90px"><span style="align-self:center;color:#8d8e99">min</span><button class="btn" data-g="boost">Start</button><button class="btn ghost" data-g="unboost">Stop</button></div></section>
   <section><h3 class="asec">${IMG('wrapped-gift',22)}Everyone</h3><p class="sub">Sends to every player with a username.</p><div class="flexb"><button class="btn" data-g="allcoins">Give coins</button><button class="btn" data-g="alltok">Kevin Token</button><button class="btn ghost" data-g="allmsg">Message</button></div></section></div>`}
+ else if(admTab=='abuse'){if(abTo!='all'&&!players[abTo])abTo='all';const on=abEnd>Date.now(),ids=Object.keys(players).sort((a,b)=>(isOn(players[b])-isOn(players[a]))||String(players[a].name).localeCompare(String(players[b].name)));
+  const opts='<option value="all">Everyone</option>'+ids.map(id=>`<option value="${esc(id)}"${id==abTo?' selected':''}>${esc(players[id].name)}${isOn(players[id])?' (online)':''}</option>`).join('');
+  const grid=(L,pre)=>`<div class="abgrid">${L.map(([k,t,ic,d])=>`<button data-ab="${pre}:${k}" title="${esc(d||t)}">${IMG(ic,32)}<span>${t}</span></button>`).join('')}</div>`;
+  B.innerHTML=`<div class="abto"><label for="abTo">${IMG('bullseye',22)}Send to</label><select id="abTo">${opts}</select><p class="sub">Only players who are online right now see it.</p></div>
+  <div class="agl"><section class="abhero"><h3 class="asec">${IMG('fire',22)}ADMIN ABUSE event</h3><p class="sub">${on?'Running now! Ends in '+$('abT').textContent+'.':'Big ADMIN ABUSE banner for everyone, a global click boost, golden stars 3x as often, and random coin rain, meteors and fireworks the whole time.'}</p><div class="flexb"><select id="abMult" aria-label="Click boost">${Array.from({length:16},(_,i)=>`<option value="${(i+1)*2}"${i==3?' selected':''}>x${(i+1)*2}</option>`).join('')}</select><input id="abMin" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="How many minutes" style="width:80px"><span style="align-self:center;color:#8d8e99">min</span><button class="btn" data-ab="go">Start abuse</button><button class="btn ghost" data-ab="stop">Stop</button></div><p class="sub" style="margin-top:8px">The event always goes to everyone.</p></section>
+  <section><h3 class="asec">${IMG('speaker-high-volume',22)}Play a sound</h3>${grid(AB_SND,'snd')}</section>
+  <section><h3 class="asec">${IMG('sparkles',22)}Events</h3>${grid(AB_EV,'ev')}</section>
+  <section><h3 class="asec">${IMG('joker',22)}Trolls</h3>${grid(AB_TR,'ev')}</section></div>`}
  else{B.innerHTML=`<div class="agl"><section><h3 class="asec">${IMG('ticket',22)}Make a code</h3><p class="sub">Players type it in Options. Each player can use a code once.</p><div class="flexb"><input id="cName" maxlength="20" placeholder="CODE NAME" aria-label="Code name" style="flex:1"><select id="cType" aria-label="Reward"><option value="coins">Coins</option><option value="stars">Stars</option><option value="ktoken">Kevin Token (minutes)</option><option value="clickx">Click boost (e.g. 7x 5)</option><option value="party">Rainbow party + click boost (e.g. 9x 5)</option><option value="up1:m1">Free upgrade: Coin Crown</option><option value="trophy:sec_tiktok">Secret trophy: How do you know this???</option><option value="trophy:sec_gio">Secret trophy: You saved gio from gta 6</option><option value="ups">All upgrades</option></select><input id="cAmt" placeholder="Amount, e.g. 1M or 7x 5" aria-label="Amount" style="flex:1"><button class="btn" data-g="mkcode">Create</button></div></section>
   <section><h3 class="asec">${IMG('scroll',22)}Live codes</h3>${Object.entries(codesList).map(([c,v])=>`<div class="arow"><b>${esc(c)}</b><span>${esc(codeTxt(v||{}))}</span><button class="btn red" data-delcode="${esc(c)}">Delete</button></div>`).join('')||'<p class="sub">No codes yet.</p>'}</section></div>`}}
 function startAdmin(){if(admOn)return;admOn=true;
@@ -1132,6 +1271,7 @@ document.querySelector('.admtabs').addEventListener('click',e=>{const b=e.target
 $('admSearch').addEventListener('input',()=>{admTab='players';renderAdm()});
 $('admBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.pid){sel=b.dataset.pid;renderAdm()}else if(b.dataset.act)act(b.dataset.act);else if(b.dataset.g)gact(b.dataset.g);
+ else if(b.dataset.ab)abAct(b.dataset.ab);
  else if(b.dataset.delcode)db.ref('codes/'+b.dataset.delcode).remove().then(()=>toast('Code deleted','wastebasket'),nope)});
 $('annX').addEventListener('click',()=>$('ann').hidden=true);
 $('blkGo').addEventListener('click',()=>location.reload());
