@@ -920,6 +920,10 @@ i.cico{width:14px;height:14px;border:2px solid #fff3}
 .brzone .brcard small,.brzone .ivcard small,.brzone .brres em{font-weight:700}
 .oneof{position:absolute;top:34px;right:6px;z-index:2;font-size:10px;font-weight:900;letter-spacing:.04em;padding:2px 7px;border-radius:99px;color:#1a1300;background:linear-gradient(135deg,#fff7c2,#facc15 45%,#f59e0b);box-shadow:0 0 10px #facc1599;text-transform:uppercase}
 .ixcard{position:relative}.ixcard .oneof{top:6px}
+.afkbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.afkbtns .btn{padding:6px 10px;min-height:36px}
+.afkopts{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px 56px}.afkopts .btn{padding:6px 12px;min-height:34px;font-size:13px}.afkopts .btn .i{width:18px;height:18px}
+.afkpill{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(0,0,0,.45);color:#cbd5e1;border:1px solid rgba(255,255,255,.12);pointer-events:none;white-space:nowrap}
+.afkpill.on{color:#bbf7d0;border-color:#22c55e88;box-shadow:0 0 14px -4px #22c55e}.afkpill[hidden]{display:none}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1206,18 +1210,20 @@ function renderPane(quiet){
  else if(tab=='br'){h=H('brain','Brainrots','Open crates to collect brainrots. Better rarity = more coins every second.')+brPane()}
  else if(tab=='music'){h=H('headphone','Music','Edit Funks by kevltn, played with Spotify. Signed in to Spotify? You get full songs. If not, 30-second previews.')+`<div class="mrow"><button class="btn" data-shuf="1">${IMG('game-die',20)}Shuffle</button>${musNow>=0?'<button class="btn ghost" data-mstop="1">Stop</button>':''}</div><div class="songs">${SONGS.map(([t],i)=>`<button class="song${i==musNow?' on':''}" data-song="${i}"><span>${i+1}</span><b>${esc(t)}</b><i>${i==musNow?IMG('speaker-high-volume',22):'▶'}</i></button>`).join('')}</div>`}
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
- else h=H('gear','Options','Your game saves in this browser automatically.')+
+ else{S.afk=Object.assign({sp:0,mode:'always',stars:true,snd:false},S.afk||{});h=H('gear','Options','Your game saves in this browser automatically.')+
   `${online?`<div class="row">${IMG('waving-hand',44)}<div><h3>Account</h3><p>${acct?'Logged in as '+esc(S.name):'Not logged in'}</p></div>${acct?'<button class="btn ghost" id="logout">Log out</button>':'<button class="btn" id="login">Log in</button>'}</div>`:`<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>`}
   <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':S.theme=='glass'?'Liquid Glass: frosted glass, Apple font, blue bloom':'Normal: night sky and gold'}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${[['normal','Normal'],['roblox','Roblox'],['glass','Glass']].map(([k,n])=>`<button class="btn${S.theme==k?'':' ghost'}" data-theme="${k}" aria-pressed="${S.theme==k}">${n}</button>`).join('')}</div></div>
   <div class="row">${IMG('key',44)}<div><h3>Redeem a code</h3><p>${online?'Type a code and press Redeem.':'Codes work once online mode is set up.'}</p></div><span></span></div>
   <div class="flexb" style="margin:0 0 10px"><input id="codeIn" type="password" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
+  <div class="row afkrow">${IMG('robot',44)}<div><h3>AFK clicking</h3><p>${afkOn()?'Clicking for you right now':S.afk.sp?(S.afk.mode=='idle'?'Starts after 30 seconds of no clicking or typing':'Clicks the coin for you'):'Clicks the coin for you while you are away'}</p></div><div class="afkbtns">${AFK_SP.map((v,i)=>`<button class="btn${S.afk.sp==i?'':' ghost'}" data-afksp="${i}" aria-pressed="${S.afk.sp==i}">${i?v+'/s':'Off'}</button>`).join('')}</div></div>
+  ${S.afk.sp?`<div class="afkopts"><button class="btn${S.afk.mode=='always'?'':' ghost'}" data-afkm="always">Always on</button><button class="btn${S.afk.mode=='idle'?'':' ghost'}" data-afkm="idle">Only when AFK</button><button class="btn ghost" data-afkt="stars" aria-pressed="${S.afk.stars}">${IMG('glowing-star',18)}Catch golden stars: ${S.afk.stars?'On':'Off'}</button><button class="btn ghost" data-afkt="snd" aria-pressed="${S.afk.snd}">${IMG('speaker-high-volume',18)}Click sounds: ${S.afk.snd?'On':'Off'}</button></div>`:''}
   <div class="row">${IMG(S.mute?'muted-speaker':'speaker-high-volume',44)}<div><h3>Sound effects</h3><p>Clicks, buys, crits and golden stars</p></div><button class="btn ghost" id="snd" aria-pressed="${!S.mute}">${S.mute?'Off':'On'}</button></div>
   <div class="row">${IMG('sparkles',44)}<div><h3>Background motion</h3><p>Spinning light, coin pool and the ticker</p></div><button class="btn ghost" id="motion" aria-pressed="${!S.still}">${S.still?'Off':'On'}</button></div>
   <div class="row">${IMG('chart-increasing',44)}<div><h3>Long numbers</h3><p>Show "1.5 million" instead of "1.5M"</p></div><button class="btn ghost" id="longn" aria-pressed="${S.longNum}">${S.longNum?'On':'Off'}</button></div>
   <div class="row">${IMG('floppy-disk',44)}<div><h3>Backup save</h3><p>Copy your save code, or paste one to load it</p></div><button class="btn ghost" id="saveNow">Save now</button></div>
   <textarea id="saveCode" aria-label="Save code" spellcheck="false" autocomplete="off" placeholder="Paste a save code here…"></textarea>
   <div class="flexb"><button class="btn" id="exp">Copy my save code</button><button class="btn ghost" id="imp">Load pasted code</button></div>
-  <div class="row" style="margin-top:12px">${IMG('wastebasket',44)}<div><h3>Reset game</h3><p>Wipes everything. Tap twice to confirm.</p></div><button class="btn red" id="wipe">Reset</button></div>`;
+  <div class="row" style="margin-top:12px">${IMG('wastebasket',44)}<div><h3>Reset game</h3><p>Wipes everything. Tap twice to confirm.</p></div><button class="btn red" id="wipe">Reset</button></div>`}
  {const pn=$('pane'),st=pn.scrollTop;pn.classList.toggle('brzone',tab=='br');pn.innerHTML=h;pn.scrollTop=quiet?st:0}stats();
  if(G&&booted&&!quiet)G.from('#pane > *',{y:14,opacity:0,duration:.35,stagger:.04,ease:'power2.out',clearProps:'transform,opacity'});
 }
@@ -1315,6 +1321,9 @@ $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  else if(b.id=='login')showAuth('in');
  else if(b.id=='snd'){S.mute=!S.mute;renderPane();save();sfx('buy')}
  else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still);if(G)S.still?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
+ else if(b.dataset.afksp!=null){S.afk.sp=+b.dataset.afksp;save();renderPane(true);afkPill();toast('AFK clicking: '+(S.afk.sp?AFK_SP[S.afk.sp]+' clicks a second':'Off'),'robot')}
+ else if(b.dataset.afkm){S.afk.mode=b.dataset.afkm;afkIdle=Date.now();save();renderPane(true);afkPill()}
+ else if(b.dataset.afkt){S.afk[b.dataset.afkt]=!S.afk[b.dataset.afkt];save();renderPane(true)}
  else if(b.id=='longn'){S.longNum=!S.longNum;renderPane();save()}
  else if(b.id=='saveNow'){save();toast('Game saved','floppy-disk')}
  else if(b.id=='exp'){save();const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('saveCode').value=code;
@@ -2037,12 +2046,24 @@ function emoize(root){if(!document.body.classList.contains('glass'))return;const
   const sp=document.createElement('span');sp.className=cls;sp.setAttribute('aria-hidden','true');sp.style.fontSize=Math.round(sz*.82)+'px';sp.textContent=EMO[n];im.after(sp)})}
 new MutationObserver(ms=>{if(!document.body.classList.contains('glass'))return;for(const m of ms)m.addedNodes.forEach(nd=>{if(nd.nodeType==1&&!nd.classList.contains('emo'))emoize(nd)})}).observe(document.body,{childList:true,subtree:true});
 function setTheme(t){S.theme=t=='roblox'||t=='glass'?t:'normal';const r=S.theme=='roblox';document.body.classList.toggle('rbx',r);document.body.classList.toggle('glass',S.theme=='glass');emoize(document);const src=r?'img/kcoin-rbx.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
+// ---------- AFK clicking (Options) ----------
+const AFK_SP=[0,2,5,10,15];let afkIdle=Date.now(),afkLast=performance.now(),afkAcc=0,afkWas=false;
+S.afk=Object.assign({sp:0,mode:'always',stars:true,snd:false},S.afk||{});
+const afkOn=()=>!!S.afk.sp&&(S.afk.mode=='always'||Date.now()-afkIdle>=30000);
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(e.isTrusted)afkIdle=Date.now()},{passive:true,capture:true}));
+function afkQuiet(){if(blocked||Date.now()<frozenTil)return;const crit=Math.random()<critChance(),v=perClick()*(crit?critPow():1);S.coins+=v;S.total+=v;S.run+=v;S.clicks++;if(crit)S.crits++}
+function afkPill(){let p=$('afkPill');if(!p){p=document.createElement('div');p.id='afkPill';p.className='afkpill';$('stage').appendChild(p)}const on=afkOn();p.hidden=!S.afk.sp;p.classList.toggle('on',on);p.innerHTML=`${IMG('robot',18)}${on?'AFK clicking '+AFK_SP[S.afk.sp]+'/s':'AFK clicking starts when you go AFK'}`}
+setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-afkLast)/1000);afkLast=now;const on=afkOn();if(on!==afkWas){afkWas=on;afkPill();if(tab=='set')renderPane(true)}
+ if(!on){afkAcc=0;return}afkAcc+=AFK_SP[S.afk.sp]*dt;let n=Math.min(60,Math.floor(afkAcc));afkAcc-=n;if(!n)return;
+ if(document.hidden){while(n--)afkQuiet();return}
+ const mute=S.mute;if(!S.afk.snd)S.mute=true;try{const r=$('coin').getBoundingClientRect();while(n--)hit(r.left+r.width*(.3+Math.random()*.4),r.top+r.height*(.3+Math.random()*.4),true)}finally{S.mute=mute}
+ if(S.afk.stars)document.querySelectorAll('#stage .shimmer').forEach(b=>b.click())},250);
 // ---------- start ----------
 {const away=Math.min((perk('offline')?24:8)*3600,Math.max(0,(Date.now()-(S.seen||Date.now()))/1000)),earned=cpsBase()*away*(perk('offline')?1:.5);
  if(away>=60&&earned>=1){S.coins+=earned;S.total+=earned;S.run+=earned;setTimeout(()=>toast('Welcome back! Your helpers made '+short(earned)+' coins','money-bag'),900)}}
 document.body.classList.toggle('still',S.still);setTheme(S.theme);
 if(S.clicks>0)$('hint').classList.add('gone');
-renderStore();renderPane();renderBuffs();lastSig='';renderStoreSoft();
+renderStore();renderPane();renderBuffs();lastSig='';renderStoreSoft();afkPill();
 if(G){G.from('.reveal-item',{y:22,opacity:0,duration:.6,stagger:.1,ease:'power2.out',clearProps:'transform,opacity'});
  G.from('.store .bld',{x:20,opacity:0,duration:.45,stagger:.05,delay:.4,ease:'power2.out',clearProps:'transform,opacity'});
  if(S.still)G.globalTimeline.pause()}
