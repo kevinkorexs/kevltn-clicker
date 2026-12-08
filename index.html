@@ -924,6 +924,22 @@ i.cico{width:14px;height:14px;border:2px solid #fff3}
 .afkopts{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px 56px}.afkopts .btn{padding:6px 12px;min-height:34px;font-size:13px}.afkopts .btn .i{width:18px;height:18px}
 .afkpill{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(0,0,0,.45);color:#cbd5e1;border:1px solid rgba(255,255,255,.12);pointer-events:none;white-space:nowrap}
 .afkpill.on{color:#bbf7d0;border-color:#22c55e88;box-shadow:0 0 14px -4px #22c55e}.afkpill[hidden]{display:none}
+.dicegame .dbox{width:min(520px,100%);gap:12px}
+.dhead{display:flex;align-items:center;justify-content:space-between;width:100%}.dwho{display:flex;align-items:center;gap:10px}.dwho b{display:block;font-size:17px}.dwho small{color:#22c55e;font-weight:700}
+.dfaces{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:13px;color:#a5a6c4}.dfaces i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#1f1f36}
+.dtable{position:relative;width:100%;height:230px;border-radius:20px;background:radial-gradient(ellipse at 50% 40%,#1f7a4a,#0f4d2e 70%,#0a3520);box-shadow:inset 0 0 0 6px #6b3f1d,inset 0 0 0 9px #8b5a2b,inset 0 10px 30px rgba(0,0,0,.5);display:grid;place-items:center;perspective:700px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.dtoss{position:absolute;left:50%;top:58%;width:110px;height:110px;margin:-55px 0 0 -55px;transform-style:preserve-3d}
+.dshadow{position:absolute;left:50%;top:58%;width:110px;height:26px;margin:46px 0 0 -55px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(6px);opacity:.6}
+.die3d{position:relative;width:110px;height:110px;transform-style:preserve-3d}
+.dface{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2px;border-radius:18px;backface-visibility:hidden;background:linear-gradient(145deg,color-mix(in oklab,var(--dc) 55%,#fff),var(--dc) 55%,color-mix(in oklab,var(--dc) 60%,#000));box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),inset 0 -8px 0 rgba(0,0,0,.2);color:#fff;text-shadow:0 1px 2px #000}
+.dface b{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.03em}.dface small{font-size:11px;font-weight:800;opacity:.9}.dface .cico{width:40px;height:40px}
+.dface[data-c=rainbow]{background:linear-gradient(135deg,#ff004c,#ff9a00,#ffe600,#28e05a,#00b3ff,#8a4dff)}
+.dface[data-c=yinyang]{background:linear-gradient(90deg,#f5f5f5 50%,#111 50%)}
+.f0{transform:translateZ(55px)}.f1{transform:rotateY(90deg) translateZ(55px)}.f2{transform:rotateY(180deg) translateZ(55px)}.f3{transform:rotateY(-90deg) translateZ(55px)}.f4{transform:rotateX(90deg) translateZ(55px)}.f5{transform:rotateX(-90deg) translateZ(55px)}
+.dres{display:grid;justify-items:center;gap:4px}.dres em{color:#22c55e;font-style:normal;font-weight:800}.dres strong{color:#facc15;font-size:20px;font-weight:900;animation:abin .3s}
+.dmeter{width:70%;height:10px;border-radius:99px;background:#1f1f36;overflow:hidden}.dmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444)}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.dthrow{touch-action:none;user-select:none;-webkit-user-select:none}
+.dtip{margin:0;text-align:center;font-size:12px}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1531,15 +1547,47 @@ function traitSnap(t,n){const got=[];for(let i=0;i<n;i++){const cand=brAll().fil
  if(got.length){save();push();stats();logEv(got.length+' brainrots got '+t.n)}fall(t.ic,24,3000,0);return got}
 function tevTick(){if(!tevOn())return;const t=TMAP[S.tev];if(!document.hidden&&Math.random()<.15)fall(t.ic,5,2000,0)}
 setInterval(tevTick,1000);
-function colorDice(key){const b=bOf(key);if(!b||brN(key)<1)return;const cost=DCOST[b.r.k];if(S.coins<cost&&!free()){toast('The Color Dice costs '+short(cost)+' for this one','locked');sfx('no');return}
- if(!free())S.coins-=cost;const L=luck(),W=COLS.map(c=>c.w*(c.m>=4?L:1)),tw=W.reduce((a,b)=>a+b,0);let x=Math.random()*tw,col=COLS[0];for(let i=0;i<COLS.length;i++){if((x-=W[i])<=0){col=COLS[i];break}}
- const base=b.id;brAdd(key,-1);brAdd(mkKey(base,col.k,tOf(key).map(t=>t.k)),1);save();push();stats();
- const e=document.createElement('div');e.className='brroll brzone';e.innerHTML=`<div class="brrbox"><small>Color Dice · ${esc(b.n)}</small><div class="cdie"></div><div class="brres" hidden></div><button class="btn" hidden>Nice!</button></div>`;document.body.appendChild(e);
- const d=e.querySelector('.cdie');let n=0;const iv=setInterval(()=>{d.style.setProperty('--dc',COLS[n++%COLS.length].col);if(n%2)sfx('click')},85);
- setTimeout(()=>{clearInterval(iv);d.style.setProperty('--dc',col.col);d.classList.add('land');const r=e.querySelector('.brres');r.hidden=false;r.style.setProperty('--rc',col.col);
-  r.innerHTML=`<span class="cmname big">${cIco(col,30)}${esc(col.n)}</span>${brPic(b,70,col)}<b>${esc(b.n)}</b><span>${col.n} · ${col.m}× coins</span><em>+${short(b.f*col.m)}/s</em>`;
-  const bt=e.querySelector('button');bt.hidden=false;bt.onclick=()=>e.remove();if(col.m>=4){sfx('gold');setTimeout(()=>sfx('quest'),200);burst()}else sfx('buy');
-  logEv('Rolled '+col.n+' on '+b.n);if(tab=='br')renderPane(true)},1700)}
+// ----- Color Dice: a real 3D die on a felt table. Each face is a mutation; hold to charge, let go to throw -----
+const DFACE=[[0,0],[0,-90],[0,-180],[0,90],[-90,0],[90,0]]; // cube turn (x,y) that shows face 0..5 to the player
+function diceFaces(){const L=luck(),W=COLS.map(c=>c.w*(c.m>=4?L:1)),tw=W.reduce((a,b)=>a+b,0);return Array.from({length:6},()=>{let x=Math.random()*tw;for(let i=0;i<COLS.length;i++){if((x-=W[i])<=0)return COLS[i]}return COLS[0]})}
+function colorDice(key){const b0=bOf(key);if(!b0||brN(key)<1)return;
+ let cur=key,faces=diceFaces(),busy=false,rx=-18,ry=24,charge=0,chT=null,rolls=0;
+ const e=document.createElement('div');e.className='brroll brzone dicegame';document.body.appendChild(e);
+ const cost=()=>DCOST[bOf(cur).r.k];
+ const faceHtml=(c,i)=>`<div class="dface f${i}" style="--dc:${c.col}" data-c="${c.k}">${cIco(c,44)}<b>${esc(c.n)}</b><small>${c.m}×</small></div>`;
+ function draw(res){const b=bOf(cur),c=cOf(cur);
+  e.innerHTML=`<div class="brrbox dbox"><header class="dhead"><div class="dwho">${brPic(b,54,c)}<div><b>${esc(bName(cur))}</b><small>+${short(b.f*mOf(cur))}/s now</small></div></div><button class="ixx" data-dx="close" aria-label="Close">✕</button></header>
+  <div class="dfaces"><span>On this die:</span>${faces.map(f=>`<i title="${esc(f.n)} ${f.m}×" data-c="${f.k}">${cIco(f,22)}</i>`).join('')}</div>
+  <div class="dtable"><div class="dshadow"></div><div class="dtoss"><div class="die3d" style="transform:rotateX(${rx}deg) rotateY(${ry}deg)">${faces.map(faceHtml).join('')}</div></div></div>
+  <div class="dres" ${res?'':'hidden'}>${res||''}</div>
+  <div class="dmeter" hidden><i></i></div>
+  <div class="dbtns"><button class="btn dthrow" data-dx="throw">${IMG('game-die',22)}${rolls?'Roll again':'Hold to throw'} · ${short(cost())}</button>${rolls?'<button class="btn ghost" data-dx="close">Keep it</button>':''}</div>
+  <p class="sub dtip">Hold the button (or the die) to power up, let go to throw. The face that lands up is your mutation.</p></div>`}
+ draw();
+ function close(){if(busy)return;e.remove();if(tab=='br')renderPane(true)}
+ function start(ev){if(busy)return;if(S.coins<cost()&&!free()){toast('The Color Dice costs '+short(cost())+' for this one','locked');sfx('no');return}
+  ev.preventDefault();charge=0;const m=e.querySelector('.dmeter');m.hidden=false;const bar=m.querySelector('i');const die=e.querySelector('.die3d');
+  clearInterval(chT);chT=setInterval(()=>{charge=Math.min(1,charge+.025);bar.style.width=(charge*100)+'%';die.style.transform=`rotateX(${rx+Math.sin(charge*40)*6}deg) rotateY(${ry+charge*30}deg) scale(${1-charge*.08})`},16)}
+ function throwIt(){if(busy||chT==null)return;clearInterval(chT);chT=null;if(S.coins<cost()&&!free())return;
+  busy=true;if(!free())S.coins-=cost();stats();rolls++;
+  const pw=.35+charge*.65,idx=Math.floor(Math.random()*6),col=faces[idx],[fx,fy]=DFACE[idx];
+  const spinX=360*(2+Math.round(pw*4)),spinY=360*(1+Math.round(pw*3)),tx=fx-spinX,ty=fy+spinY,dur=1100+pw*1300;
+  const die=e.querySelector('.die3d'),toss=e.querySelector('.dtoss'),sh=e.querySelector('.dshadow');e.querySelector('.dmeter').hidden=true;e.querySelector('.dthrow').disabled=true;
+  const up=-(90+pw*150),side=(Math.random()-.5)*120;
+  die.animate([{transform:`rotateX(${rx}deg) rotateY(${ry}deg)`},{transform:`rotateX(${tx}deg) rotateY(${ty}deg) rotateZ(${(Math.random()-.5)*8}deg)`}],{duration:dur,easing:'cubic-bezier(.15,.6,.25,1)',fill:'forwards'});
+  toss.animate([{transform:'translate(0,0)'},{transform:`translate(${side*.5}px,${up}px)`,offset:.32},{transform:`translate(${side*.8}px,0)`,offset:.6},{transform:`translate(${side*.9}px,${up*.25}px)`,offset:.74},{transform:`translate(${side}px,0)`,offset:.86},{transform:`translate(${side}px,${up*.06}px)`,offset:.93},{transform:`translate(${side}px,0)`}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+  sh.animate([{transform:'translateX(0) scale(1)',opacity:.6},{transform:`translateX(${side*.5}px) scale(.45)`,opacity:.25,offset:.32},{transform:`translateX(${side*.8}px) scale(1)`,opacity:.6,offset:.6},{transform:`translateX(${side}px) scale(1)`,opacity:.6}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+  [.6,.86,.97].forEach(t=>setTimeout(()=>sfx('click'),dur*t));
+  setTimeout(()=>{rx=fx;ry=fy;const b=bOf(cur),tr=tOf(cur).map(t=>t.k);brAdd(cur,-1);cur=mkKey(b.id,col.k,tr);brAdd(cur,1);save();push();stats();logEv('Rolled '+col.n+' on '+b.n);
+   const big=col.m>=4;if(big){sfx('gold');setTimeout(()=>sfx('quest'),200);burst()}else sfx('buy');
+   faces=diceFaces();faces[idx]=col;busy=false; // fresh die for the next throw, but the face showing stays the one you landed
+   draw(`<span class="cmname big" data-c="${col.k}" style="--cc:${col.col}">${cIco(col,30)}${esc(col.n)} ${col.m}×</span><em>+${short(b.f*mOf(cur))}/s</em>${big?'<strong>BIG ROLL!</strong>':''}`);
+   if(brN(cur)<1)close()},dur+80)}
+ e.addEventListener('pointerdown',ev=>{if(ev.target.closest('[data-dx=throw]')||ev.target.closest('.dtable'))start(ev)});
+ e.addEventListener('pointerup',throwIt);e.addEventListener('pointercancel',throwIt);e.addEventListener('pointerleave',ev=>{if(ev.target===e)throwIt()});
+ e.addEventListener('keydown',ev=>{if((ev.key==' '||ev.key=='Enter')&&ev.target.closest('[data-dx=throw]')&&!ev.repeat&&chT==null){start(ev)}});
+ e.addEventListener('keyup',ev=>{if(ev.key==' '||ev.key=='Enter')throwIt()});
+ e.addEventListener('click',ev=>{if(ev.target===e||ev.target.closest('[data-dx=close]'))close()})}
 function sellBr(id){const b=bOf(id);if(!b||brN(id)<1)return;const pr=b.sell*mOf(id);brAdd(id,-1);S.coins+=pr;S.total+=pr;S.run+=pr;save();push();stats();toast('Sold '+bName(id)+' for '+short(pr),'money-bag');sfx('buy');renderPane(true)}
 
 // ----- lucky block seller: shared stock for everyone, restocks every 5 minutes -----
