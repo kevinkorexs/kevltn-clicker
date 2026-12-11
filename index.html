@@ -963,6 +963,17 @@ i.cico{width:14px;height:14px;border:2px solid #fff3}
 .dglow{position:absolute;left:50%;top:58%;width:160px;height:60px;margin:38px 0 0 -80px;border-radius:50%;background:radial-gradient(closest-side,var(--dc,#fff),transparent);opacity:0;pointer-events:none}
 .dtable{background:radial-gradient(ellipse at 50% 35%,#2a9a5e,#13603a 55%,#0a3520),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)}
 .pirbox>.i{width:110px!important;height:110px!important}.pirgo .i{width:22px;height:22px}
+/* ---------- Low performance theme: flat colours, no blur, no glow, no motion ---------- */
+body.lite{background:#11121a!important;background-image:none!important}
+body.lite::before,body.lite::after{background:#11121a!important}
+body.lite *,body.lite *::before,body.lite *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}
+body.lite :is(.card,.panel,.store,.bld,.up,.row,.brcard,.lbcard,.ixbox,.brrbox,.modal,.pane,.tabs,.bar,.toast,header,nav,section){background-image:none!important}
+body.lite :is(.card,.panel,.store,.pane,.ixbox,.brrbox,.toast,.modal>div){background-color:#1a1c26!important}
+body.lite .brcard,body.lite .bld,body.lite .up,body.lite .lbcard{background-color:#20222e!important}
+body.lite :is(.rays,.pool,.ticker,.stars,.glow,.halo,.aurora,.sky,.bgfx,.pirrays,.dglow,.dshadow){display:none!important}
+body.lite #coin img{filter:none!important}
+body.lite .brpic img,body.lite img.i{filter:none!important}
+body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:rgba(8,9,14,.96)!important}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1205,10 +1216,10 @@ addEventListener('pointerup',unlockAudio);addEventListener('keyup',unlockAudio);
 const POOL={fx:[],mini:[]};
 function grab(kind){const e=POOL[kind].pop()||document.createElement('div');if(kind=='mini'&&!e.firstChild)e.innerHTML='<img src="img/coin.webp" alt="" width="24" height="24">';e.className=kind;return e}
 function drop(kind,e){e.remove();if(POOL[kind].length<60)POOL[kind].push(e)}
-function pop(x,y,t,crit){const a=$('stage'),r=a.getBoundingClientRect(),e=grab('fx');if(crit)e.classList.add('crit');e.textContent=t;e.style.left=(x-r.left-30+Math.random()*30)+'px';e.style.top=(y-r.top-34)+'px';a.appendChild(e);setTimeout(()=>drop('fx',e),1000)}
+function pop(x,y,t,crit){if(LITE()&&(!crit||document.querySelectorAll('#stage .fx').length>3))return;const a=$('stage'),r=a.getBoundingClientRect(),e=grab('fx');if(crit)e.classList.add('crit');e.textContent=t;e.style.left=(x-r.left-30+Math.random()*30)+'px';e.style.top=(y-r.top-34)+'px';a.appendChild(e);setTimeout(()=>drop('fx',e),1000)}
 function spray(x,y,n){const a=$('stage'),r=a.getBoundingClientRect();for(let i=0;i<n;i++){const m=grab('mini'),an=Math.random()*6.28,d=60+Math.random()*130;m.style.left=(x-r.left-12)+'px';m.style.top=(y-r.top-12)+'px';m.style.setProperty('--x',Math.cos(an)*d+'px');m.style.setProperty('--y',Math.sin(an)*d-40+'px');a.appendChild(m);setTimeout(()=>drop('mini',m),800)}}
 
-function ring(x,y,crit){if(S.still)return;const a=$('stage'),r=a.getBoundingClientRect(),e=document.createElement('div');e.className='ring'+(crit?' crit':'');e.style.left=(x-r.left)+'px';e.style.top=(y-r.top)+'px';a.appendChild(e);setTimeout(()=>e.remove(),520)}
+function ring(x,y,crit){if(S.still||LITE())return;const a=$('stage'),r=a.getBoundingClientRect(),e=document.createElement('div');e.className='ring'+(crit?' crit':'');e.style.left=(x-r.left)+'px';e.style.top=(y-r.top)+'px';a.appendChild(e);setTimeout(()=>e.remove(),520)}
 function starShop(){return `<div class="sec" style="margin-top:20px"><span>Star Shop</span><span class="num">${starsAvail()} star${starsAvail()==1?'':'s'} to spend</span></div><p class="sub">Perks last forever, even after rebirth. Spent stars still give their % bonus.</p>`+PERKS.map(p=>`<div class="row perkrow">${IMG(p.ic,44)}<div><h3>${p.n}</h3><p>${p.d}</p></div>${perk(p.id)?'<button class="btn done" disabled>Owned</button>':`<button class="btn" data-perk="${p.id}" aria-label="Buy ${p.n} for ${p.c} stars" ${starsAvail()<p.c?'disabled':''}>${IMG('star',20)} ${p.c}</button>`}</div>`).join('')}
 // ---------- store ----------
 function renderStore(){
@@ -1251,7 +1262,8 @@ function renderPane(quiet){
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
  else{S.afk=Object.assign({sp:0,mode:'always',stars:true,snd:false},S.afk||{});h=H('gear','Options','Your game saves in this browser automatically.')+
   `${online?`<div class="row">${IMG('waving-hand',44)}<div><h3>Account</h3><p>${acct?'Logged in as '+esc(S.name):'Not logged in'}</p></div>${acct?'<button class="btn ghost" id="logout">Log out</button>':'<button class="btn" id="login">Log in</button>'}</div>`:`<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>`}
-  <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':S.theme=='glass'?'Liquid Glass: frosted glass, Apple font, blue bloom':'Normal: night sky and gold'}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${[['normal','Normal'],['roblox','Roblox'],['glass','Glass']].map(([k,n])=>`<button class="btn${S.theme==k?'':' ghost'}" data-theme="${k}" aria-pressed="${S.theme==k}">${n}</button>`).join('')}</div></div>
+  <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':S.theme=='glass'?'Liquid Glass: frosted glass, Apple font, blue bloom':S.theme=='lite'?'Low performance: plain and fast':'Normal: night sky and gold'}</p></div><span></span></div>
+  <div class="afkopts thopts">${[['normal','Normal'],['roblox','Roblox'],['glass','Glass'],['lite','Low performance']].map(([k,n])=>`<button class="btn${S.theme==k?'':' ghost'}" data-theme="${k}" aria-pressed="${S.theme==k}">${n}</button>`).join('')}</div>
   <div class="row">${IMG('key',44)}<div><h3>Redeem a code</h3><p>${online?'Type a code and press Redeem.':'Codes work once online mode is set up.'}</p></div><span></span></div>
   <div class="flexb" style="margin:0 0 10px"><input id="codeIn" type="password" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
   <div class="row afkrow">${IMG('robot',44)}<div><h3>AFK clicking</h3><p>${afkOn()?'Clicking for you right now':S.afk.sp?(S.afk.mode=='idle'?'Starts after 30 seconds of no clicking or typing':'Clicks the coin for you'):'Clicks the coin for you while you are away'}</p></div><div class="afkbtns">${AFK_SP.map((v,i)=>`<button class="btn${S.afk.sp==i?'':' ghost'}" data-afksp="${i}" aria-pressed="${S.afk.sp==i}">${i?v+'/s':'Off'}</button>`).join('')}</div></div>
@@ -1298,7 +1310,7 @@ function hit(x,y,auto){if(blocked||Date.now()<frozenTil)return;
  const crit=Math.random()<critChance(),v=perClick()*(crit?critPow():1);S.coins+=v;S.total+=v;S.run+=v;S.clicks++;if(crit)S.crits++;
  if(!auto&&Math.random()<luck()/11000){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
  pop(x,y,(crit?'CRIT! +':'+')+short(v),crit);if(!auto||Math.random()<.15)sfx(crit?'crit':'click');spray(x,y,crit?12:3+Math.round(combo));
- const c=$('coin');if(G){const r=c.getBoundingClientRect(),tx=(x-r.left)/r.width-.5,ty=(y-r.top)/r.height-.5;G.fromTo(c,{scale:crit?.84:.9,rotationY:tx*34,rotationX:-ty*34},{scale:1,rotationX:0,rotationY:0,duration:.55,ease:'elastic.out(1.1,.45)',overwrite:true});if(crit&&!S.still)G.fromTo('#stage',{x:-8},{x:0,duration:.45,ease:'elastic.out(1,.25)',overwrite:true})}else{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),80)}
+ const c=$('coin');if(G&&!LITE()){const r=c.getBoundingClientRect(),tx=(x-r.left)/r.width-.5,ty=(y-r.top)/r.height-.5;G.fromTo(c,{scale:crit?.84:.9,rotationY:tx*34,rotationX:-ty*34},{scale:1,rotationX:0,rotationY:0,duration:.55,ease:'elastic.out(1.1,.45)',overwrite:true});if(crit&&!S.still)G.fromTo('#stage',{x:-8},{x:0,duration:.45,ease:'elastic.out(1,.25)',overwrite:true})}else{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),80)}
  if(crit||S.clicks%10==0)ring(x,y,crit);
  stats()}
 $('coin').addEventListener('pointerdown',e=>{if(e.button!==0)return;hit(e.clientX,e.clientY)});
@@ -1356,10 +1368,10 @@ $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  else if(b.id=='codeGo')redeem($('codeIn').value);
  else if(b.id=='rename')askName(true);
  else if(b.id=='logout')logout();
- else if(b.dataset.theme){setTheme(b.dataset.theme);save();renderPane(true);toast({roblox:'Roblox theme on!',glass:'Liquid Glass theme on!',normal:'Normal theme on'}[S.theme],'video-game')}
+ else if(b.dataset.theme){setTheme(b.dataset.theme);save();renderPane(true);toast({roblox:'Roblox theme on!',glass:'Liquid Glass theme on!',lite:'Low performance mode on',normal:'Normal theme on'}[S.theme],'video-game')}
  else if(b.id=='login')showAuth('in');
  else if(b.id=='snd'){S.mute=!S.mute;renderPane();save();sfx('buy')}
- else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still);if(G)S.still?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
+ else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still||LITE());if(G)S.still||LITE()?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
  else if(b.dataset.afksp!=null){S.afk.sp=+b.dataset.afksp;save();renderPane(true);afkPill();toast('AFK clicking: '+(S.afk.sp?AFK_SP[S.afk.sp]+' clicks a second':'Off'),'robot')}
  else if(b.dataset.afkm){S.afk.mode=b.dataset.afkm;afkIdle=Date.now();save();renderPane(true);afkPill()}
  else if(b.dataset.afkt){S.afk[b.dataset.afkt]=!S.afk[b.dataset.afkt];save();renderPane(true)}
@@ -1823,7 +1835,7 @@ function fall(img,n,spread,mult,met){const L=abLayer();for(let i=0;i<n;i++)setTi
   b.style.setProperty('--s',(met?80:mult?56:30)+'px');b.style.left=(met?20+Math.random()*90:Math.random()*94)+'vw';const d=met?2.6+Math.random()*1.4:mult?3.2+Math.random()*2:6+Math.random()*4;b.style.animationDuration=d+'s';
   if(mult){b.setAttribute('aria-label',met?'Meteor, click for coins':'Falling coin, click for coins');b.onclick=e=>{const v=Math.max(cps()*15,perClick()*25,100)*mult;S.coins+=v;S.total+=v;S.run+=v;floatTxt(e.clientX,e.clientY,'+'+short(v));sfx(met?'crit':'gold');if(met){abSound('boom');burst(e.clientX,e.clientY)}b.remove();stats();save()}}
   L.appendChild(b);setTimeout(()=>b.remove(),d*1000+150)},Math.random()*spread)}
-function burst(x,y){const L=abLayer(),C=['#ff4d6d','#ffb703','#06d6a0','#4cc9f0','#b388ff','#fff'];x=x==null?innerWidth*(.2+Math.random()*.6):x;y=y==null?innerHeight*(.25+Math.random()*.3):y;
+function burst(x,y){if(LITE())return;const L=abLayer(),C=['#ff4d6d','#ffb703','#06d6a0','#4cc9f0','#b388ff','#fff'];x=x==null?innerWidth*(.2+Math.random()*.6):x;y=y==null?innerHeight*(.25+Math.random()*.3):y;
  for(let i=0;i<40;i++){const p=document.createElement('i'),an=Math.random()*6.28,d=80+Math.random()*220;p.className='abconf';p.style.cssText=`left:${x}px;top:${y}px;background:${C[i%6]};--x:${Math.cos(an)*d}px;--y:${Math.sin(an)*d+120}px`;L.appendChild(p);setTimeout(()=>p.remove(),1300)}}
 function overlay(cls,html,ms){const e=document.createElement('div');e.className=cls;e.innerHTML=html;document.body.appendChild(e);if(ms)setTimeout(()=>e.remove(),ms);return e}
 addEventListener('pointermove',e=>{const r=document.documentElement.style;r.setProperty('--mx',e.clientX+'px');r.setProperty('--my',e.clientY+'px')},{passive:true});
@@ -2125,7 +2137,8 @@ function emoize(root){if(!document.body.classList.contains('glass'))return;const
    pi.onerror=()=>{if(!pi.dataset.t){pi.dataset.t=1;pi.src=u.includes('-fe0f')?u.replace('-fe0f',''):u.replace('.png','-fe0f.png')}else{pi.remove();im.dataset.e='0'}};pi.src=u;im.after(pi);return}
   const sp=document.createElement('span');sp.className=cls;sp.setAttribute('aria-hidden','true');sp.style.fontSize=Math.round(sz*.82)+'px';sp.textContent=EMO[n];im.after(sp)})}
 new MutationObserver(ms=>{if(!document.body.classList.contains('glass'))return;for(const m of ms)m.addedNodes.forEach(nd=>{if(nd.nodeType==1&&!nd.classList.contains('emo'))emoize(nd)})}).observe(document.body,{childList:true,subtree:true});
-function setTheme(t){S.theme=t=='roblox'||t=='glass'?t:'normal';const r=S.theme=='roblox';document.body.classList.toggle('rbx',r);document.body.classList.toggle('glass',S.theme=='glass');emoize(document);const src=r?'img/kcoin-rbx.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
+const LITE=()=>S.theme=='lite';
+function setTheme(t){S.theme=t=='roblox'||t=='glass'||t=='lite'?t:'normal';const r=S.theme=='roblox';document.body.classList.toggle('lite',LITE());document.body.classList.toggle('still',S.still||LITE());if(G){LITE()||S.still?G.globalTimeline.pause():G.globalTimeline.resume()}document.body.classList.toggle('rbx',r);document.body.classList.toggle('glass',S.theme=='glass');emoize(document);const src=r?'img/kcoin-rbx.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
 // ---------- AFK clicking (Options) ----------
 const AFK_SP=[0,2,5,10,15];let afkIdle=Date.now(),afkLast=performance.now(),afkAcc=0,afkWas=false;
 S.afk=Object.assign({sp:0,mode:'always',stars:true,snd:false},S.afk||{});
@@ -2146,7 +2159,7 @@ if(S.clicks>0)$('hint').classList.add('gone');
 renderStore();renderPane();renderBuffs();lastSig='';renderStoreSoft();afkPill();
 if(G){G.from('.reveal-item',{y:22,opacity:0,duration:.6,stagger:.1,ease:'power2.out',clearProps:'transform,opacity'});
  G.from('.store .bld',{x:20,opacity:0,duration:.45,stagger:.05,delay:.4,ease:'power2.out',clearProps:'transform,opacity'});
- if(S.still)G.globalTimeline.pause()}
+ if(S.still||LITE())G.globalTimeline.pause()}
 setTimeout(checkAch,1500);
 booted=true;
 }
