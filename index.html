@@ -473,7 +473,7 @@ body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.4</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.5</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -987,6 +987,34 @@ body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:
 .tevbar{position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:linear-gradient(90deg,#4c1d95,#7c3aed);color:#fff;font-size:13px;box-shadow:0 8px 24px -10px #7c3aed;white-space:nowrap;max-width:calc(100vw - 20px);overflow:hidden}
 .tevbar[hidden]{display:none}.tevbar span{opacity:.85}.tevbar em{font-style:normal;font-weight:900;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:99px}.tevbar .i{width:22px;height:22px}
 @media (max-width:600px){.tevbar span{display:none}}
+.ducol{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:700}.ducol .btn{min-width:84px}
+.duelt{height:200px}.mdwrap{position:absolute;top:50%;width:64px;height:64px;margin-top:-20px}
+.duelt .dtoss{position:absolute;left:0;top:0;width:64px;height:64px;margin:0;transform-style:preserve-3d}
+.die3d.md{width:64px;height:64px}.md .dface{border-radius:12px}.md .dface b{font-size:11px}
+.md .f0{transform:translateZ(32px)}.md .f1{transform:rotateY(90deg) translateZ(32px)}.md .f2{transform:rotateY(180deg) translateZ(32px)}.md .f3{transform:rotateY(-90deg) translateZ(32px)}.md .f4{transform:rotateX(90deg) translateZ(32px)}.md .f5{transform:rotateX(-90deg) translateZ(32px)}
+.duelscore{display:flex;gap:24px;font-weight:900;font-size:18px}.duelscore b{font-size:24px}
+.chessov{position:fixed;inset:0;z-index:93;display:grid;place-items:center;padding:12px;background:rgba(10,10,14,.85);backdrop-filter:blur(6px);overflow:auto}
+.chbox{display:flex;gap:14px;align-items:stretch;padding:14px;border-radius:20px;background:#262421;border:1px solid #3a3733;color:#fff;max-width:100%}
+.chleft{display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100vw - 48px))}
+.chbar{display:flex;align-items:center;gap:10px;font-size:15px}.chbar small{color:#9e9b96}.chav{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;overflow:hidden}.chav.w{background:#f0efe9}.chav.b{background:#3c3a37}
+.chclk{margin-left:auto;font:800 22px/1 inherit;padding:6px 14px;border-radius:6px;background:#3c3a37;color:#9e9b96;min-width:92px;text-align:right;font-variant-numeric:tabular-nums}.chclk.on{background:#fff;color:#111}
+.chboard{display:flex;gap:6px}.cheval{width:14px;border-radius:3px;background:#403d39;position:relative;overflow:hidden;flex:none}.cheval i{position:absolute;left:0;right:0;bottom:0;background:#fff;transition:height .4s}
+.chgrid{flex:1;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:4px;overflow:hidden}
+.chsq{position:relative;display:grid;place-items:center;cursor:pointer;user-select:none}.chsq.l{background:#ebecd0}.chsq.d{background:#739552}
+.chsq.last.l{background:#f5f682}.chsq.last.d{background:#b9ca43}.chsq.sel{box-shadow:inset 0 0 0 4px rgba(255,255,0,.6)}.chsq.chk{background:radial-gradient(circle,#ff3b3b 0,#e0281f 40%,transparent 75%)!important}
+.chsq.tgt::after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.18)}.chsq.cap::after{content:"";position:absolute;inset:4%;border-radius:50%;border:5px solid rgba(0,0,0,.18)}
+.chsq .rk,.chsq .fl{position:absolute;font-size:11px;font-weight:800;pointer-events:none}.chsq .rk{left:3px;top:2px}.chsq .fl{right:3px;bottom:1px}.chsq.l .rk,.chsq.l .fl{color:#739552}.chsq.d .rk,.chsq.d .fl{color:#ebecd0}
+.chpc{position:relative;width:86%;height:86%;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.chpc.w{background:radial-gradient(circle at 40% 35%,#fff,#e2e0d6);box-shadow:0 2px 0 #b8b5a8,0 3px 6px rgba(0,0,0,.35)}.chpc.b{background:radial-gradient(circle at 40% 35%,#4a4560,#1d1b26);box-shadow:0 2px 0 #000,0 3px 6px rgba(0,0,0,.45)}
+.chpc .brpic{width:80%!important;height:80%!important}.chpc .brpic img{max-width:100%;max-height:100%}
+.chpc i{position:absolute;right:-2px;bottom:-2px;font-style:normal;font-size:10px;font-weight:900;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}.chpc.w i{background:#fff;color:#111;box-shadow:0 0 0 1px #999}.chpc.b i{background:#111;color:#fff;box-shadow:0 0 0 1px #555}
+.chright{width:300px;display:flex;flex-direction:column;gap:10px;background:#21201d;border-radius:12px;padding:12px}.chright header{display:flex;align-items:center;justify-content:space-between}.chright h3{margin:0;display:flex;align-items:center;gap:8px}
+.chlv{display:flex;gap:6px}.chlv .btn{flex:1;padding:6px 8px;min-height:36px}
+.chres{padding:10px 12px;border-radius:8px;background:#2f2d29;font-weight:700}.chres.win{background:#3d5a1f;color:#d9f99d}.chres.lose{background:#5a1f1f;color:#fecaca}
+.chmoves{list-style:none;margin:0;padding:0;flex:1;min-height:120px;max-height:260px;overflow:auto;font-size:14px}.chmoves li{display:grid;grid-template-columns:36px 1fr 1fr;padding:4px 6px}.chmoves li:nth-child(odd){background:#2a2926}.chmoves span{color:#9e9b96}
+.chkey{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;color:#c9c6bf}.chkey span{display:flex;align-items:center;gap:6px}
+.chbtns{display:flex;gap:8px}.chbtns .btn{flex:1}
+@media (max-width:900px){.chbox{flex-direction:column}.chright{width:auto}.chmoves{max-height:140px}}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1374,7 +1402,7 @@ addEventListener('hashchange',()=>{const k=Object.keys(HASH).find(k=>HASH[k]==lo
 let armed=false;
 $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.req){openReq();return}
- if(b.dataset.inv){openInv();return}if(b.dataset.index){openIndex();return}if(b.dataset.crate){openCrate(b.dataset.crate);return}if(b.dataset.lb){buyLB(b.dataset.lb);if(tab=='br')setTimeout(()=>renderPane(true),50);return}if(b.dataset.sell){sellBr(b.dataset.sell);return}if(b.dataset.cdice){colorDice(b.dataset.cdice);return}if(b.dataset.trade){openTrade();return}
+ if(b.dataset.inv){openInv();return}if(b.dataset.index){openIndex();return}if(b.dataset.crate){openCrate(b.dataset.crate);return}if(b.dataset.lb){buyLB(b.dataset.lb);if(tab=='br')setTimeout(()=>renderPane(true),50);return}if(b.dataset.sell){sellBr(b.dataset.sell);return}if(b.dataset.cdice){colorDice(b.dataset.cdice);return}if(b.dataset.trade){openTrade();return}if(b.dataset.duel){openDuel();return}if(b.dataset.chess){openChess();return}
  if(b.dataset.song!=null){musPlay(+b.dataset.song);return}if(b.dataset.shuf){musPlay(Math.floor(Math.random()*SONGS.length));return}if(b.dataset.mstop){musStop();return}
  if(b.dataset.perk){const p=PERKS.find(x=>x.id==b.dataset.perk);if(!p||perk(p.id)||starsAvail()<p.c)return;S.spent+=p.c;S.perks[p.id]=1;toast(p.n+' unlocked!',p.ic);sfx('quest');renderStore();renderPane();save();checkAch()}
  else if(b.dataset.claim){const q=QUESTS.find(x=>x.id==b.dataset.claim);if(qv(q)<q.need||S.claimed[q.id])return;S.claimed[q.id]=1;S.coins+=q.r;S.total+=q.r;S.run+=q.r;toast('Quest done! +'+short(q.r)+' coins',q.ic);sfx('quest');renderPane();save();checkAch()}
@@ -1733,7 +1761,7 @@ function brPane(){setTimeout(idxLoad,0);const own=brAll().sort((a,b)=>(bOf(b[0])
  ${tevOn()?`<div class="tevbar">${IMG(TMAP[S.tev].ic,28)}<b>${esc(TMAP[S.tev].n)} event!</b><span>Brainrots just got the ${esc(TMAP[S.tev].n)} trait (${TMAP[S.tev].m}×)</span></div>`:''}
  ${luckyHtml()}
  <h3 class="brh">Crates</h3><div class="crates">${CRATES.map(c=>`<button class="crate" data-crate="${c.id}"${S.coins<c.price&&!free()?' data-poor="1"':''}>${IMG(c.ic,46)}<b>${c.n}</b><span class="num">${free()?'FREE':short(c.price)}</span><small>${Object.entries(c.odds).map(([k,w])=>`<i style="color:${RMAP[k].col==='#111'?'#e5e7eb':RMAP[k].col}">${RMAP[k].n} ${w}%</i>`).join('')}</small></button>`).join('')}</div>
- <div class="brhrow"><h3 class="brh">Your collection</h3><button class="btn" data-inv="1" style="padding:6px 14px;min-height:38px;margin-left:auto">${IMG('brain',20)}Inventory</button><button class="btn ghost" data-index="1" style="padding:6px 14px;min-height:38px">${IMG('scroll',20)}Index</button>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button>`:''}</div>
+ <div class="brhrow"><h3 class="brh">Your collection</h3><button class="btn" data-inv="1" style="padding:6px 14px;min-height:38px;margin-left:auto">${IMG('brain',20)}Inventory</button><button class="btn ghost" data-index="1" style="padding:6px 14px;min-height:38px">${IMG('scroll',20)}Index</button>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button><button class="btn" data-duel="1">${IMG('game-die',20)}Dice duel</button>`:''}<button class="btn" data-chess="1">${IMG('crown',20)}Chess</button></div>
  ${own.length?`<p class="sub tevline" style="margin:-4px 0 4px">${IMG('dna',18)} <span id="tevNext">${(()=>{const ev=tevNow();return ev.on?ev.tr.n+' trait event is on: '+mmss(ev.left)+' left':'Next trait event in '+mmss(ev.next)})()}</span></p><p class="sub" style="margin:-4px 0 8px">${IMG('game-die',18)} <b>Color Dice:</b> tap the <b>Color</b> button under any brainrot to roll a mutation on it.</p>`:''}
  ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=bOf(id),c=cOf(id),m=mOf(id);return `<div class="brcard${c?' col':''}" data-r="${b.r.k}"${c?` data-c="${c.k}"`:''} style="--rc:${b.r.col};--cc:${c?c.col:'transparent'}">${c?`<span class="cmico">${cIco(c,26)}</span><span class="cmname">${c.n} ${m}×</span>`:''}${oneTag(b.id)}${brPic(b,52,c)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span>${tOf(id).length?`<div class="tchips">${tOf(id).map(t=>`<span title="${esc(t.n)} ${t.m}×">${IMG(t.ic,16)}${esc(t.n)}</span>`).join('')}</div>`:''}<small>+${short(b.f*m)}/s</small><em class="gm" title="Worth in Garama and Madundung">≈ ${gmTxt(gmOf(id))} G&M</em><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${esc(id)}">Sell ${short(b.sell*m)}</button></div><button class="btn cdbtn" data-cdice="${esc(id)}">${IMG('game-die',18)}${c?'Reroll':'Color'} · ${short(DCOST[b.r.k])}</button></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
  <h3 class="brh">Color Dice</h3><p class="sub" style="margin:-4px 0 6px">G&M = Garama and Madundung. Every brainrot shows what it's worth in Garamas, so you can compare trades.</p><p class="sub" style="margin:0 0 6px">Tap <b>Color</b> on a brainrot to roll a color on it. Colors multiply its coins:</p><div class="colist">${COLS.map(c=>`<span style="--cc:${c.col}" data-c="${c.k}">${cIco(c,18)}${c.n} <b>${c.m}×</b> <small>${Math.round(c.w/COLS.reduce((a,b)=>a+b.w,0)*100)}%</small></span>`).join('')}</div>
@@ -1746,8 +1774,10 @@ const brList=m=>Object.entries(m||{}).filter(([id,n])=>bOf(id)&&n>0).map(([id,n]
 function trStart(nk,L){L('trades/'+nk,'child_added',s=>{const t=s.val();if(t&&t.st=='pending'&&!trShown[s.key]){trShown[s.key]=1;trQ.push([s.key,t]);nextTrade()}});Object.keys(trOut).forEach(watchTrade)}
 function watchTrade(id){const o=trOut[id];if(!o||o.from!==acct)return;const r=db.ref('trades/'+o.to+'/'+id);
  r.on('value',s=>{const v=s.val();if(!v){if(o.done){r.off();delete trOut[id];saveTr()}return}
+  if(v.st=='accepted'&&o.duel){r.off();const faces=duelRoll(+v.seed||0),won=duelWin(faces)==o.duel.col;delete trOut[id];saveTr();r.remove().catch(()=>{});
+   duelShow(faces,o.duel.col,o.toName,won,won?brList(o.want):brList(o.give),()=>{if(won){for(const [k,n] of Object.entries(o.give||{}))brAdd(k,n);for(const [k,n] of Object.entries(o.want||{}))brAdd(k,n)}save();push();logEv((won?'Won':'Lost')+' a dice duel vs '+o.toName)});return}
   if(v.st=='accepted'){r.off();for(const [k,n] of Object.entries(o.want||{}))brAdd(k,n);save();push();delete trOut[id];saveTr();r.remove().catch(()=>{});paySound();payDone(null,'Trade done','with '+o.toName);logEv('Traded with '+o.toName);if(tab=='br')renderPane(true)}
-  else if(v.st=='declined'){r.off();for(const [k,n] of Object.entries(o.give||{}))brAdd(k,n);save();push();delete trOut[id];saveTr();r.remove().catch(()=>{});toast(o.toName+' declined your trade. Your brainrots are back.','locked');if(tab=='br')renderPane(true)}},()=>{})}
+  else if(v.st=='declined'){r.off();for(const [k,n] of Object.entries(o.give||{}))brAdd(k,n);save();push();delete trOut[id];saveTr();r.remove().catch(()=>{});toast(o.toName+' declined your '+(o.duel?'duel':'trade')+'. Your brainrots are back.','locked');if(tab=='br')renderPane(true)}},()=>{})}
 function openTrade(){if(!db||!acct)return toast('Log in first to trade','locked');const others=lb.filter(([id])=>id!=acct);if(!others.length)return toast('No other players yet','locked');
  const give={},want={};let to=others[0][0];
  const theirs=()=>{const p=(lb.find(x=>x[0]==to)||[])[1]||{};return Object.entries(p.brs||{}).filter(([id,n])=>bOf(id)&&n>0)};
@@ -1761,12 +1791,59 @@ function openTrade(){if(!db||!acct)return toast('Log in first to trade','locked'
    for(const [k,n] of Object.entries(give))if(brN(k)<n){toast('You don\'t have that many','locked');return false}
    const p=(lb.find(x=>x[0]==to)||[])[1]||{},toName=p.name||to,ref=db.ref('trades/'+to).push();
    ref.set({from:acct,name:S.name||acct,give,want,t:TS(),st:'pending'}).then(()=>{for(const [k,n] of Object.entries(give))brAdd(k,-n);save();push();trOut[ref.key]={from:acct,to,toName,give,want};saveTr();watchTrade(ref.key);toast('Trade sent to '+toName,'crossed-swords');logEv('Sent a trade to '+toName);if(tab=='br')renderPane(true)},()=>toast('Trading is not switched on yet','locked'))}],['Cancel',()=>1,'ghost']]);draw()}
-function nextTrade(){if(trBusy||!trQ.length||!$('modal').hidden||document.querySelector('.kpay'))return;const [id,t]=trQ.shift();trBusy=true;const nm=String(t.name||t.from).slice(0,20);
+function nextTrade(){if(trBusy||!trQ.length||!$('modal').hidden||document.querySelector('.kpay')||document.querySelector('.duelov'))return;const [id,t]=trQ.shift();trBusy=true;const nm=String(t.name||t.from).slice(0,20);
+ if(t.duel){const their=t.duel.col=='blue'?'blue':'red',mine=their=='red'?'blue':'red';
+  return showModal('Dice duel from '+nm,`<p class="sub">${esc(nm)} picked <b style="color:${DCOL[their]}">${their.toUpperCase()}</b>, so you are <b style="color:${DCOL[mine]}">${mine.toUpperCase()}</b>. 5 dice roll: the colour that lands more wins both bets.</p><div class="trcols"><div><h4>${esc(nm)} bets</h4><p>${esc(brList(t.give))}</p></div><div><h4>You bet</h4><p>${esc(brList(t.want))}</p></div></div>`,
+  [['Roll!',()=>{trBusy=false;for(const [k,n] of Object.entries(t.want||{}))if(brN(k)<n){toast('You don\'t have those brainrots anymore','locked');db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});return true}
+    const seed=(Math.random()*4294967296)>>>0;db.ref('trades/'+acct+'/'+id).update({st:'accepted',seed}).then(()=>{const faces=duelRoll(seed),won=duelWin(faces)==mine;
+     duelShow(faces,mine,nm,won,won?brList(t.give):brList(t.want),()=>{if(won){for(const [k,n] of Object.entries(t.give||{}))brAdd(k,n)}else{for(const [k,n] of Object.entries(t.want||{}))brAdd(k,-n)}save();push();logEv((won?'Won':'Lost')+' a dice duel vs '+nm)})},()=>toast('Could not start the duel','locked'))}],
+   ['Decline',()=>{trBusy=false;db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});toast('Duel declined','locked');setTimeout(nextTrade,400)},'ghost']])}
  showModal('Trade from '+nm,`<div class="trcols"><div><h4>${esc(nm)} gives</h4><p>${esc(brList(t.give))}</p></div><div><h4>You give</h4><p>${esc(brList(t.want))}</p></div></div>`,
   [['Accept',()=>{trBusy=false;for(const [k,n] of Object.entries(t.want||{}))if(brN(k)<n){toast('You don\'t have those brainrots anymore','locked');db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});return true}
     db.ref('trades/'+acct+'/'+id).update({st:'accepted'}).then(()=>{for(const [k,n] of Object.entries(t.want||{}))brAdd(k,-n);for(const [k,n] of Object.entries(t.give||{}))brAdd(k,n);save();push();paySound();payDone(null,'Trade done','with '+nm);logEv('Accepted a trade from '+nm);if(tab=='br')renderPane(true)},()=>toast('Could not finish the trade','locked'));setTimeout(nextTrade,2800)}],
    ['Decline',()=>{trBusy=false;db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});toast('Trade declined','locked');setTimeout(nextTrade,400)},'ghost']])}
 setInterval(()=>{if(trQ.length)nextTrade()},3000);
+// ----- Dice duel: bet brainrots against another player. Pick red or blue, 5 dice roll, the colour that lands more wins everything -----
+// Uses the trades node (a trade with a duel field), so stakes are held the same way trades are.
+const DUEL_N=5;
+function duelRng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const duelRoll=seed=>{const r=duelRng(seed);return Array.from({length:DUEL_N},()=>Math.floor(r()*6))}; // faces 0-2 red, 3-5 blue
+const duelWin=f=>f.filter(x=>x<3).length>DUEL_N/2?'red':'blue';
+const DCOL={red:'#ef4444',blue:'#3b82f6'};
+function duelShow(faces,myCol,oppName,won,prize,done){
+ document.querySelectorAll('.duelov').forEach(x=>x.remove());const e=document.createElement('div');e.className='brroll brzone dicegame duelov';
+ const face=i=>`<div class="dface f${i}" style="--dc:${i<3?DCOL.red:DCOL.blue}"><b>${i<3?'RED':'BLUE'}</b></div>`;
+ e.innerHTML=`<div class="brrbox dbox"><header class="dhead"><div><b style="font-size:18px">Dice duel</b><small style="display:block;color:#a5a6c4">You are <b style="color:${DCOL[myCol]}">${myCol.toUpperCase()}</b> vs ${esc(oppName)} (<b style="color:${DCOL[myCol=='red'?'blue':'red']}">${myCol=='red'?'BLUE':'RED'}</b>)</small></div></header>
+ <div class="dtable duelt">${faces.map((_,k)=>`<div class="mdwrap" style="left:calc(${10+k*20}% - 32px)"><div class="dtoss"><div class="dview"><div class="die3d md">${[0,1,2,3,4,5].map(face).join('')}</div></div></div></div>`).join('')}</div>
+ <div class="duelscore"><span style="color:${DCOL.red}">RED <b id="dsR">0</b></span><span style="color:${DCOL.blue}">BLUE <b id="dsB">0</b></span></div><div class="dres" hidden></div><div class="dbtns"><button class="btn" hidden data-dk="1">OK</button></div></div>`;
+ document.body.appendChild(e);sfx('click');
+ const dice=[...e.querySelectorAll('.md')],tosses=[...e.querySelectorAll('.dtoss')];let red=0,blue=0;
+ faces.forEach((f,k)=>{const [fx,fy]=DFACE[f],dur=1300+k*260,sx=360*(2+k%3),sy=360*(1+(k+1)%3);
+  dice[k].animate([{transform:'rotateX(-20deg) rotateY(25deg)'},{transform:`rotateX(${fx-sx}deg) rotateY(${fy+sy}deg)`}],{duration:dur,easing:'cubic-bezier(.15,.6,.25,1)',fill:'forwards'});
+  tosses[k].animate([{transform:'translateY(0)'},{transform:'translateY(-120px)',offset:.3},{transform:'translateY(0)',offset:.6},{transform:'translateY(-30px)',offset:.75},{transform:'translateY(0)',offset:.88},{transform:'translateY(0)'}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+  setTimeout(()=>{sfx('click');if(f<3)red++;else blue++;$('dsR').textContent=red;$('dsB').textContent=blue},dur)});
+ const total=1300+(faces.length-1)*260+250;
+ setTimeout(()=>{const r=e.querySelector('.dres'),win=duelWin(faces);r.hidden=false;
+  r.innerHTML=`<strong style="color:${DCOL[win]}">${win.toUpperCase()} WINS ${Math.max(red,blue)}–${Math.min(red,blue)}</strong><span>${won?'You won '+esc(prize)+'!':'You lost '+esc(prize)+'.'}</span>`;
+  if(won){sfx('gold');burst();burst()}else sfx('no');done&&done();const b=e.querySelector('[data-dk]');b.hidden=false;b.onclick=()=>{e.remove();if(tab=='br')renderPane(true)}},total)}
+function openDuel(){if(!db||!acct)return toast('Log in first to duel','locked');const others=lb.filter(([id])=>id!=acct);if(!others.length)return toast('No other players yet','locked');
+ const give={},want={};let to=(others.find(([,p])=>isOn(p))||others[0])[0],col='red';
+ const theirs=()=>{const p=(lb.find(x=>x[0]==to)||[])[1]||{};return Object.entries(p.brs||{}).filter(([id,n])=>bOf(id)&&n>0)};
+ const pick=(list,sel,side)=>list.length?list.map(([id,n])=>{const b=bOf(id),c=sel[id]||0;return `<button class="trpick${c?' on':''}" data-tp="${side}:${esc(id)}" style="--rc:${b.r.col}">${brPic(b,30)}<span>${esc(bName(id))}<small class="gm">≈ ${gmTxt(gmOf(id))} G&M</small></span><em>${c?c+'/':''}${n}</em></button>`}).join(''):'<p class="sub">Nothing here.</p>';
+ const draw=()=>{$('mB').innerHTML=`<select id="duTo" style="width:100%">${others.map(([id,p])=>`<option value="${esc(id)}"${id==to?' selected':''}>${esc(p.name)}${isOn(p)?' (online)':''}</option>`).join('')}</select>
+  <div class="ducol"><span>Your colour:</span>${['red','blue'].map(c=>`<button class="btn${col==c?'':' ghost'}" data-dc="${c}" style="${col==c?'background:'+DCOL[c]+';color:#fff':''}">${c.toUpperCase()}</button>`).join('')}</div>
+  <p class="sub">5 dice with 3 red and 3 blue faces get rolled. If more of them land on your colour, you win both bets.</p>
+  <div class="trcols"><div><h4>You bet</h4><div class="trlist">${pick(brAll(),give,'g')}</div></div><div><h4>They bet</h4><div class="trlist">${pick(theirs(),want,'w')}</div></div></div>
+  <p class="trval">You bet <b>${gmTxt(Object.entries(give).reduce((a,[k,n])=>a+gmOf(k)*n,0))} G&M</b> · They bet <b>${gmTxt(Object.entries(want).reduce((a,[k,n])=>a+gmOf(k)*n,0))} G&M</b></p>`;
+  $('duTo').onchange=e2=>{to=e2.target.value;for(const k in want)delete want[k];draw()};
+  $('mB').querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{col=b.dataset.dc;draw()});
+  $('mB').querySelectorAll('[data-tp]').forEach(b=>b.onclick=ev=>{const [side,id]=b.dataset.tp.split(':'),sel=side=='g'?give:want,max=side=='g'?brN(id):(theirs().find(x=>x[0]==id)||[0,0])[1];
+   if(ev.shiftKey)sel[id]=Math.max(0,(sel[id]||0)-1);else sel[id]=(sel[id]||0)>=max?0:(sel[id]||0)+1;if(!sel[id])delete sel[id];draw()})};
+ showModal('Dice duel','',[['Send duel',()=>{if(!Object.keys(give).length||!Object.keys(want).length){toast('Both of you need to bet something','locked');return false}
+   for(const [k,n] of Object.entries(give))if(brN(k)<n){toast('You don\'t have that many','locked');return false}
+   const p=(lb.find(x=>x[0]==to)||[])[1]||{},toName=p.name||to,ref=db.ref('trades/'+to).push();
+   ref.set({from:acct,name:S.name||acct,give,want,t:TS(),st:'pending',duel:{col}}).then(()=>{for(const [k,n] of Object.entries(give))brAdd(k,-n);save();push();trOut[ref.key]={from:acct,to,toName,give,want,duel:{col}};saveTr();watchTrade(ref.key);toast('Duel sent to '+toName+'. Your bet is held until they answer.','game-die');logEv('Sent a dice duel to '+toName);if(tab=='br')renderPane(true)},()=>toast('Duels are not switched on yet','locked'))}],['Cancel',()=>1,'ghost']]);draw()}
+
 // ----- coin requests + kevltn Pay (confirm with username + PIN) -----
 let reqOut={};try{reqOut=JSON.parse(lsGet('kv-reqout')||'{}')}catch(e){}
 const reqQ=[],reqShown={};let reqBusy=false;
@@ -2179,6 +2256,113 @@ setInterval(()=>{const ev=tevNow();tevBanner();if(!ev.on)return;
  if(tevLastSlot!==ev.slot){tevLastSlot=ev.slot;tevLastTick=Date.now();toast(ev.tr.n+' trait event started! For 5 minutes your brainrots can get '+ev.tr.n+' ('+ev.tr.m+'×)',ev.tr.ic);sfx('quest');return}
  if(Date.now()-tevLastTick<TEV_TICK)return;tevLastTick=Date.now();if(document.hidden&&Math.random()<.5)return;
  if(Math.random()<TEV_CH){const got=traitSnap(ev.tr,1);if(got.length){toast('Your '+got[0]+' got '+ev.tr.n+'! ('+ev.tr.m+'×)',ev.tr.ic);sfx('gold');burst();save();push();stats();if(tab=='br')renderPane(true)}}},1000);
+// ----- Brainrot Chess: you (white) vs the kevltn bot. Pieces are brainrots. Win to get a brainrot -----
+const CH_PC={k:'strawberry',q:'garama',r:'tungtung',b:'brrbrr',n:'tralalero',p:'noobini'};
+const CH_NAME={k:'King',q:'Queen',r:'Rook',b:'Bishop',n:'Knight',p:'Pawn'};
+const CH_VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+const CH_LV=[{k:'easy',n:'Easy',d:1,rnd:60,rew:'e',time:600},{k:'med',n:'Medium',d:2,rnd:15,rew:'m',time:300},{k:'hard',n:'Hard',d:3,rnd:0,rew:'s',time:300}];
+// small centre bonus per piece (white's view, index 0 = a8)
+const CH_PST={p:[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+ n:[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+ b:[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+ r:[0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+ q:[-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+ k:[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]};
+const chIsW=c=>c&&c===c.toUpperCase(),chCol=c=>c?(chIsW(c)?'w':'b'):null;
+function chStart(){const r='rnbqkbnr',b=[];for(let i=0;i<8;i++)b.push(r[i]);for(let i=0;i<8;i++)b.push('p');for(let i=0;i<32;i++)b.push('');for(let i=0;i<8;i++)b.push('P');for(let i=0;i<8;i++)b.push(r[i].toUpperCase());
+ return{b,turn:'w',cs:{K:1,Q:1,k:1,q:1},ep:-1}}
+// is square sq attacked by colour by?
+function chAttacked(b,sq,by){const r=sq>>3,f=sq&7,at=(rr,ff)=>rr>=0&&rr<8&&ff>=0&&ff<8?b[rr*8+ff]:null,own=p=>p&&chCol(p)===by;
+ const pd=by=='w'?1:-1;for(const df of[-1,1]){const p=at(r+pd,f+df);if(own(p)&&p.toLowerCase()=='p')return true}
+ for(const[dr,df]of[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){const p=at(r+dr,f+df);if(own(p)&&p.toLowerCase()=='n')return true}
+ for(let dr=-1;dr<=1;dr++)for(let df=-1;df<=1;df++){if(!dr&&!df)continue;const p=at(r+dr,f+df);if(own(p)&&p.toLowerCase()=='k')return true}
+ for(const[dr,df,t]of[[1,0,'r'],[-1,0,'r'],[0,1,'r'],[0,-1,'r'],[1,1,'b'],[1,-1,'b'],[-1,1,'b'],[-1,-1,'b']]){let rr=r+dr,ff=f+df;
+  while(rr>=0&&rr<8&&ff>=0&&ff<8){const p=b[rr*8+ff];if(p){if(own(p)&&(p.toLowerCase()==t||p.toLowerCase()=='q'))return true;break}rr+=dr;ff+=df}}
+ return false}
+const chKing=(b,c)=>b.indexOf(c=='w'?'K':'k');
+function chPseudo(st){const{b,turn}=st,M=[],add=(from,to,x)=>M.push(Object.assign({from,to,cap:b[to]||''},x||{}));
+ for(let sq=0;sq<64;sq++){const p=b[sq];if(!p||chCol(p)!==turn)continue;const t=p.toLowerCase(),r=sq>>3,f=sq&7;
+  const free=(rr,ff)=>rr>=0&&rr<8&&ff>=0&&ff<8&&!b[rr*8+ff],enemy=(rr,ff)=>rr>=0&&rr<8&&ff>=0&&ff<8&&b[rr*8+ff]&&chCol(b[rr*8+ff])!==turn;
+  if(t=='p'){const d=turn=='w'?-1:1,start=turn=='w'?6:1,last=turn=='w'?0:7;
+   if(free(r+d,f)){add(sq,(r+d)*8+f,r+d==last?{promo:'q'}:null);if(r==start&&free(r+2*d,f))add(sq,(r+2*d)*8+f,{dbl:1})}
+   for(const df of[-1,1]){const to=(r+d)*8+f+df;if(f+df<0||f+df>7)continue;if(enemy(r+d,f+df))add(sq,to,r+d==last?{promo:'q'}:null);else if(to===st.ep)M.push({from:sq,to,cap:turn=='w'?'p':'P',ep:1})}}
+  else if(t=='n'||t=='k'){const D=t=='n'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+   for(const[dr,df]of D){const rr=r+dr,ff=f+df;if(rr<0||rr>7||ff<0||ff>7)continue;const q=b[rr*8+ff];if(!q||chCol(q)!==turn)add(sq,rr*8+ff)}
+   if(t=='k'){const opp=turn=='w'?'b':'w',row=turn=='w'?56:0,K=turn=='w'?'K':'k',Q=turn=='w'?'Q':'q';
+    if(sq===row+4&&!chAttacked(b,sq,opp)){
+     if(st.cs[K]&&!b[row+5]&&!b[row+6]&&!chAttacked(b,row+5,opp)&&!chAttacked(b,row+6,opp))add(sq,row+6,{castle:'k'});
+     if(st.cs[Q]&&!b[row+3]&&!b[row+2]&&!b[row+1]&&!chAttacked(b,row+3,opp)&&!chAttacked(b,row+2,opp))add(sq,row+2,{castle:'q'})}}}
+  else{const D=t=='r'?[[1,0],[-1,0],[0,1],[0,-1]]:t=='b'?[[1,1],[1,-1],[-1,1],[-1,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+   for(const[dr,df]of D){let rr=r+dr,ff=f+df;while(rr>=0&&rr<8&&ff>=0&&ff<8){const q=b[rr*8+ff];if(q){if(chCol(q)!==turn)add(sq,rr*8+ff);break}add(sq,rr*8+ff);rr+=dr;ff+=df}}}}
+ return M}
+function chApply(st,m){const b=st.b.slice(),p=b[m.from],cs=Object.assign({},st.cs);b[m.to]=m.promo?(st.turn=='w'?'Q':'q'):p;b[m.from]='';
+ if(m.ep)b[m.to+(st.turn=='w'?8:-8)]='';
+ if(m.castle){const row=st.turn=='w'?56:0;if(m.castle=='k'){b[row+5]=b[row+7];b[row+7]=''}else{b[row+3]=b[row];b[row]=''}}
+ if(p=='K'){cs.K=cs.Q=0}if(p=='k'){cs.k=cs.q=0}
+ for(const[sq,k]of[[63,'K'],[56,'Q'],[7,'k'],[0,'q']])if(m.from===sq||m.to===sq)cs[k]=0;
+ return{b,turn:st.turn=='w'?'b':'w',cs,ep:m.dbl?(m.from+m.to)/2:-1}}
+function chLegal(st){return chPseudo(st).filter(m=>{const n=chApply(st,m);return!chAttacked(n.b,chKing(n.b,st.turn),n.turn)})}
+function chEval(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const t=p.toLowerCase();if(chIsW(p))s+=CH_VAL[t]+CH_PST[t][i];else s-=CH_VAL[t]+CH_PST[t][(7-(i>>3))*8+(i&7)]}return s}
+let chNodes=0;
+function chSearch(st,depth,a,bt){chNodes++;
+ if(depth<=0){const e=chEval(st.b);return st.turn=='w'?e:-e}
+ const moves=chLegal(st);
+ if(!moves.length)return chAttacked(st.b,chKing(st.b,st.turn),st.turn=='w'?'b':'w')?-100000-depth:0;
+ moves.sort((x,y)=>(y.cap?CH_VAL[y.cap.toLowerCase()]:0)-(x.cap?CH_VAL[x.cap.toLowerCase()]:0));
+ for(const m of moves){const v=-chSearch(chApply(st,m),depth-1,-bt,-a);if(v>=bt)return bt;if(v>a)a=v}return a}
+function chBest(st,lv){const moves=chLegal(st);let best=null,bv=-Infinity;chNodes=0;
+ for(const m of moves.sort(()=>Math.random()-.5)){const v=-chSearch(chApply(st,m),lv.d-1,-Infinity,Infinity)+Math.random()*lv.rnd;if(v>bv){bv=v;best=m}}return best}
+const chSq=i=>'abcdefgh'[i&7]+(8-(i>>3));
+function chSan(st,m){if(m.castle)return m.castle=='k'?'O-O':'O-O-O';const p=st.b[m.from].toLowerCase(),L={n:'N',b:'B',r:'R',q:'Q',k:'K'};
+ let s=(p=='p'?(m.cap?chSq(m.from)[0]:''):L[p])+(m.cap?'x':'')+chSq(m.to)+(m.promo?'=Q':'');const n=chApply(st,m);
+ if(chAttacked(n.b,chKing(n.b,n.turn),st.turn))s+=chLegal(n).length?'+':'#';return s}
+let CH=null;
+function openChess(){document.querySelectorAll('.chessov').forEach(x=>x.remove());const e=document.createElement('div');e.className='chessov brzone';document.body.appendChild(e);
+ const lv=CH_LV[+(lsGet('kv-chlv')||0)]||CH_LV[0];CH={st:chStart(),lv,sel:-1,moves:[],last:null,over:'',clock:{w:lv.time*1000,b:lv.time*1000},tick:Date.now(),thinking:false,el:e,hist:[]};
+ e.addEventListener('click',ev=>{const t=ev.target;if(t===e||t.closest('[data-cx=close]')){chClose();return}
+  const lvb=t.closest('[data-clv]');if(lvb){lsSet('kv-chlv',lvb.dataset.clv);openChess();return}
+  if(t.closest('[data-cx=new]')){openChess();return}
+  if(t.closest('[data-cx=resign]')&&!CH.over){chEnd('b','You resigned');return}
+  const sq=t.closest('[data-sq]');if(sq)chClick(+sq.dataset.sq)});
+ CH.timer=setInterval(chTickClock,200);chDraw()}
+function chClose(){if(CH){clearInterval(CH.timer);CH.el.remove();CH=null}}
+function chTickClock(){if(!CH||CH.over)return;const now=Date.now(),dt=now-CH.tick;CH.tick=now;CH.clock[CH.st.turn]-=dt;
+ if(CH.clock[CH.st.turn]<=0){CH.clock[CH.st.turn]=0;chEnd(CH.st.turn=='w'?'b':'w','Time ran out')}else chClocks()}
+const chFmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function chClocks(){const a=CH.el.querySelector('#chcW'),b=CH.el.querySelector('#chcB');if(a){a.textContent=chFmt(CH.clock.w);a.classList.toggle('on',CH.st.turn=='w'&&!CH.over)}if(b){b.textContent=chFmt(CH.clock.b);b.classList.toggle('on',CH.st.turn=='b'&&!CH.over)}}
+function chClick(sq){if(CH.over||CH.thinking||CH.st.turn!='w')return;const p=CH.st.b[sq];
+ if(CH.sel>=0){const m=chLegal(CH.st).find(x=>x.from===CH.sel&&x.to===sq);if(m){chMove(m);return}}
+ CH.sel=p&&chCol(p)=='w'?sq:-1;chDraw()}
+function chMove(m){const san=chSan(CH.st,m);CH.moves.push(san);CH.st=chApply(CH.st,m);CH.last=m;CH.sel=-1;sfx(m.cap?'buy':'click');
+ const legal=chLegal(CH.st),inCheck=chAttacked(CH.st.b,chKing(CH.st.b,CH.st.turn),CH.st.turn=='w'?'b':'w');
+ if(!legal.length){chDraw();return chEnd(inCheck?(CH.st.turn=='w'?'b':'w'):'d',inCheck?'Checkmate':'Stalemate')}
+ if(CH.st.b.filter(Boolean).length==2){chDraw();return chEnd('d','Only the kings are left')}
+ chDraw();if(CH.st.turn=='b'){CH.thinking=true;setTimeout(()=>{if(!CH||CH.over)return;const bm=chBest(CH.st,CH.lv);CH.thinking=false;if(bm)chMove(bm)},350)}}
+function chEnd(winner,why){if(!CH||CH.over)return;CH.over=winner;CH.why=why;let reward='';
+ if(winner=='w'){const pool=BRS.filter(b=>b.r.k==CH.lv.rew),b=pool[Math.floor(Math.random()*pool.length)];if(b){brAdd(b.id,1);reward=b.n;save();push();stats();logEv('Won Brainrot Chess ('+CH.lv.n+') and got '+b.n)}sfx('gold');burst();burst()}
+ else if(winner=='b')sfx('no');CH.reward=reward;chDraw()}
+function chDraw(){if(!CH)return;const{st,el}=CH,legal=st.turn=='w'&&!CH.over?chLegal(st):[],targets=new Set(legal.filter(m=>m.from===CH.sel).map(m=>m.to));
+ const inCheck=chAttacked(st.b,chKing(st.b,st.turn),st.turn=='w'?'b':'w'),ksq=inCheck?chKing(st.b,st.turn):-1;
+ const ev=Math.max(-1000,Math.min(1000,chEval(st.b))),evPct=50+ev/20;
+ const piece=p=>{const t=p.toLowerCase(),b=bOf(CH_PC[t]);return `<div class="chpc ${chIsW(p)?'w':'b'}" title="${CH_NAME[t]}: ${esc(b?b.n:'')}">${b?brPic(b,48):''}<i>${t=='n'?'N':CH_NAME[t][0]}</i></div>`};
+ let sqs='';for(let i=0;i<64;i++){const r=i>>3,f=i&7,light=(r+f)%2==0,p=st.b[i];
+  const cls=['chsq',light?'l':'d',CH.last&&(CH.last.from===i||CH.last.to===i)?'last':'',CH.sel===i?'sel':'',i===ksq?'chk':'',targets.has(i)?(p?'cap':'tgt'):''].join(' ');
+  sqs+=`<div class="${cls}" data-sq="${i}">${f==0?`<span class="rk">${8-r}</span>`:''}${r==7?`<span class="fl">${'abcdefgh'[f]}</span>`:''}${p?piece(p):''}</div>`}
+ const pairs=[];for(let i=0;i<CH.moves.length;i+=2)pairs.push(`<li><span>${i/2+1}.</span><b>${CH.moves[i]}</b><b>${CH.moves[i+1]||''}</b></li>`);
+ const status=CH.over?(CH.over=='w'?`<div class="chres win">${CH.why}! You win${CH.reward?` <b>${esc(CH.reward)}</b>`:''}</div>`:CH.over=='b'?`<div class="chres lose">${CH.why}. The bot wins.</div>`:`<div class="chres">${CH.why}. It's a draw.</div>`)
+  :CH.thinking?'<div class="chres">The bot is thinking…</div>':inCheck?'<div class="chres lose">Check!</div>':'<div class="chres">Your move</div>';
+ const me=S.name||'You',lvR={e:'Epic',m:'Mythic',s:'Secret'}[CH.lv.rew];
+ el.innerHTML=`<div class="chbox"><div class="chleft"><div class="chbar"><div class="chav b">${brPic(bOf('strawberry'),30)}</div><b>kevltn bot</b><small>${CH.lv.n}</small><span class="chclk" id="chcB"></span></div>
+  <div class="chboard"><div class="cheval"><i style="height:${evPct}%"></i></div><div class="chgrid">${sqs}</div></div>
+  <div class="chbar"><div class="chav w">${brPic(bOf('noobini'),30)}</div><b>${esc(me)}</b><small>white</small><span class="chclk" id="chcW"></span></div></div>
+  <div class="chright"><header><h3>${IMG('crown',24)}Brainrot Chess</h3><button class="ixx" data-cx="close" aria-label="Close">✕</button></header>
+  <div class="chlv">${CH_LV.map((l,i)=>`<button class="btn${l===CH.lv?'':' ghost'}" data-clv="${i}">${l.n}</button>`).join('')}</div>
+  <p class="sub">Beat the bot on ${CH.lv.n} to win a random <b>${lvR}</b> brainrot. ${CH.lv.time/60} minutes each.</p>
+  ${status}<ol class="chmoves">${pairs.join('')||'<li class="sub">No moves yet. You play white: tap a brainrot, then a dot.</li>'}</ol>
+  <div class="chkey">${Object.keys(CH_PC).map(t=>`<span>${brPic(bOf(CH_PC[t]),22)}${CH_NAME[t]}</span>`).join('')}</div>
+  <div class="chbtns"><button class="btn" data-cx="new">New game</button><button class="btn ghost" data-cx="resign"${CH.over?' disabled':''}>Resign</button></div></div></div>`;
+ chClocks();const ml=el.querySelector('.chmoves');if(ml)ml.scrollTop=ml.scrollHeight}
+
 // ---------- start ----------
 {const away=Math.min((perk('offline')?24:8)*3600,Math.max(0,(Date.now()-(S.seen||Date.now()))/1000)),earned=cpsBase()*away*(perk('offline')?1:.5);
  if(away>=60&&earned>=1){S.coins+=earned;S.total+=earned;S.run+=earned;setTimeout(()=>toast('Welcome back! Your helpers made '+short(earned)+' coins','money-bag'),900)}}
@@ -2190,8 +2374,11 @@ if(G){G.from('.reveal-item',{y:22,opacity:0,duration:.6,stagger:.1,ease:'power2.
  if(S.still||LITE())G.globalTimeline.pause()}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='1.4';
+const GAME_VERSION='1.5';
 const UPDATES=[
+ {v:'1.5',title:'Update 1.5 is here!',items:[
+  ['crown','Brainrot Chess: beat the bot (Easy, Medium, Hard) to win Epic, Mythic or Secret brainrots'],
+  ['game-die','Dice duels: bet brainrots against another player, pick red or blue, 5 dice decide who wins it all']]},
  {v:'1.4',title:'Update 1.4 is here!',items:[
   ['crown','7 more OG brainrots: Christmas Elephant, John Pork, Skibidi Toilet, Smurf Cat, Spyder Elephant, plus Meowl and Headless Horseman are OG now']]},
  {v:'1.3',title:'Update 1.3 is here!',items:[
