@@ -516,7 +516,7 @@ body.still::after,body.lite::after{display:none}
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.1</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.2</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -2698,8 +2698,12 @@ function themeDeco(){document.querySelectorAll('.thdeco').forEach(x=>x.remove())
  document.body.prepend(d)}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='2.1';
+const GAME_VERSION='2.2';
 const UPDATES=[
+ {v:'2.2',title:'Update 2.2 is here!',items:[
+  ['sparkles','Big glow-up: every button now presses, bounces and shines'],
+  ['sparkles','Cards lift when you hover, affordable upgrades glow, smoother tab changes'],
+  ['sparkles','A living aura drifts behind the game, plus cleaner scrollbars everywhere']]},
  {v:'2.1',title:'Update 2.1 is here!',items:[
   ['crystal-ball','Watch & control any player: see their live screen and click, switch tabs or rebirth for them (Admin, Players, Watch & control)'],
   ['sparkles','Create your own brainrots with a custom picture or emoji, rarity and income (Admin, Brainrots)'],
