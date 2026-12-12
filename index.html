@@ -404,6 +404,25 @@ body.still::after,body.lite::after{display:none}
 #brandBtn.flip #brandName{animation:brandpop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes brandspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @keyframes brandpop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+/* ---------- v2.5 size + spacing pass ---------- */
+:root{--ui:1}
+@media (min-width:640px){:root{--ui:.86}}
+@media (min-width:1500px){:root{--ui:.9}}
+.top,main.wrap,.adm>.admbox,.updov>.updbox,#modal>.mbox,.bridx>*{zoom:var(--ui)}
+/* breathing room so panels never touch */
+
+.row+.row,.erow+.erow,.lbrow+.lbrow{margin-top:8px}
+.pane h2{margin-bottom:2px}
+.pane .sub{margin:4px 0 14px}
+.flexb{gap:8px}
+.admbody section+section{margin-top:14px}
+/* long names wrap instead of spilling out */
+.brcard b,.brcard small,.brh,.row h3,.row p,.lbrow b,.xrow b{overflow-wrap:anywhere;min-width:0}
+.brcard b{display:block;max-width:100%;text-align:center}
+.brhrow{flex-wrap:wrap;gap:8px}
+.num small{overflow-wrap:anywhere}
+#doReb{white-space:normal;height:auto;line-height:1.2;padding-block:10px;max-width:100%}
+.btn{max-width:100%}
 /* smoother, on-brand scrollbars */
 *::-webkit-scrollbar{width:11px;height:11px}
 *::-webkit-scrollbar-thumb{background:var(--gold-2);border-radius:99px;border:3px solid transparent;background-clip:content-box}
@@ -427,8 +446,9 @@ body.still::after,body.lite::after{display:none}
 .brand img{width:40px;height:40px;filter:drop-shadow(0 0 12px oklch(87% 0.17 88 / .6))}
 .brand small{font:800 13px 'Rubik',sans-serif;color:var(--night);background:var(--gold);border-radius:99px;padding:2px 10px;text-shadow:none}
 .tick{flex:1;overflow:hidden;white-space:nowrap;color:var(--dim);font-size:14px;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:pointer}
-.tick span{display:inline-flex;align-items:center;gap:8px;padding-left:100%;animation:tick 30s linear infinite}
-.tick span img{width:18px;height:18px}
+.tick>span{display:inline-flex;align-items:center;gap:8px;padding-left:100%;animation:tick 30s linear infinite}
+.tick>span span{display:inline;padding:0;animation:none}
+.tick>span img{width:18px;height:18px;flex:none}
 .tick b{color:var(--gold)}
 @keyframes tick{to{transform:translateX(-100%)}}
 .daily{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:14px;background:var(--night-2);border:1px solid var(--line);font:800 16px var(--game);white-space:nowrap;min-height:44px}
@@ -522,7 +542,7 @@ body.still::after,body.lite::after{display:none}
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.4</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.5</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -1394,10 +1414,11 @@ addEventListener('pointerup',unlockAudio);addEventListener('keyup',unlockAudio);
 const POOL={fx:[],mini:[]};
 function grab(kind){const e=POOL[kind].pop()||document.createElement('div');if(kind=='mini'&&!e.firstChild)e.innerHTML='<img src="img/coin.webp" alt="" width="24" height="24">';e.className=kind;return e}
 function drop(kind,e){e.remove();if(POOL[kind].length<60)POOL[kind].push(e)}
-function pop(x,y,t,crit){if(LITE()&&(!crit||document.querySelectorAll('#stage .fx').length>3))return;const a=$('stage'),r=a.getBoundingClientRect(),e=grab('fx');if(crit)e.classList.add('crit');e.textContent=t;e.style.left=(x-r.left-30+Math.random()*30)+'px';e.style.top=(y-r.top-34)+'px';a.appendChild(e);setTimeout(()=>drop('fx',e),1000)}
-function spray(x,y,n){const a=$('stage'),r=a.getBoundingClientRect();for(let i=0;i<n;i++){const m=grab('mini'),an=Math.random()*6.28,d=60+Math.random()*130;m.style.left=(x-r.left-12)+'px';m.style.top=(y-r.top-12)+'px';m.style.setProperty('--x',Math.cos(an)*d+'px');m.style.setProperty('--y',Math.sin(an)*d-40+'px');a.appendChild(m);setTimeout(()=>drop('mini',m),800)}}
+const zf=a=>{const w=a.offsetWidth;return w?a.getBoundingClientRect().width/w||1:1};
+function pop(x,y,t,crit){if(LITE()&&(!crit||document.querySelectorAll('#stage .fx').length>3))return;const a=$('stage'),r=a.getBoundingClientRect(),e=grab('fx');if(crit)e.classList.add('crit');e.textContent=t;const z=zf(a);e.style.left=((x-r.left)/z-30+Math.random()*30)+'px';e.style.top=((y-r.top)/z-34)+'px';a.appendChild(e);setTimeout(()=>drop('fx',e),1000)}
+function spray(x,y,n){const a=$('stage'),r=a.getBoundingClientRect(),z=zf(a);for(let i=0;i<n;i++){const m=grab('mini'),an=Math.random()*6.28,d=60+Math.random()*130;m.style.left=((x-r.left)/z-12)+'px';m.style.top=((y-r.top)/z-12)+'px';m.style.setProperty('--x',Math.cos(an)*d+'px');m.style.setProperty('--y',Math.sin(an)*d-40+'px');a.appendChild(m);setTimeout(()=>drop('mini',m),800)}}
 
-function ring(x,y,crit){if(S.still||LITE())return;const a=$('stage'),r=a.getBoundingClientRect(),e=document.createElement('div');e.className='ring'+(crit?' crit':'');e.style.left=(x-r.left)+'px';e.style.top=(y-r.top)+'px';a.appendChild(e);setTimeout(()=>e.remove(),520)}
+function ring(x,y,crit){if(S.still||LITE())return;const a=$('stage'),r=a.getBoundingClientRect(),e=document.createElement('div');e.className='ring'+(crit?' crit':'');const z=zf(a);e.style.left=((x-r.left)/z)+'px';e.style.top=((y-r.top)/z)+'px';a.appendChild(e);setTimeout(()=>e.remove(),520)}
 function starShop(){return `<div class="sec" style="margin-top:20px"><span>Star Shop</span><span class="num">${starsAvail()} star${starsAvail()==1?'':'s'} to spend</span></div><p class="sub">Perks last forever, even after rebirth. Spent stars still give their % bonus.</p>`+PERKS.map(p=>`<div class="row perkrow">${IMG(p.ic,44)}<div><h3>${p.n}</h3><p>${p.d}</p></div>${perk(p.id)?'<button class="btn done" disabled>Owned</button>':`<button class="btn" data-perk="${p.id}" aria-label="Buy ${p.n} for ${p.c} stars" ${starsAvail()<p.c?'disabled':''}>${IMG('star',20)} ${p.c}</button>`}</div>`).join('')}
 // ---------- store ----------
 function renderStore(){
@@ -2721,8 +2742,14 @@ function themeDeco(){document.querySelectorAll('.thdeco').forEach(x=>x.remove())
  document.body.prepend(d)}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='2.4';
+const GAME_VERSION='2.5';
 const UPDATES=[
+ {v:'2.5',title:'Update 2.5 is here!',items:[
+  ['sparkles','Everything is a bit smaller, so more fits on your screen'],
+  ['newspaper','Fixed the news bar at the top: the headline no longer slides out of place'],
+  ['brain','Long brainrot names wrap nicely instead of spilling out of their cards'],
+  ['sparkles','More space between panels, buttons and rows so nothing is squished together'],
+  ['bell','This update screen shows once whenever there is a new update']]},
  {v:'2.4',title:'Update 2.4',items:[
   ['magic-wand','232 new upgrades: 6 new forms for every helper (up to MAX FORM at 1000 owned), click mastery, brainrot collector and rebirth upgrades'],
   ['glowing-star','Golden stars and gifts no longer pop up. Turn them back on any time in Options']]},
@@ -2786,8 +2813,8 @@ function showUpdate(force){const u=UPDATES[0];if(!u)return;if(!force&&S.seenVer=
  document.body.appendChild(e);sfx('quest');burst();
  e.addEventListener('click',ev=>{if(ev.target===e||ev.target.closest('[data-upd]'))e.remove()})}
 {const vb=$('verBtn');if(vb){vb.textContent='v'+GAME_VERSION;vb.onclick=()=>showUpdate(true)}}
-// the update screen no longer pops up by itself; tap the version button (v2.x) to see what's new
-S.seenVer=GAME_VERSION;
+// shows once per new version (seenVer is saved, so it never repeats for the same update)
+setTimeout(()=>showUpdate(false),1800);
 setTimeout(checkAch,1500);
 booted=true;
 }
