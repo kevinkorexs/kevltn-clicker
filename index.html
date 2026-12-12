@@ -398,6 +398,12 @@ body.still .up{animation:none!important}
 body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:.45;filter:blur(40px);background:radial-gradient(38% 38% at 22% 28%,color-mix(in oklch,var(--gold) 45%,transparent),transparent 70%),radial-gradient(42% 42% at 82% 72%,color-mix(in oklch,var(--sky) 45%,transparent),transparent 70%),radial-gradient(40% 40% at 60% 20%,color-mix(in oklch,var(--mint) 35%,transparent),transparent 70%);animation:aura 18s ease-in-out infinite alternate}
 @keyframes aura{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,3%,0) scale(1.1)}}
 body.still::after,body.lite::after{display:none}
+#brandBtn{cursor:pointer;user-select:none;-webkit-user-select:none}
+#brandBtn:active{transform:scale(.95)}
+#brandBtn.flip img{animation:brandspin .6s cubic-bezier(.3,1.4,.5,1)}
+#brandBtn.flip #brandName{animation:brandpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes brandspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes brandpop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
 /* smoother, on-brand scrollbars */
 *::-webkit-scrollbar{width:11px;height:11px}
 *::-webkit-scrollbar-thumb{background:var(--gold-2);border-radius:99px;border:3px solid transparent;background-clip:content-box}
@@ -432,7 +438,7 @@ body.still::after,body.lite::after{display:none}
 @media(max-width:760px){.tick{display:none}.top{justify-content:space-between}.brand{font-size:26px}}
 </style>
 <header class="top">
-  <h1 class="brand reveal-item" translate="no"><img src="img/kcoin.webp" alt="" width="40" height="40">kevltn <small>Clicker</small></h1>
+  <h1 class="brand reveal-item" id="brandBtn" translate="no" role="button" tabindex="0" title="Tap to switch the name"><img src="img/kcoin.webp" alt="" width="40" height="40"><span id="brandName">kevltn</span> <small id="brandSub">Clicker</small></h1>
   <div class="tick" id="tickbox" title="Click for more news"><span id="news"></span></div>
   <button class="daily admb" id="admBtn" hidden><img class="i" src="img/crown.webp" alt="" width="26" height="26"><span>Admin</span></button>
   <button class="daily reveal-item" id="daily"><img class="i" src="img/wrapped-gift.webp" alt="" width="26" height="26"><span id="dailyTxt">Daily gift</span></button>
@@ -516,7 +522,7 @@ body.still::after,body.lite::after{display:none}
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.2</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.3</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -1306,7 +1312,7 @@ const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'
 
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
-const fresh=()=>({v:4,coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
+const fresh=()=>({v:4,gio:false,seenVer:'',oldGame:0,items:{},coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
  perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},brs:{},lbB:{},lbSlot:0,tev:'',tevEnd:0,rigQ:{},lbRig:{},luckX:1,luckEnd:0,maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
@@ -1322,7 +1328,10 @@ function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
   else if(Array.isArray(f[k]))s[k]=Array.isArray(s[k])?s[k].filter(b=>b&&(b.k=='frenzy'||b.k=='cfrenzy')&&Number.isFinite(+b.end)).map(b=>({k:b.k,end:+b.end})):[];
   else{const o={};if(s[k]&&typeof s[k]=='object')for(const j in s[k]){const v=+s[k][j];if(Number.isFinite(v))o[j]=v}s[k]=o}}
  s.amt=amt==='max'?'max':[1,10,100].includes(+amt)?+amt:1;
+ const afk=s.afk,ro=s.reqOut;
  for(const k in s)if(!(k in f))delete s[k];
+ if(afk&&typeof afk=='object'){const sp=Math.floor(+afk.sp);s.afk={sp:sp>=0&&sp<=4?sp:0,mode:afk.mode=='idle'?'idle':'always',stars:afk.stars!==false,snd:!!afk.snd}}
+ if(ro&&typeof ro=='object'){const r={};let n=0;for(const id in ro){const q=ro[id];if(n>=50||!q||typeof q!='object'||!/^[-\w]{1,40}$/.test(id))continue;const amt=Math.floor(+q.amt);if(!(amt>0&&amt<1e300))continue;const cl=v=>String(v||'').replace(/[^\w .-]/g,'').slice(0,20);r[id]={from:cl(q.from),to:cl(q.to),toName:cl(q.toName),amt};n++}s.reqOut=r}
  return s}
 try{const r=localStorage.getItem(KEY)||localStorage.getItem('kevltn-clicker-v3');if(r)S=load(r)}catch(e){}
 const save=()=>{S.seen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1449,7 +1458,7 @@ let booted=false;
 function stats(){
  $('coins').textContent=big(S.coins);$('cps').textContent=dec(cps());$('achBonus').textContent='+'+Math.round(achCount()*2)+'%';
  $('per').innerHTML='<b class="num">+'+dec(clickBase()*(buff('cfrenzy')?77:1)*boostMult())+'</b> per click'+(S.stars?' · '+S.stars+' rebirth stars':'');
- document.title=short(S.coins)+' coins · kevltn Clicker';
+ document.title=short(S.coins)+' coins · '+(S.gio?'Gioclicker':'kevltn Clicker');
  document.querySelectorAll('.store [data-c]').forEach(b=>{const c=+b.dataset.c;b.setAttribute('aria-disabled',String(!free()&&S.coins<c));if(b.classList.contains('bld'))b.style.setProperty('--p',Math.min(1,S.coins/Math.max(c,1)).toFixed(3))});
  document.querySelector('[data-t=quest]').classList.toggle('alert',QUESTS.some(q=>!S.claimed[q.id]&&qv(q)>=q.need));
  document.querySelector('[data-t=reb]').classList.toggle('alert',starsFor()>=Math.max(1,S.stars));
@@ -2678,6 +2687,12 @@ function chAnimate(){if(!CH)return;const el=CH.el,sqEl=i=>el.querySelector(`[dat
   if(k){k.classList.add('chmated');if(!CH.mateSeen){const pc=k.querySelector('.chsvg,.chpc');if(pc)pc.animate([{transform:'rotate(0)'},{transform:'rotate(-25deg)',offset:.4},{transform:'rotate(85deg) translateY(10%)'}],{duration:900,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'})}}
   const ban=document.createElement('div');ban.className='chmatebn'+(CH.mateSeen?' seen':'');ban.innerHTML=`<b>CHECKMATE</b><span>${CH.over==CH.me?'You win!':(CH.on?esc(CH.on.oppName):'The bot')+' wins'}</span>`;el.querySelector('.chboard').appendChild(ban);CH.mateSeen=true}}
 
+// ---------- tap the logo to switch between kevltn Clicker and Gioclicker ----------
+function brandDraw(){const n=$('brandName'),sm=$('brandSub');if(!n)return;if(S.gio){n.textContent='Gioclicker';if(sm)sm.hidden=true}else{n.textContent='kevltn';if(sm)sm.hidden=false}}
+function brandFlip(){S.gio=!S.gio;save();brandDraw();const b=$('brandBtn');if(b){b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip')}try{sfx&&sfx('buy')}catch(e){}document.title=short(S.coins)+' coins · '+(S.gio?'Gioclicker':'kevltn Clicker')}
+$('brandBtn').addEventListener('click',brandFlip);
+$('brandBtn').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();brandFlip()}});
+brandDraw();
 // ---------- start ----------
 {const away=Math.min((perk('offline')?24:8)*3600,Math.max(0,(Date.now()-(S.seen||Date.now()))/1000)),earned=cpsBase()*away*(perk('offline')?1:.5);
  if(away>=60&&earned>=1){S.coins+=earned;S.total+=earned;S.run+=earned;setTimeout(()=>toast('Welcome back! Your helpers made '+short(earned)+' coins','money-bag'),900)}}
@@ -2698,8 +2713,12 @@ function themeDeco(){document.querySelectorAll('.thdeco').forEach(x=>x.remove())
  document.body.prepend(d)}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='2.2';
+const GAME_VERSION='2.3';
 const UPDATES=[
+ {v:'2.3',title:'Update 2.3',items:[
+  ['coin','Tap the logo at the top to switch between kevltn Clicker and Gioclicker'],
+  ['anchor','Fixed: your Pirate Shop Token, AFK settings, old-game unlock and K Pay requests no longer disappear when you reload or log in'],
+  ['bell','The update screen no longer pops up by itself. Tap the version button to see what is new']]},
  {v:'2.2',title:'Update 2.2 is here!',items:[
   ['sparkles','Big glow-up: every button now presses, bounces and shines'],
   ['sparkles','Cards lift when you hover, affordable upgrades glow, smoother tab changes'],
@@ -2756,7 +2775,8 @@ function showUpdate(force){const u=UPDATES[0];if(!u)return;if(!force&&S.seenVer=
  document.body.appendChild(e);sfx('quest');burst();
  e.addEventListener('click',ev=>{if(ev.target===e||ev.target.closest('[data-upd]'))e.remove()})}
 {const vb=$('verBtn');if(vb){vb.textContent='v'+GAME_VERSION;vb.onclick=()=>showUpdate(true)}}
-setTimeout(()=>showUpdate(false),1800);
+// the update screen no longer pops up by itself; tap the version button (v2.x) to see what's new
+S.seenVer=GAME_VERSION;
 setTimeout(checkAch,1500);
 booted=true;
 }
