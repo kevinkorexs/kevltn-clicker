@@ -522,7 +522,7 @@ body.still::after,body.lite::after{display:none}
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.3</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v2.4</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -1201,7 +1201,7 @@ const HELP=[
  {id:'multiverse',n:'Multiverse Mint',ic:'ringed-planet',base:3.22e+42,cps:3.65e+25,q:'A mint in every universe. All yours.'},
  {id:'omega',n:'Omega Reactor',ic:'high-voltage',base:1.29e+44,cps:2.92e+26,q:'Runs on pure coin energy.'},
  {id:'eternal',n:'Eternal Vault',ic:'infinity',base:5.15e+45,cps:2.34e+27,q:'Holds every coin that will ever exist.'}];
-const TIERS=[[1,'Pep Talk',10],[5,'Power Snacks',50],[25,'Turbo Mode',500],[50,'Mega Overtime',5000],[100,'Legendary Form',50000],[150,'Cosmic Form',5e6],[200,'Mythic Form',5e8],[250,'Divine Form',5e10],[300,'Galactic Form',5e12],[400,'Infinity Form',5e15]];
+const TIERS=[[1,'Pep Talk',10],[5,'Power Snacks',50],[25,'Turbo Mode',500],[50,'Mega Overtime',5000],[100,'Legendary Form',50000],[150,'Cosmic Form',5e6],[200,'Mythic Form',5e8],[250,'Divine Form',5e10],[300,'Galactic Form',5e12],[400,'Infinity Form',5e15],[500,'Omega Form',5e18],[600,'Eternal Form',5e21],[700,'Ultra Instinct',5e24],[800,'Godspeed',5e27],[900,'Final Form',5e30],[1000,'MAX FORM',5e33]];
 const UPS=[
  {id:'c1',n:'Strong Finger',ic:'index-pointing-up',d:'Clicking is twice as strong.',cost:100,k:'cm',v:2,need:s=>s.clicks>=1},
  {id:'c2',n:'Gamer Gloves',ic:'gloves',d:'Clicking is twice as strong.',cost:500,k:'cm',v:2,need:s=>s.clicks>=50},
@@ -1227,6 +1227,12 @@ CLICK50.forEach(([n,ic],i)=>{const [k,v,d,b]=CK[i%5];const cost=Math.round(1000*
 'Golden Age|sun,Star Forge|glowing-star,Coin Comet|comet,Rainbow Bridge|rainbow,Crystal Mine|gem-stone,Lucky Moai|moai,Dragon Hoard|dragon,Volcano Core|volcano,Royal Treasury|crown,Space Station|satellite,Moon Base|ringed-planet,Alien Tech|flying-saucer,Time Loop|hourglass-not-done,DNA Upgrade|dna,Atom Splitter|atom-symbol,Mega Magnet|magnet,Lightning Grid|high-voltage,Fortune Wheel|game-die,Cosmic Crown|rosette,Infinite Vault|infinity'.split(',').map(x=>x.split('|')).forEach(([n,ic],i)=>{const cost=1e15*Math.pow(60,i);UPS.push({id:'lgh'+i,n,ic,d:'All helpers make 2x more.',cost,k:'gm',v:2,b:'x2',need:s=>s.total>=cost/5})});
 'Mega Tap|raised-fist,Ultra Tap|boxing-glove,Hyper Tap|collision,Giga Tap|fireworks,Tera Tap|firecracker,Omega Tap|cyclone,God Tap|crossed-swords,kevltn Tap|kcoin'.split(',').map(x=>x.split('|')).forEach(([n,ic],i)=>{const cost=1e13*Math.pow(1000,i);UPS.push({id:'mc'+i,n,ic,d:'Clicking is 3x stronger.',cost,k:'cm',v:3,b:'x3',need:s=>s.total>=cost/5&&s.clicks>=500})});
 HELP.forEach(h=>TIERS.forEach(([o,nm,mul],t)=>UPS.push({id:h.id+'T'+t,n:h.n+': '+nm,ic:h.ic,d:h.n+' make twice as many coins.',cost:h.base*mul,k:'hm',h:h.id,v:2,need:s=>(s.own[h.id]||0)>=o})));
+// click mastery: rewards people who keep clicking (shows up all through the game)
+[[1000,'Click Apprentice','index-pointing-up'],[2500,'Click Adept','waving-hand'],[5000,'Click Expert','raised-fist'],[10000,'Click Master','flexed-biceps'],[25000,'Click Legend','fire'],[50000,'Click God','high-voltage'],[100000,'Click Titan','collision'],[250000,'Click Overlord','crown'],[500000,'Click Deity','glowing-star'],[1000000,'One Million Clicks','trophy']].forEach(([c,n,ic],i)=>{const cost=Math.round(5e4*Math.pow(40,i));UPS.push({id:'ck'+i,n,ic,d:'Clicking is twice as strong. ('+NF.format(c)+' clicks)',cost,k:'cm',v:2,b:'x2',click:1,need:s=>s.clicks>=c})});
+// brainrot collector: more brainrots owned = they make more
+[[5,'Brainrot Fan','brain'],[10,'Brainrot Collector','bank'],[25,'Brainrot Hoarder','wrapped-gift'],[50,'Brainrot Museum','military-medal'],[100,'Brainrot Empire','cityscape'],[200,'Brainrot Galaxy','shooting-star'],[350,'Brainrot Multiverse','ringed-planet'],[500,'Brainrot Overlord','crown']].forEach(([c,n,ic],i)=>{const cost=Math.round(1e5*Math.pow(60,i));UPS.push({id:'bx'+i,n,ic,d:'Brainrots make 50% more. (own '+c+' brainrots)',cost,k:'brm',v:1.5,b:'x1.5',need:()=>brCount()>=c})});
+// rebirth power: only after you have rebirthed enough times
+[[1,'Reborn','counterclockwise-arrows-button'],[2,'Twice Reborn','dizzy'],[3,'Phoenix Heart','fire'],[5,'Soul Engine','gear'],[8,'Ascended','eagle'],[12,'Transcendent','sparkles'],[18,'Celestial','comet'],[25,'Immortal','gem-stone'],[35,'Ancient One','hourglass-done'],[50,'The Eternal','infinity']].forEach(([r,n,ic],i)=>{const cost=Math.round(1e6*Math.pow(120,i));UPS.push({id:'rb'+i,n,ic,d:'All helpers make 2x more. ('+r+' rebirths)',cost,k:'gm',v:2,b:'x2',need:s=>s.reb>=r})});
 
 // brainrot income upgrades
 [['Brainrot Snacks','cookie',1,1e5],['Brainrot Barn','brick',3,1e8],['Tung Tung Drum','drum',5,1e11],['Garama Glasses','crystal-ball',10,1e14],['Brainrot Base','shield',20,1e17],['Dragon Feed','dragon',35,1e20],['Secret Sauce','hot-pepper',50,1e24],['OG Aura','sparkles',75,1e28]].forEach(([n,ic,need,cost],i)=>UPS.push({id:'br'+i,n,ic,d:'Brainrots make twice as many coins.',cost,k:'brm',v:2,need:s=>{try{return brCount()>=need}catch(e){return false}}}));
@@ -1312,7 +1318,7 @@ const HASH={empire:'empire',lb:'leaderboard',ach:'trophies',quest:'quests',reb:'
 
 // ---------- state ----------
 const KEY='kevltn-clicker-v4';
-const fresh=()=>({v:4,gio:false,seenVer:'',oldGame:0,items:{},coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
+const fresh=()=>({v:4,drops:false,gio:false,seenVer:'',oldGame:0,items:{},coins:0,total:0,run:0,clicks:0,crits:0,golds:0,gifts:0,boughtH:0,own:{},ups:{},ach:{},claimed:{},stars:0,reb:0,legacy:0,
  perks:{},spent:0,name:'',ktoken:0,ktokFinds:0,theme:'normal',cb:{},used:{},party:0,secret:{},brs:{},lbB:{},lbSlot:0,tev:'',tevEnd:0,rigQ:{},lbRig:{},luckX:1,luckEnd:0,maxCombo:1,streak:0,lastDaily:'',newsClicks:0,still:false,mute:false,longNum:false,amt:1,start:Date.now(),seen:Date.now(),buffs:[]});
 let S=fresh();
 function load(raw){const o=JSON.parse(raw);const s=Object.assign(fresh(),o);
@@ -1443,6 +1449,7 @@ function renderPane(quiet){
   ${S.afk.sp?`<div class="afkopts"><button class="btn${S.afk.mode=='always'?'':' ghost'}" data-afkm="always">Always on</button><button class="btn${S.afk.mode=='idle'?'':' ghost'}" data-afkm="idle">Only when AFK</button><button class="btn ghost" data-afkt="stars" aria-pressed="${S.afk.stars}">${IMG('glowing-star',18)}Catch golden stars: ${S.afk.stars?'On':'Off'}</button><button class="btn ghost" data-afkt="snd" aria-pressed="${S.afk.snd}">${IMG('speaker-high-volume',18)}Click sounds: ${S.afk.snd?'On':'Off'}</button></div>`:''}
   <div class="row">${IMG(S.mute?'muted-speaker':'speaker-high-volume',44)}<div><h3>Sound effects</h3><p>Clicks, buys, crits and golden stars</p></div><button class="btn ghost" id="snd" aria-pressed="${!S.mute}">${S.mute?'Off':'On'}</button></div>
   <div class="row">${IMG('sparkles',44)}<div><h3>Background motion</h3><p>Spinning light, coin pool and the ticker</p></div><button class="btn ghost" id="motion" aria-pressed="${!S.still}">${S.still?'Off':'On'}</button></div>
+  <div class="row">${IMG('glowing-star',44)}<div><h3>Golden stars &amp; gifts</h3><p>Bonus stars and presents that pop up around the coin</p></div><button class="btn ghost" id="drops" aria-pressed="${!!S.drops}">${S.drops?'On':'Off'}</button></div>
   <div class="row">${IMG('chart-increasing',44)}<div><h3>Long numbers</h3><p>Show "1.5 million" instead of "1.5M"</p></div><button class="btn ghost" id="longn" aria-pressed="${S.longNum}">${S.longNum?'On':'Off'}</button></div>
   <div class="row">${IMG('floppy-disk',44)}<div><h3>Backup save</h3><p>Copy your save code, or paste one to load it</p></div><button class="btn ghost" id="saveNow">Save now</button></div>
   <textarea id="saveCode" aria-label="Save code" spellcheck="false" autocomplete="off" placeholder="Paste a save code here…"></textarea>
@@ -1506,7 +1513,7 @@ function openGift(){S.gifts++;const r=Math.random(),cands=HELP.filter(h=>own(h.i
  if(r<.5&&cands.length){const h=cands[cands.length-1-Math.floor(Math.random()*Math.min(3,cands.length))];S.own[h.id]=own(h.id)+1;toast('Present: a free '+h.n+'!',h.ic);renderStore()}
  else{const v=Math.max(cpsBase()*300,clickBase()*100);S.coins+=v;S.total+=v;S.run+=v;toast('Present: +'+short(v)+' coins!','wrapped-gift')}}
 let nextGold=Date.now()+25000;
-function goldTick(){if(Date.now()<nextGold)return;nextGold=Date.now()+(20000+Math.random()*25000)/(prod('gf')*(perk('lucky')?1.5:1)*(abEnd>Date.now()?3:1)*Math.min(5,luck()));
+function goldTick(){if(!S.drops)return;if(Date.now()<nextGold)return;nextGold=Date.now()+(20000+Math.random()*25000)/(prod('gf')*(perk('lucky')?1.5:1)*(abEnd>Date.now()?3:1)*Math.min(5,luck()));
  const isDec=new Date().getMonth()==11;shimmer(isDec&&Math.random()<.35?'gift':'gold')}
 
 // ---------- daily gift ----------
@@ -1546,6 +1553,7 @@ $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  else if(b.dataset.theme){setTheme(b.dataset.theme);save();renderPane(true);toast({roblox:'Roblox theme on!',glass:'Liquid Glass theme on!',lite:'Low performance mode on',pirate:'Pirate theme on! Arr!',logan:'Logan theme on!',normal:'Normal theme on'}[S.theme],'video-game')}
  else if(b.id=='login')showAuth('in');
  else if(b.id=='snd'){S.mute=!S.mute;renderPane();save();sfx('buy')}
+ else if(b.id=='drops'){S.drops=!S.drops;if(!S.drops)document.querySelectorAll('#stage .shimmer').forEach(e=>e.remove());else nextGold=Date.now()+8000;renderPane();save()}
  else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still||LITE());if(G)S.still||LITE()?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
  else if(b.dataset.afksp!=null){S.afk.sp=+b.dataset.afksp;save();renderPane(true);afkPill();toast('AFK clicking: '+(S.afk.sp?AFK_SP[S.afk.sp]+' clicks a second':'Off'),'robot')}
  else if(b.dataset.afkm){S.afk.mode=b.dataset.afkm;afkIdle=Date.now();save();renderPane(true);afkPill()}
@@ -2713,8 +2721,11 @@ function themeDeco(){document.querySelectorAll('.thdeco').forEach(x=>x.remove())
  document.body.prepend(d)}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='2.3';
+const GAME_VERSION='2.4';
 const UPDATES=[
+ {v:'2.4',title:'Update 2.4',items:[
+  ['magic-wand','232 new upgrades: 6 new forms for every helper (up to MAX FORM at 1000 owned), click mastery, brainrot collector and rebirth upgrades'],
+  ['glowing-star','Golden stars and gifts no longer pop up. Turn them back on any time in Options']]},
  {v:'2.3',title:'Update 2.3',items:[
   ['coin','Tap the logo at the top to switch between kevltn Clicker and Gioclicker'],
   ['anchor','Fixed: your Pirate Shop Token, AFK settings, old-game unlock and K Pay requests no longer disappear when you reload or log in'],
