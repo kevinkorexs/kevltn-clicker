@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&family=Inter:opsz,wght@14..32,400..800&family=Pirata+One&family=Anton&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/kcoin.webp">
 <style>
 /* TYPE: Rubik 800-900 for game text, Rubik 500-600 for reading (one family, cleaner)
@@ -473,7 +473,7 @@ body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.7</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.8</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -537,7 +537,6 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
     <button class="tab" data-t="reb"><img src="img/counterclockwise-arrows-button.webp" alt="" width="26" height="26">Rebirth<b class="dot"></b></button>
     <button class="tab" data-t="stats"><img src="img/bar-chart.webp" alt="" width="26" height="26">Stats</button>
     <button class="tab" data-t="br"><img src="img/brain.webp" alt="" width="26" height="26">Brainrots</button>
-    <button class="tab" data-t="music"><img src="img/headphone.webp" alt="" width="26" height="26">Music</button>
     <button class="tab" data-t="set"><img src="img/gear.webp" alt="" width="26" height="26">Options</button>
   </div>
   <div class="pane" id="pane"></div>
@@ -601,7 +600,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;background:oklch(14% 0.07
   <div class="xcard panel"><h3><img src="img/newspaper.webp" alt="" width="26" height="26">Live feed</h3><div class="feed" id="xFeed"><p class="sub">Your coins, buys and trophies show up here.</p></div></div>
 </section>
 <section class="extras2 xpc" aria-label="More on PC">
-  <div class="xcard panel"><h3><img src="img/headphone.webp" alt="" width="26" height="26">Music</h3><div id="xMus"></div></div>
+  <div class="xcard panel"><h3><img src="img/dna.webp" alt="" width="26" height="26">Trait event</h3><div id="xTev"></div></div>
   <div class="xcard panel"><h3><img src="img/scroll.webp" alt="" width="26" height="26">Quests</h3><div id="xQuest"></div></div>
   <div class="xcard panel"><h3><img src="img/high-voltage.webp" alt="" width="26" height="26">Boosts</h3><div id="xBoost"></div></div>
   <div class="xcard panel"><h3><img src="img/waving-hand.webp" alt="" width="26" height="26">Online now</h3><div id="xOn"></div></div>
@@ -1036,6 +1035,34 @@ body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:
 .chmatebn{position:absolute;left:20px;right:0;top:40%;z-index:15;display:grid;justify-items:center;padding:14px;background:rgba(0,0,0,.72);color:#fff;pointer-events:none;animation:chmate .6s cubic-bezier(.2,1.4,.4,1) .5s both}
 .chmatebn.seen{animation:none}.chmatebn b{font-size:clamp(28px,6vw,46px);font-weight:900;letter-spacing:.06em;color:#fde047;text-shadow:0 3px 0 #000}.chmatebn span{font-weight:800}
 @keyframes chmate{from{opacity:0;transform:translateY(-40px) scale(1.3)}to{opacity:1;transform:none}}
+/* ---------- Pirate theme ---------- */
+body.pirate{--night:#071a24;--night-2:#0c2633;--panel:rgba(43,26,14,.86);--line:rgba(212,160,74,.55);--gold:#f2c14e;--gold-2:#c98a2b;--ink:#f8ecd2;--dim:#e3cfa6;--mute:#b89c6e}
+body.pirate::before{background:radial-gradient(circle at 78% 16%,rgba(255,244,200,.25),transparent 18%),linear-gradient(180deg,#05141d 0%,#0b2a3a 55%,#0e3a4d 56%,#082331 100%)}
+body.pirate .panel,body.pirate .top{background:linear-gradient(180deg,rgba(60,36,18,.92),rgba(36,21,10,.92));border-color:rgba(212,160,74,.6);box-shadow:inset 0 0 0 1px rgba(255,220,150,.08),0 18px 40px -20px #000}
+body.pirate :is(h1,h2,h3,.brand b){font-family:"Pirata One","Rubik",serif;letter-spacing:.02em;font-weight:400}
+body.pirate .btn:not(.ghost){background:linear-gradient(180deg,#f7d57a,#c98a2b);color:#2b1406}
+body.pirate .tab[aria-pressed=true]{background:rgba(242,193,78,.22);color:#fff}
+body.pirate .floaters{display:none}
+.thdeco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.pr-moon{position:absolute;right:12%;top:8%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8dc,#e9d9a6 60%,#bfae7a);box-shadow:0 0 80px rgba(255,240,190,.45)}
+.pr-sea{position:absolute;left:0;right:0;bottom:0;height:45%;background:repeating-linear-gradient(170deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px)}
+.pr-ship{position:absolute;left:6%;bottom:30%;opacity:.35}.pr-ship .i{width:70px;height:70px}
+/* ---------- Logan theme: neon Vice-style sunset, basketball, Ginger Gerat ---------- */
+body.logan{--night:#2a0f3d;--night-2:#3b1255;--panel:rgba(30,10,45,.78);--line:rgba(255,95,170,.55);--gold:#ffb347;--gold-2:#ff6a3d;--mint:#5cf2c8;--ink:#fff;--dim:#ffd6ec;--mute:#e6a8cf}
+body.logan::before{background:linear-gradient(180deg,#2b0a4a 0%,#7a1f73 30%,#ff4f8b 52%,#ff9a3c 66%,#ffd36b 72%,#1a0b2e 72.2%,#120720 100%)}
+body.logan .panel,body.logan .top{background:linear-gradient(160deg,rgba(40,10,60,.86),rgba(20,6,34,.86));border-color:rgba(255,95,170,.6);box-shadow:0 0 0 1px rgba(255,79,139,.15),0 18px 40px -18px #000}
+body.logan :is(h1,h2,h3,.brand b){font-family:"Anton","Rubik",sans-serif;font-weight:400;letter-spacing:.03em;text-transform:uppercase;font-style:italic}
+body.logan .btn:not(.ghost){background:linear-gradient(180deg,#ffb347,#ff5e7e);color:#2a0820}
+body.logan .tab[aria-pressed=true]{background:rgba(255,79,139,.28);color:#fff}
+body.logan .floaters{display:none}
+.lg-sun{position:absolute;left:50%;top:44%;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:repeating-linear-gradient(180deg,#ffe27a 0 22px,transparent 22px 30px),linear-gradient(#ffe27a,#ff6a8a);-webkit-mask:linear-gradient(#000 60%,transparent 60%);mask:linear-gradient(#000 60%,transparent 60%);opacity:.75}
+.lg-palms{position:absolute;left:0;right:0;bottom:27%;height:200px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cg fill='%23140620'%3E%3Cpath d='M60 200 C64 150 70 110 82 70 L88 72 C78 110 72 150 70 200Z'/%3E%3Cpath d='M84 70 C60 50 30 52 10 66 C34 56 58 60 82 74Z M84 70 C70 40 50 26 26 22 C50 34 68 50 82 74Z M86 70 C96 40 116 26 142 26 C118 36 102 50 88 74Z M86 70 C110 54 140 56 160 70 C136 62 112 64 88 76Z'/%3E%3Cpath d='M310 200 C312 160 318 125 330 90 L336 92 C326 125 320 160 320 200Z'/%3E%3Cpath d='M332 90 C312 72 288 74 270 86 C290 78 312 82 330 94Z M332 90 C322 64 304 52 284 48 C304 60 318 74 330 94Z M334 90 C342 64 360 52 382 52 C362 62 348 74 336 94Z M334 90 C354 76 378 78 396 90 C376 84 356 86 336 96Z'/%3E%3C/g%3E%3C/svg%3E") center bottom/720px 200px repeat-x;opacity:.9}
+.lg-gg{position:absolute;right:3%;bottom:4%;opacity:.9;filter:drop-shadow(0 0 24px rgba(255,79,139,.6))}.lg-gg .brpic{--s:220px!important;width:220px;height:220px}
+.lg-ball{position:absolute;left:4%;bottom:8%;animation:lgb 2.4s ease-in-out infinite}.lg-ball .i{width:90px;height:90px}.lg-ball.b2{left:auto;right:30%;top:14%;bottom:auto;animation-duration:3.1s}.lg-ball.b2 .i{width:54px;height:54px}
+@keyframes lgb{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px) rotate(180deg)}}
+body.lite .thdeco{display:none}
+.thlock{opacity:.6}.thlock .i{width:16px;height:16px}
+.ivitems{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.35)}.ivitems b{display:flex;align-items:center;gap:6px}.ivitems small{color:#e3cfa6}.ivitems .btn{margin-left:auto;padding:4px 12px;min-height:32px}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1160,7 +1187,7 @@ HELP.slice(6).forEach(h=>A('h25_'+h.id,h.n+' squad','Own 25 '+h.n+'.',h.ic,s=>(s
 A('r2','Eternal','Rebirth 25 times.','infinity',s=>s.reb>=25);
 A('perk1','Star shopper','Buy your first star perk.','star',s=>Object.keys(s.perks).length>=1);
 A('perkAll','Fully starred','Buy every star perk.','glowing-star',s=>PERKS.every(p=>s.perks[p.id]));
-const KTOK_ODDS=3000;
+const KTOK_ODDS=3000,PIRATE_ODDS=7500;
 A('ktokLuck','1 in 3,000','Find a Kevin Token by clicking the coin.','kcoin',s=>s.ktokFinds>=1);
 A('sec_tiktok','How do you know this???','Found the secret TikTok code.','exploding-head',s=>!!(s.secret&&s.secret.sec_tiktok));ACH[ACH.length-1].secret=1;
 A('sec_gio','You saved gio from gta 6','Found the secret Gio code.','video-game',s=>!!(s.secret&&s.secret.sec_gio));ACH[ACH.length-1].secret=1;
@@ -1325,8 +1352,9 @@ function renderPane(quiet){
  else if(tab=='stats'){const m=Math.floor((Date.now()-S.start)/60000);h=H('bar-chart','Stats','Your coin empire in numbers.')+[['Coins right now',big(S.coins)],['Coins this run',big(S.run)],['All-time coins',big(S.total)],['Coins per second',dec(cps())],['Coins per click',dec(clickBase())],['Coin clicks',NF.format(S.clicks)],['Critical clicks',NF.format(S.crits)],['Crit chance',Math.round(critChance()*100)+'%'],['Crit power','x'+critPow()],['Max combo','x'+comboMax().toFixed(2)],['Click upgrades',UPS.filter(u=>u.click&&has(u.id)).length+' / 50'],['Best combo','x'+S.maxCombo.toFixed(1)],['Golden stars caught',NF.format(S.golds)],['Presents opened',NF.format(S.gifts)],['Helpers owned',NF.format(helpersOwned())],['Upgrades bought',Object.keys(S.ups).length+' / '+UPS.length],['Trophies',achCount()+' / '+ACH.length],['Rebirth stars',S.stars],['Stars to spend',starsAvail()],['Star perks',Object.keys(S.perks).length+' / '+PERKS.length],['Daily streak',S.streak+' day'+(S.streak==1?'':'s')],['Playing for',m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min']].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join('')}
  else{S.afk=Object.assign({sp:0,mode:'always',stars:true,snd:false},S.afk||{});h=H('gear','Options','Your game saves in this browser automatically.')+
   `${online?`<div class="row">${IMG('waving-hand',44)}<div><h3>Account</h3><p>${acct?'Logged in as '+esc(S.name):'Not logged in'}</p></div>${acct?'<button class="btn ghost" id="logout">Log out</button>':'<button class="btn" id="login">Log in</button>'}</div>`:`<div class="row">${IMG('waving-hand',44)}<div><h3>Username</h3><p>${S.name?esc(S.name):'Not picked yet'}</p></div><button class="btn ghost" id="rename">${S.name?'Change':'Pick'}</button></div>`}
-  <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':S.theme=='glass'?'Liquid Glass: frosted glass, Apple font, blue bloom':S.theme=='lite'?'Low performance: plain and fast':'Normal: night sky and gold'}</p></div><span></span></div>
-  <div class="afkopts thopts">${[['normal','Normal'],['roblox','Roblox'],['glass','Glass'],['lite','Low performance']].map(([k,n])=>`<button class="btn${S.theme==k?'':' ghost'}" data-theme="${k}" aria-pressed="${S.theme==k}">${n}</button>`).join('')}</div>
+  <div class="row">${IMG('video-game',44)}<div><h3>Theme</h3><p>${S.theme=='roblox'?'Roblox style: studs, bright colours, chunky text':S.theme=='glass'?'Liquid Glass: frosted glass, Apple font, blue bloom':S.theme=='lite'?'Low performance: plain and fast':S.theme=='pirate'?'Pirate: treasure gold, dark wood, the open sea':S.theme=='logan'?'Logan: Vice-style neon sunset, basketball and Ginger Gerat':'Normal: night sky and gold'}</p></div><span></span></div>
+  <div class="afkopts thopts">${[['normal','Normal'],['roblox','Roblox'],['glass','Glass'],['lite','Low performance'],['logan','Logan'],['pirate','Pirate']].map(([k,n])=>themeOwned(k)?`<button class="btn${S.theme==k?'':' ghost'}" data-theme="${k}" aria-pressed="${S.theme==k}">${n}</button>`:`<button class="btn ghost thlock" data-themelock="${k}" title="Find a Pirate Shop Token by clicking the coin">${IMG('locked',16)}${n}</button>`).join('')}</div>
+  ${S.oldGame?`<div class="row">${IMG('video-game',44)}<div><h3>Old game</h3><p>The first kevltn Clicker with the old options (own save)</p></div><a class="btn" href="old.html">Play</a></div>`:''}
   <div class="row">${IMG('key',44)}<div><h3>Redeem a code</h3><p>${online?'Type a code and press Redeem.':'Codes work once online mode is set up.'}</p></div><span></span></div>
   <div class="flexb" style="margin:0 0 10px"><input id="codeIn" type="password" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code…" style="flex:1"><button class="btn" id="codeGo">Redeem</button></div>
   <div class="row afkrow">${IMG('robot',44)}<div><h3>AFK clicking</h3><p>${afkOn()?'Clicking for you right now':S.afk.sp?(S.afk.mode=='idle'?'Starts after 30 seconds of no clicking or typing':'Clicks the coin for you'):'Clicks the coin for you while you are away'}</p></div><div class="afkbtns">${AFK_SP.map((v,i)=>`<button class="btn${S.afk.sp==i?'':' ghost'}" data-afksp="${i}" aria-pressed="${S.afk.sp==i}">${i?v+'/s':'Off'}</button>`).join('')}</div></div>
@@ -1371,6 +1399,7 @@ function hit(x,y,auto){if(blocked||Date.now()<frozenTil)return;
  if(S.clicks==0)$('hint').classList.add('gone');
  const now=performance.now();combo=now-lastClick<650?Math.min(comboMax(),combo+.05):Math.max(1,combo-.5);lastClick=now;S.maxCombo=Math.max(S.maxCombo,+combo.toFixed(2));
  const crit=Math.random()<critChance(),v=perClick()*(crit?critPow():1);S.coins+=v;S.total+=v;S.run+=v;S.clicks++;if(crit)S.crits++;
+ if(!auto&&!(S.items&&S.items.pirate)&&Math.random()<luck()/PIRATE_ODDS){S.items=S.items||{};S.items.pirate=1;save();push();pirateFound();logEv('Found a Pirate Shop Token by clicking!')}
  if(!auto&&Math.random()<luck()/KTOK_ODDS){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
  pop(x,y,(crit?'CRIT! +':'+')+short(v),crit);if(!auto||Math.random()<.15)sfx(crit?'crit':'click');spray(x,y,crit?12:3+Math.round(combo));
  const c=$('coin');if(G&&!LITE()){const r=c.getBoundingClientRect(),tx=(x-r.left)/r.width-.5,ty=(y-r.top)/r.height-.5;G.fromTo(c,{scale:crit?.84:.9,rotationY:tx*34,rotationX:-ty*34},{scale:1,rotationX:0,rotationY:0,duration:.55,ease:'elastic.out(1.1,.45)',overwrite:true});if(crit&&!S.still)G.fromTo('#stage',{x:-8},{x:0,duration:.45,ease:'elastic.out(1,.25)',overwrite:true})}else{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),80)}
@@ -1431,7 +1460,8 @@ $('pane').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  else if(b.id=='codeGo')redeem($('codeIn').value);
  else if(b.id=='rename')askName(true);
  else if(b.id=='logout')logout();
- else if(b.dataset.theme){setTheme(b.dataset.theme);save();renderPane(true);toast({roblox:'Roblox theme on!',glass:'Liquid Glass theme on!',lite:'Low performance mode on',normal:'Normal theme on'}[S.theme],'video-game')}
+ else if(b.dataset.themelock){toast('Locked: find a Pirate Shop Token by clicking the coin to unlock the Pirate theme','locked');sfx('no')}
+ else if(b.dataset.theme){setTheme(b.dataset.theme);save();renderPane(true);toast({roblox:'Roblox theme on!',glass:'Liquid Glass theme on!',lite:'Low performance mode on',pirate:'Pirate theme on! Arr!',logan:'Logan theme on!',normal:'Normal theme on'}[S.theme],'video-game')}
  else if(b.id=='login')showAuth('in');
  else if(b.id=='snd'){S.mute=!S.mute;renderPane();save();sfx('buy')}
  else if(b.id=='motion'){S.still=!S.still;document.body.classList.toggle('still',S.still||LITE());if(G)S.still||LITE()?G.globalTimeline.pause():G.globalTimeline.resume();renderPane();save()}
@@ -1515,9 +1545,11 @@ function applyMsg(m){if(!m||typeof m!='object')return;const a=Number(m.a)||0;let
   case 'ktoken':S.ktoken=a<0?9e15:Math.max(Date.now(),S.ktoken)+a*60000;kevinPopup(a);logEv('Got a Kevin Token ('+tokTxt(a)+')');break;
   case 'clickx':{const mi=Math.max(1,Math.min(1440,Number(m.min)||5)),x=Math.max(2,Math.min(100,a||2));S.cb={m:x,end:Math.max(Date.now(),S.cb&&S.cb.m==x?S.cb.end:0)+mi*60000};t='x'+x+' clicks for '+mi+' min!';ic='index-pointing-up';break}
   case 'up1':{const u=UPMAP[m.u];if(!u)return;S.ups[u.id]=1;t='Free upgrade: '+u.n+'!';ic=u.ic;break}
+  case 'oldgame':{S.oldGame=1;save();t='The OLD kevltn Clicker is unlocked! Open it from Options';ic='video-game';setTimeout(()=>showModal('Old game unlocked',`<p class="sub">You found the very first version of kevltn Clicker, with the old options. It has its own save, so your real game is safe.</p>`,[['Play it now',()=>{location.href='old.html'}],['Later',()=>1,'ghost']]),400);break}
   case 'party':{const mi=Math.max(1,Math.min(1440,Number(m.min)||5)),x=Math.max(2,Math.min(100,a||2));S.party=Math.max(Date.now(),S.party||0)+mi*60000;S.cb={m:x,end:Math.max(Date.now(),S.cb&&S.cb.m==x?S.cb.end:0)+mi*60000};t='RAINBOW PARTY! x'+x+' clicks for '+mi+' min';ic='party-popper';break}
   case 'trophy':{if(m.id!='sec_tiktok'&&m.id!='sec_gio')return;S.secret[m.id]=1;sfx('quest');break}
   case 'rename':{logout(true);return}
+  case 'pirate':S.items=S.items||{};if(!S.items.pirate){S.items.pirate=1;save();setTimeout(pirateFound,300)}t='You got a Pirate Shop Token';ic='anchor';break;
   case 'unktoken':S.ktoken=0;t='Your Kevin Token was taken away';ic='locked';break;
   case 'reset':{const n=S.name,th=S.theme;S=fresh();S.name=n;S.theme=th;setTimeout(push,50);t='An admin reset your game';ic='wastebasket';break}
   case 'notify':showModal('Message from '+String(m.by||'admin').slice(0,20),'<p>'+esc(String(m.msg||'').slice(0,200))+'</p>');logEv('Got a message');break;
@@ -1761,6 +1793,7 @@ function openInv(){let e=$('brinv');if(!e){e=document.createElement('div');e.id=
   e.addEventListener('click',ev=>{const t=ev.target;if(t===e||t.closest('[data-iv=close]')){e.hidden=true;clearInterval(invT);return}
    const f=t.closest('[data-ivf]');if(f){invF=f.dataset.ivf;invDraw();return}const so=t.closest('[data-ivs]');if(so){invS=so.dataset.ivs;invDraw();return}
    const sl=t.closest('[data-ivsell]');if(sl){sellBr(sl.dataset.ivsell);invDraw();return}const sa=t.closest('[data-ivsellall]');if(sa){const k=sa.dataset.ivsellall;let n=brN(k)-1;while(n-->0)sellBr(k);invDraw();return}
+   if(t.closest('[data-ivpt]')){setTheme('pirate');save();renderPane(true);toast('Pirate theme on! Arr!','anchor');return}
    const d=t.closest('[data-ivdice]');if(d){colorDice(d.dataset.ivdice);return}const ix=t.closest('[data-ivix]');if(ix){e.hidden=true;clearInterval(invT);openIndex();idxSel=ix.dataset.ivix;idxDraw()}});
   e.addEventListener('input',ev=>{if(ev.target.id=='ivQ'){invQ=ev.target.value;invDraw(true)}})}
  e.hidden=false;invDraw();clearInterval(invT);invT=setInterval(()=>{if(e.hidden){clearInterval(invT);return}const g=JSON.stringify(S.brs||{});if(g!==invSig)invDraw(true)},500)}
@@ -1772,6 +1805,7 @@ function invDraw(keep){const e=$('brinv');if(!e||e.hidden)return;invSig=JSON.str
  const chip=(k,lab,n,col)=>`<button data-ivf="${k}" class="${invF==k?'on':''}" style="--rc:${col}">${lab} <small>${n}</small></button>`;
  e.innerHTML=`<div class="ixbox ivbox"><header><h2>${IMG('brain',28)}Inventory</h2><button class="ixx" data-iv="close" aria-label="Close">✕</button></header>
  <div class="ivstats"><div><span>Brainrots</span><b class="num">${NF.format(tot)}</b></div><div><span>Different</span><b class="num">${all.length}</b></div><div><span>Coins per second</span><b class="num">+${short(cps)}/s</b></div><div><span>Total worth</span><b class="num">≈ ${gmTxt(gm)} G&M</b></div></div>
+ ${S.items&&S.items.pirate?`<div class="ivitems"><span>Items:</span><b>${IMG('anchor',20)}Pirate Shop Token</b><small>Pirate theme unlocked</small><button class="btn ghost" data-ivpt="1">Use theme</button></div>`:''}
  <input id="ivQ" placeholder="Search your brainrots…" value="${esc(invQ)}" autocomplete="off">
  <div class="ixtabs">${chip('all','All',all.length,'#e5e7eb')}${rs.map(r=>chip(r.k,r.n,all.filter(([k])=>bOf(k).r.k==r.k).length,r.col=='#111'?'#e5e7eb':r.col)).join('')}${chip('mut','Mutated',all.filter(([k])=>cOf(k)).length,'#ff3df5')}${chip('tr','Traits',all.filter(([k])=>tOf(k).length).length,'#facc15')}${chip('dup','Duplicates',all.filter(([k,n])=>n>1).length,'#67e8f9')}</div>
  <div class="ivsort">Sort: ${[['value','Value'],['rarity','Rarity'],['name','Name'],['count','Amount']].map(([k,n])=>`<button data-ivs="${k}" class="${invS==k?'on':''}">${n}</button>`).join('')}</div>
@@ -2041,7 +2075,7 @@ function abAct(v){const [g,k]=v.split(':');
 // ----- admin -----
 let roles={},pins={};
 const ROLE=id=>roles[id]==='owner'?'Owner':roles[id]?'Admin':'Player';
-const ACTS=[['coins','Give coins','money-bag'],['setcoins','Set coins','coin'],['stars','Give stars','star'],['ups','Give all upgrades','magic-wand'],['max','Max out everything','crown'],['ktoken','Give Kevin Token','kcoin'],['unktoken','Take Kevin Token','locked'],['notify','Notify','bell'],['kick','Kick','boxing-glove'],['ban','Ban / Unban','shield'],['reset','Reset save','wastebasket'],['pin','Change PIN','key'],['rmplayer','Delete account','locked'],['admin','Give / remove admin','key']];
+const ACTS=[['coins','Give coins','money-bag'],['setcoins','Set coins','coin'],['stars','Give stars','star'],['ups','Give all upgrades','magic-wand'],['max','Max out everything','crown'],['ktoken','Give Kevin Token','kcoin'],['unktoken','Take Kevin Token','locked'],['pirate','Give Pirate Shop Token','anchor'],['notify','Notify','bell'],['kick','Kick','boxing-glove'],['ban','Ban / Unban','shield'],['reset','Reset save','wastebasket'],['pin','Change PIN','key'],['rmplayer','Delete account','locked'],['admin','Give / remove admin','key']];
 const nope=()=>toast('Not allowed','locked');
 function sendTo(id,m,label){return db.ref('inbox/'+id).push(Object.assign({by:S.name||'kevltn',t:TS()},m)).then(()=>{if(label){toast(label,'check-mark-button');logEv(label)}},nope)}
 function everyone(m,label){const ids=Object.keys(players);if(!ids.length)return toast('No players yet','locked');
@@ -2055,6 +2089,7 @@ function act(k){const id=sel,p=players[id];if(!p)return;const nm=String(p.name||
  else if(k=='max')sendTo(id,{k},'Maxed out '+nm);
  else if(k=='ktoken')tokAsk(nm,a=>sendTo(id,{k,a},'Gave '+nm+' a Kevin Token'));
  else if(k=='unktoken')sendTo(id,{k},'Took '+nm+"'s Kevin Token");
+ else if(k=='pirate')sendTo(id,{k},'Gave '+nm+' a Pirate Shop Token');
  else if(k=='notify')ask('Message '+nm,'They see this as a popup.','text',t=>sendTo(id,{k,msg:t},'Messaged '+nm));
  else if(k=='kick')ask('Kick '+nm,'Reason (they see this):','text',t=>sendTo(id,{k,msg:t},'Kicked '+nm));
  else if(k=='ban'){const on=!bans[id];showModal((on?'Ban ':'Unban ')+nm+'?',on?'<p>They stay locked out of the game until you unban them.</p>':'<p>They can play again.</p>',[[on?'Ban':'Unban',()=>{db.ref('bans/'+id).set(on||null).then(()=>{toast((on?'Banned ':'Unbanned ')+nm,'shield');logEv((on?'Banned ':'Unbanned ')+nm)},nope)},on?'red':''],['Cancel',()=>1,'ghost']])}
@@ -2134,7 +2169,7 @@ function lbHtml(){if(!online)return `<div class="empty">${IMG('1st-place-medal',
  const MED=['1st-place-medal','military-medal','sports-medal'];
  return lb.map(([id,p],i)=>`<div class="lbrow${id==acct?' me':''}"><span class="rk">${i<3?IMG(MED[i],30):'#'+(i+1)}</span>${av(p.name)}<b>${esc(p.name)}${id==acct?' (you)':''}</b><span class="num">${short(p.total||0)}</span></div>`).join('')+(lb.some(x=>x[0]==acct)?'':`<p class="sub" style="margin-top:10px">You have ${short(S.total)} coins. Keep clicking to make the top 25!</p>`)}
 // built-in codes are stored only as hashes, so nobody can read them in the page source
-const BUILTIN={"d7f5a498b14eae42718542a0e54c8067e47ace9f37d623ea2e11a40cadf28dd7":{"k":"clickx","a":7,"min":5},"360f7661cedbdfc720a010ab295e3f7afb3ae89df5a3987df32b07a9ba3f47a4":{"k":"up1","u":"m1"},"c9b2f4b782381c4806427c4a04f70bfdb6e09e9b712cefdd27ac12c328bbdc2b":{"k":"party","a":9,"min":5},"28c8ca6c69607078aa49a865fd34b6c67fe3c77eff27e506f2720facbe52b63b":{"k":"coins","a":1000},"62049f114824927e30ca9c9b235493a9241e58b16af17943a33fc835a85f8f10":{"k":"trophy","id":"sec_tiktok"},"328c180af66287439f4c26337cabddd36414f880f0d968b1cb696866ee28bf1e":{"k":"trophy","id":"sec_gio"}};
+const BUILTIN={"d7f5a498b14eae42718542a0e54c8067e47ace9f37d623ea2e11a40cadf28dd7":{"k":"clickx","a":7,"min":5},"360f7661cedbdfc720a010ab295e3f7afb3ae89df5a3987df32b07a9ba3f47a4":{"k":"up1","u":"m1"},"c9b2f4b782381c4806427c4a04f70bfdb6e09e9b712cefdd27ac12c328bbdc2b":{"k":"party","a":9,"min":5},"28c8ca6c69607078aa49a865fd34b6c67fe3c77eff27e506f2720facbe52b63b":{"k":"coins","a":1000},"62049f114824927e30ca9c9b235493a9241e58b16af17943a33fc835a85f8f10":{"k":"trophy","id":"sec_tiktok"},"328c180af66287439f4c26337cabddd36414f880f0d968b1cb696866ee28bf1e":{"k":"trophy","id":"sec_gio"},"7bf9ae95b36169737692a24f223a4572bdbed62bdd2aacee57781fd7bc0298ae":{"k":"oldgame"}};
 async function redeem(raw){const c=String(raw||'').trim();if(!c)return;
  try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kevltn:'+c.toUpperCase().replace(/\s/g,'')));const hx=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');const bc=BUILTIN[hx];
   if(bc){const k=hx.slice(0,12);if(S.used[k]){toast('You already used that code','locked');sfx('no');return}S.used[k]=1;$('codeIn').value='';logEv('Redeemed a secret code');applyMsg(Object.assign({by:'code'},bc));return}}catch(e){}
@@ -2210,7 +2245,7 @@ function renderExtras(){
  renderFeed();
  // PC-only cards
  if(innerWidth>1350){const now=Date.now(),cd=t=>{const x=Math.max(0,Math.ceil((t-now)/1000));return x>=3600?Math.floor(x/3600)+'h '+Math.floor(x%3600/60)+'m':Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-  const ms=musNow+'|'+(window.SONGS?1:0);if($('xMus')._s!==ms){$('xMus')._s=ms;$('xMus').innerHTML=`<div class="xnow">${IMG(musNow>=0?'speaker-high-volume':'muted-speaker',30)}<b>${musNow>=0?esc(SONGS[musNow][0]):'Nothing playing'}</b></div><div class="xm"><button class="btn" data-xm="shuf">Shuffle</button><button class="btn" data-xm="next"${musNow<0?' disabled':''}>Next</button><button class="btn ghost" data-xm="${musNow>=0?'stop':'open'}">${musNow>=0?'Stop':'All songs'}</button></div>`}
+  const ms=musNow+'|'+(window.SONGS?1:0);if($('xMus')&&$('xMus')._s!==ms){$('xMus')._s=ms;$('xMus').innerHTML=`<div class="xnow">${IMG(musNow>=0?'speaker-high-volume':'muted-speaker',30)}<b>${musNow>=0?esc(SONGS[musNow][0]):'Nothing playing'}</b></div><div class="xm"><button class="btn" data-xm="shuf">Shuffle</button><button class="btn" data-xm="next"${musNow<0?' disabled':''}>Next</button><button class="btn ghost" data-xm="${musNow>=0?'stop':'open'}">${musNow>=0?'Stop':'All songs'}</button></div>`}
   const qs=QUESTS.filter(q=>!S.claimed[q.id]).slice(0,4);
   $('xQuest').innerHTML=qs.length?qs.map(q=>{const v=Math.min(qv(q)||0,q.need),pc=Math.floor(v/q.need*100);return `<div class="qrow"><div>${IMG(q.ic,22)}<b>${esc(q.n)}</b><span>${pc>=100?'Claim!':pc+'%'}</span></div><div class="qbar${pc>=100?' done':''}"><i style="width:${pc}%"></i></div></div>`}).join('')+'<p class="sub" style="margin-top:8px">Claim rewards in the Quests tab.</p>':'<p class="sub">Every quest done. Legend!</p>';
   const B=[];if(abEnd>now)B.push(['fire','ADMIN ABUSE',cd(abEnd)]);if(boostG&&boostG.end>now+skew)B.push(['high-voltage','Global x'+boostG.mult+' clicks',cd(boostG.end-skew)]);if(S.cb&&S.cb.end>now)B.push(['index-pointing-up','x'+S.cb.m+' clicks',cd(S.cb.end)]);
@@ -2260,7 +2295,9 @@ function emoize(root){if(!document.body.classList.contains('glass'))return;const
   const sp=document.createElement('span');sp.className=cls;sp.setAttribute('aria-hidden','true');sp.style.fontSize=Math.round(sz*.82)+'px';sp.textContent=EMO[n];im.after(sp)})}
 new MutationObserver(ms=>{if(!document.body.classList.contains('glass'))return;for(const m of ms)m.addedNodes.forEach(nd=>{if(nd.nodeType==1&&!nd.classList.contains('emo'))emoize(nd)})}).observe(document.body,{childList:true,subtree:true});
 const LITE=()=>S.theme=='lite';
-function setTheme(t){S.theme=t=='roblox'||t=='glass'||t=='lite'?t:'normal';const r=S.theme=='roblox';document.body.classList.toggle('lite',LITE());document.body.classList.toggle('still',S.still||LITE());if(G){LITE()||S.still?G.globalTimeline.pause():G.globalTimeline.resume()}document.body.classList.toggle('rbx',r);document.body.classList.toggle('glass',S.theme=='glass');emoize(document);const src=r?'img/kcoin-rbx.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
+const THEMES=['normal','roblox','glass','lite','pirate','logan'];
+const themeOwned=t=>t!='pirate'||!!(S.items&&S.items.pirate);
+function setTheme(t){S.theme=THEMES.includes(t)&&themeOwned(t)?t:'normal';document.body.classList.toggle('pirate',S.theme=='pirate');document.body.classList.toggle('logan',S.theme=='logan');themeDeco();const r=S.theme=='roblox';document.body.classList.toggle('lite',LITE());document.body.classList.toggle('still',S.still||LITE());if(G){LITE()||S.still?G.globalTimeline.pause():G.globalTimeline.resume()}document.body.classList.toggle('rbx',r);document.body.classList.toggle('glass',S.theme=='glass');emoize(document);const src=r?'img/kcoin-rbx.png':'img/kcoin.webp';document.querySelectorAll('#coin img,.brand img').forEach(i=>i.src=src)}
 // ---------- AFK clicking (Options) ----------
 const AFK_SP=[0,2,5,10,15];let afkIdle=Date.now(),afkLast=performance.now(),afkAcc=0,afkWas=false;
 S.afk=Object.assign({sp:0,mode:'always',stars:true,snd:false},S.afk||{});
@@ -2282,7 +2319,8 @@ const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+'
 let tevLastSlot=null,tevLastTick=0;
 function tevBanner(){const ev=tevNow();let b=$('tevBar');if(!b){b=document.createElement('div');b.id='tevBar';b.className='tevbar';document.body.appendChild(b)}
  b.hidden=!ev.on;if(ev.on)b.innerHTML=`${IMG(ev.tr.ic,22)}<b>${esc(ev.tr.n)} trait event</b><span>${ev.tr.m}× · your brainrots can get it</span><em class="num">${mmss(ev.left)}</em>`;
- const nx=$('tevNext');if(nx)nx.textContent=ev.on?`${ev.tr.n} trait event is on: ${mmss(ev.left)} left`:`Next trait event in ${mmss(ev.next)}`}
+ const nx=$('tevNext');if(nx)nx.textContent=ev.on?`${ev.tr.n} trait event is on: ${mmss(ev.left)} left`:`Next trait event in ${mmss(ev.next)}`;
+ const xt=$('xTev');if(xt)xt.innerHTML=ev.on?`<div class="xnow">${IMG(ev.tr.ic,30)}<b>${esc(ev.tr.n)} (${ev.tr.m}×)</b></div><p class="sub">Your brainrots can get it for ${mmss(ev.left)} more.</p>`:`<div class="xnow">${IMG('dna',30)}<b>Next event in ${mmss(ev.next)}</b></div><p class="sub">Every 10 minutes a random trait runs for 5 minutes.</p>`}
 setInterval(()=>{const ev=tevNow();tevBanner();if(!ev.on)return;
  if(tevLastSlot!==ev.slot){tevLastSlot=ev.slot;tevLastTick=Date.now();toast(ev.tr.n+' trait event started! For 5 minutes your brainrots can get '+ev.tr.n+' ('+ev.tr.m+'×)',ev.tr.ic);sfx('quest');return}
  if(Date.now()-tevLastTick<TEV_TICK)return;tevLastTick=Date.now();if(document.hidden&&Math.random()<.5)return;
@@ -2503,10 +2541,24 @@ renderStore();renderPane();renderBuffs();lastSig='';renderStoreSoft();afkPill();
 if(G){G.from('.reveal-item',{y:22,opacity:0,duration:.6,stagger:.1,ease:'power2.out',clearProps:'transform,opacity'});
  G.from('.store .bld',{x:20,opacity:0,duration:.45,stagger:.05,delay:.4,ease:'power2.out',clearProps:'transform,opacity'});
  if(S.still||LITE())G.globalTimeline.pause()}
+// ---------- Pirate Shop Token (real one!): found by clicking, unlocks the Pirate theme ----------
+function pirateFound(){document.querySelectorAll('.abpir').forEach(x=>x.remove());abHot('m12');
+ const e=overlay('abpir',`<div class="pirbox"><div class="pirrays"></div><div class="pircoin"><div class="pirface">${IMG('anchor',70)}<b>PIRATE</b></div><div class="pirface back">${IMG('crossed-swords',70)}<b>SHOP</b></div></div><small>YOU FOUND A REAL</small><h2>PIRATE SHOP TOKEN</h2><p>It's in your Inventory, and the <b>Pirate theme</b> is unlocked. Arr!</p><div class="dbtns"><button class="btn" data-pt="on">Use Pirate theme</button><button class="btn ghost" data-pt="x">Later</button></div></div>`);
+ burst();burst();sfx('gold');e.addEventListener('click',ev=>{const b=ev.target.closest('[data-pt]');if(!b)return;if(b.dataset.pt=='on'){setTheme('pirate');save();renderPane(true);toast('Pirate theme on! Arr!','anchor')}e.remove()})}
+// background decorations for the themed looks
+function themeDeco(){document.querySelectorAll('.thdeco').forEach(x=>x.remove());if(S.theme!='logan'&&S.theme!='pirate')return;const d=document.createElement('div');d.className='thdeco '+S.theme;d.setAttribute('aria-hidden','true');
+ if(S.theme=='logan'){const g=typeof BRMAP!=='undefined'&&BRMAP.xgingergerat;d.innerHTML=`<div class="lg-sun"></div><div class="lg-palms"></div><div class="lg-gg">${g?brPic(g,220):''}</div><div class="lg-ball">${IMG('basketball',90)}</div><div class="lg-ball b2">${IMG('basketball',54)}</div>`}
+ else d.innerHTML=`<div class="pr-moon"></div><div class="pr-sea"></div><div class="pr-ship">${IMG('anchor',70)}</div>`;
+ document.body.prepend(d)}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='1.7';
+const GAME_VERSION='1.8';
 const UPDATES=[
+ {v:'1.8',title:'Update 1.8 is here!',items:[
+  ['basketball','Logan theme: neon sunset, palm trees, basketballs and Ginger Gerat (Options → Theme)'],
+  ['anchor','Pirate Shop Tokens are REAL now: find one by clicking to unlock the Pirate theme'],
+  ['video-game','Secret code for the very first version of the game. Can you find it?'],
+  ['dna','The Music tab is gone; the PC side panel shows the trait event instead']]},
  {v:'1.7',title:'Update 1.7 is here!',items:[
   ['crown','Chess animations: pieces slide, captures pop, CHECK! shakes the king, checkmate topples it'],
   ['sparkles','Brilliant moves!! Sacrifice a piece and still play the best move to get the teal !! badge']]},
