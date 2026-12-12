@@ -473,7 +473,7 @@ body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.5</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.6</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -1018,6 +1018,7 @@ body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:
 .chsvg{width:92%;height:92%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .chset{display:flex;align-items:center;gap:6px;font-size:13px;color:#c9c6bf}.chset .btn{padding:4px 12px;min-height:32px;font-size:13px}
 .chcredit{font-size:10px;color:#77746e}
+.chstake{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chstake div{background:#2f2d29;border-radius:8px;padding:8px 10px}.chstake small{display:block;color:#9e9b96;font-size:12px}.chstake b{font-size:13px}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1774,9 +1775,13 @@ function brPane(){setTimeout(idxLoad,0);const own=brAll().sort((a,b)=>(bOf(b[0])
 let trOut={};try{trOut=JSON.parse(lsGet('kv-trout')||'{}')}catch(e){}
 const trShown={},trQ=[];let trBusy=false;const saveTr=()=>lsSet('kv-trout',JSON.stringify(trOut));
 const brList=m=>Object.entries(m||{}).filter(([id,n])=>bOf(id)&&n>0).map(([id,n])=>`${n>1?n+'× ':''}${bName(id)}`).join(', ')||'nothing';
-function trStart(nk,L){L('trades/'+nk,'child_added',s=>{const t=s.val();if(t&&t.st=='pending'&&!trShown[s.key]){trShown[s.key]=1;trQ.push([s.key,t]);nextTrade()}});Object.keys(trOut).forEach(watchTrade)}
+function trStart(nk,L){setTimeout(chResume,2500);L('trades/'+nk,'child_added',s=>{const t=s.val();if(t&&t.st=='pending'&&!trShown[s.key]){trShown[s.key]=1;trQ.push([s.key,t]);nextTrade()}});Object.keys(trOut).forEach(watchTrade)}
 function watchTrade(id){const o=trOut[id];if(!o||o.from!==acct)return;const r=db.ref('trades/'+o.to+'/'+id);
  r.on('value',s=>{const v=s.val();if(!v){if(o.done){r.off();delete trOut[id];saveTr()}return}
+  if(o.chess&&(v.st=='accepted'||v.st=='declined')){r.off();delete trOut[id];saveTr();r.remove().catch(()=>{});
+   if(v.st=='accepted'){toast(o.toName+' accepted your chess duel! Good luck.','crown');sfx('quest');if(!CH||!CH.on||CH.on.gid!=o.chess.gid)openChess({gid:o.chess.gid,me:'w',oppName:o.toName,mine:o.give,theirs:o.want})}
+   else{for(const [k,n] of Object.entries(o.give||{}))brAdd(k,n);save();push();db.ref('games/'+o.chess.gid).remove().catch(()=>{});const G=chGames();delete G[o.chess.gid];chSaveGames(G);toast(o.toName+' declined your chess duel. Your bet is back.','locked');if(CH&&CH.on&&CH.on.gid==o.chess.gid)chClose()}
+   if(tab=='br')renderPane(true);return}
   if(v.st=='accepted'&&o.duel){r.off();const faces=duelRoll(+v.seed||0),won=duelWin(faces)==o.duel.col;delete trOut[id];saveTr();r.remove().catch(()=>{});
    duelShow(faces,o.duel.col,o.toName,won,won?brList(o.want):brList(o.give),()=>{if(won){for(const [k,n] of Object.entries(o.give||{}))brAdd(k,n);for(const [k,n] of Object.entries(o.want||{}))brAdd(k,n)}save();push();logEv((won?'Won':'Lost')+' a dice duel vs '+o.toName)});return}
   if(v.st=='accepted'){r.off();for(const [k,n] of Object.entries(o.want||{}))brAdd(k,n);save();push();delete trOut[id];saveTr();r.remove().catch(()=>{});paySound();payDone(null,'Trade done','with '+o.toName);logEv('Traded with '+o.toName);if(tab=='br')renderPane(true)}
@@ -1795,6 +1800,12 @@ function openTrade(){if(!db||!acct)return toast('Log in first to trade','locked'
    const p=(lb.find(x=>x[0]==to)||[])[1]||{},toName=p.name||to,ref=db.ref('trades/'+to).push();
    ref.set({from:acct,name:S.name||acct,give,want,t:TS(),st:'pending'}).then(()=>{for(const [k,n] of Object.entries(give))brAdd(k,-n);save();push();trOut[ref.key]={from:acct,to,toName,give,want};saveTr();watchTrade(ref.key);toast('Trade sent to '+toName,'crossed-swords');logEv('Sent a trade to '+toName);if(tab=='br')renderPane(true)},()=>toast('Trading is not switched on yet','locked'))}],['Cancel',()=>1,'ghost']]);draw()}
 function nextTrade(){if(trBusy||!trQ.length||!$('modal').hidden||document.querySelector('.kpay')||document.querySelector('.duelov'))return;const [id,t]=trQ.shift();trBusy=true;const nm=String(t.name||t.from).slice(0,20);
+ if(t.chess){const gid=String(t.chess.gid||''),tc=+t.chess.tc||5;
+  return showModal('Chess duel from '+nm,`<p class="sub">${esc(nm)} wants to play chess for brainrots. You play <b>black</b>, ${tc} minutes each. The winner gets both bets; a draw gives them back.</p><div class="trcols"><div><h4>${esc(nm)} bets</h4><p>${esc(brList(t.give))}</p></div><div><h4>You bet</h4><p>${esc(brList(t.want))}</p></div></div>`,
+  [['Play!',()=>{trBusy=false;for(const [k,n] of Object.entries(t.want||{}))if(brN(k)<n){toast('You don\'t have those brainrots anymore','locked');db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});return true}
+    db.ref('trades/'+acct+'/'+id).update({st:'accepted'}).then(()=>db.ref('games/'+gid).update({st:'live',start:TS()})).then(()=>{for(const [k,n] of Object.entries(t.want||{}))brAdd(k,-n);save();push();
+     const G=chGames();G[gid]={me:'b',oppName:nm,mine:t.want,theirs:t.give};chSaveGames(G);logEv('Started a chess duel vs '+nm);openChess({gid,me:'b',oppName:nm,mine:t.want,theirs:t.give})},()=>toast('Could not start the chess duel','locked'))}],
+   ['Decline',()=>{trBusy=false;db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});toast('Chess duel declined','locked');setTimeout(nextTrade,400)},'ghost']])}
  if(t.duel){const their=t.duel.col=='blue'?'blue':'red',mine=their=='red'?'blue':'red';
   return showModal('Dice duel from '+nm,`<p class="sub">${esc(nm)} picked <b style="color:${DCOL[their]}">${their.toUpperCase()}</b>, so you are <b style="color:${DCOL[mine]}">${mine.toUpperCase()}</b>. 5 dice roll: the colour that lands more wins both bets.</p><div class="trcols"><div><h4>${esc(nm)} bets</h4><p>${esc(brList(t.give))}</p></div><div><h4>You bet</h4><p>${esc(brList(t.want))}</p></div></div>`,
   [['Roll!',()=>{trBusy=false;for(const [k,n] of Object.entries(t.want||{}))if(brN(k)<n){toast('You don\'t have those brainrots anymore','locked');db.ref('trades/'+acct+'/'+id).update({st:'declined'}).catch(()=>{});return true}
@@ -2323,54 +2334,120 @@ function chSan(st,m){if(m.castle)return m.castle=='k'?'O-O':'O-O-O';const p=st.b
  let s=(p=='p'?(m.cap?chSq(m.from)[0]:''):L[p])+(m.cap?'x':'')+chSq(m.to)+(m.promo?'=Q':'');const n=chApply(st,m);
  if(chAttacked(n.b,chKing(n.b,n.turn),st.turn))s+=chLegal(n).length?'+':'#';return s}
 let CH=null;
-function openChess(){document.querySelectorAll('.chessov').forEach(x=>x.remove());const e=document.createElement('div');e.className='chessov brzone';document.body.appendChild(e);
- const lv=CH_LV[+(lsGet('kv-chlv')||0)]||CH_LV[0];CH={st:chStart(),lv,sel:-1,moves:[],last:null,over:'',clock:{w:lv.time*1000,b:lv.time*1000},tick:Date.now(),thinking:false,el:e,hist:[]};
+// opts: undefined = vs bot. {gid,me,oppName,mine,theirs} = online duel for brainrots
+function openChess(on){document.querySelectorAll('.chessov').forEach(x=>x.remove());if(CH&&CH.ref)CH.ref.off();if(CH)clearInterval(CH.timer);
+ const e=document.createElement('div');e.className='chessov brzone';document.body.appendChild(e);
+ const lv=CH_LV[+(lsGet('kv-chlv')||0)]||CH_LV[0];
+ CH={st:chStart(),lv,sel:-1,moves:[],ply:0,last:null,over:'',clock:{w:lv.time*1000,b:lv.time*1000},tick:Date.now(),thinking:false,el:e,on:on||null,me:on?on.me:'w',g:null,ref:null};
  e.addEventListener('click',ev=>{const t=ev.target;if(t===e||t.closest('[data-cx=close]')){chClose();return}
-  const lvb=t.closest('[data-clv]');if(lvb){lsSet('kv-chlv',lvb.dataset.clv);openChess();return}
+  const lvb=t.closest('[data-clv]');if(lvb&&!CH.on){lsSet('kv-chlv',lvb.dataset.clv);openChess();return}
   const cs=t.closest('[data-cset]');if(cs){lsSet('kv-chset',cs.dataset.cset);chDraw();return}
   if(t.closest('[data-cx=new]')){openChess();return}
-  if(t.closest('[data-cx=resign]')&&!CH.over){chEnd('b','You resigned');return}
+  if(t.closest('[data-cx=duel]')){chClose();openChessDuel();return}
+  if(t.closest('[data-cx=resign]')&&!CH.over){chEnd(CH.me=='w'?'b':'w','Resigned');return}
   const sq=t.closest('[data-sq]');if(sq)chClick(+sq.dataset.sq)});
+ if(on)chListen();
  CH.timer=setInterval(chTickClock,200);chDraw()}
-function chClose(){if(CH){clearInterval(CH.timer);CH.el.remove();CH=null}}
-function chTickClock(){if(!CH||CH.over)return;const now=Date.now(),dt=now-CH.tick;CH.tick=now;CH.clock[CH.st.turn]-=dt;
+function chClose(){if(!CH)return;clearInterval(CH.timer);if(CH.ref)CH.ref.off();CH.el.remove();CH=null}
+// ---- online sync ----
+function chListen(){const g=CH.on;CH.ref=db.ref('games/'+g.gid);
+ CH.ref.on('value',s=>{if(!CH||!CH.on)return;const v=s.val();if(!v){if(!CH.over){CH.over='d';CH.why='The game was cancelled'}chDraw();return}
+  CH.g=v;const mv=Object.entries(v.m||{}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  while(CH.ply<mv.length){const u=mv[CH.ply],m=chLegal(CH.st).find(x=>chSq(x.from)+chSq(x.to)==u);if(!m)break;chApplyMove(m)}
+  if(v.res&&!CH.over){CH.over=v.res;CH.why=v.why||'';chSettle(g.gid,v.res);chSfxEnd()}
+  chDraw()},()=>{toast('Chess duels are not switched on in the database yet','locked')})}
+function chTimes(){const g=CH.g;if(!g||!g.start)return null;const T=g.tc||300000,t=Object.entries(g.t||{}).sort((a,b)=>a[0]-b[0]).map(x=>+x[1]);
+ let w=T,b=T,prev=+g.start;for(let i=0;i<t.length&&i<CH.ply;i++){const d=Math.max(0,t[i]-prev);if(i%2==0)w-=d;else b-=d;prev=t[i]}
+ if(!CH.over){const run=Math.max(0,Date.now()+skew-prev);if(CH.st.turn=='w')w-=run;else b-=run}return{w,b}}
+function chTickClock(){if(!CH||CH.over)return;
+ if(CH.on){const c=chTimes();if(!c){if(CH.g&&CH.g.tc)CH.clock={w:+CH.g.tc,b:+CH.g.tc};chClocks();return}CH.clock=c;if(c[CH.st.turn]<=0){CH.clock[CH.st.turn]=0;chEnd(CH.st.turn=='w'?'b':'w','Time ran out')}chClocks();return}
+ const now=Date.now(),dt=now-CH.tick;CH.tick=now;CH.clock[CH.st.turn]-=dt;
  if(CH.clock[CH.st.turn]<=0){CH.clock[CH.st.turn]=0;chEnd(CH.st.turn=='w'?'b':'w','Time ran out')}else chClocks()}
-const chFmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function chClocks(){const a=CH.el.querySelector('#chcW'),b=CH.el.querySelector('#chcB');if(a){a.textContent=chFmt(CH.clock.w);a.classList.toggle('on',CH.st.turn=='w'&&!CH.over)}if(b){b.textContent=chFmt(CH.clock.b);b.classList.toggle('on',CH.st.turn=='b'&&!CH.over)}}
-function chClick(sq){if(CH.over||CH.thinking||CH.st.turn!='w')return;const p=CH.st.b[sq];
- if(CH.sel>=0){const m=chLegal(CH.st).find(x=>x.from===CH.sel&&x.to===sq);if(m){chMove(m);return}}
- CH.sel=p&&chCol(p)=='w'?sq:-1;chDraw()}
-function chMove(m){const san=chSan(CH.st,m);CH.moves.push(san);CH.st=chApply(CH.st,m);CH.last=m;CH.sel=-1;sfx(m.cap?'buy':'click');
- const legal=chLegal(CH.st),inCheck=chAttacked(CH.st.b,chKing(CH.st.b,CH.st.turn),CH.st.turn=='w'?'b':'w');
- if(!legal.length){chDraw();return chEnd(inCheck?(CH.st.turn=='w'?'b':'w'):'d',inCheck?'Checkmate':'Stalemate')}
- if(CH.st.b.filter(Boolean).length==2){chDraw();return chEnd('d','Only the kings are left')}
- chDraw();if(CH.st.turn=='b'){CH.thinking=true;setTimeout(()=>{if(!CH||CH.over)return;const bm=chBest(CH.st,CH.lv);CH.thinking=false;if(bm)chMove(bm)},350)}}
-function chEnd(winner,why){if(!CH||CH.over)return;CH.over=winner;CH.why=why;let reward='';
- if(winner=='w'){const pool=BRS.filter(b=>b.r.k==CH.lv.rew),b=pool[Math.floor(Math.random()*pool.length)];if(b){brAdd(b.id,1);reward=b.n;save();push();stats();logEv('Won Brainrot Chess ('+CH.lv.n+') and got '+b.n)}sfx('gold');burst();burst()}
- else if(winner=='b')sfx('no');CH.reward=reward;chDraw()}
-function chDraw(){if(!CH)return;const{st,el}=CH,legal=st.turn=='w'&&!CH.over?chLegal(st):[],targets=new Set(legal.filter(m=>m.from===CH.sel).map(m=>m.to));
+const chFmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function chClocks(){if(!CH)return;const me=CH.me,op=me=='w'?'b':'w',a=CH.el.querySelector('#chcMe'),b=CH.el.querySelector('#chcOp');
+ const live=!CH.over&&(!CH.on||(CH.g&&CH.g.start));
+ if(a){a.textContent=chFmt(CH.clock[me]);a.classList.toggle('on',live&&CH.st.turn==me)}if(b){b.textContent=chFmt(CH.clock[op]);b.classList.toggle('on',live&&CH.st.turn==op)}}
+function chClick(sq){if(CH.over||CH.thinking||CH.st.turn!=CH.me)return;if(CH.on&&!(CH.g&&CH.g.start))return toast('Waiting for '+CH.on.oppName+' to accept','hourglass-not-done');
+ const p=CH.st.b[sq];if(CH.sel>=0){const m=chLegal(CH.st).find(x=>x.from===CH.sel&&x.to===sq);if(m){chMove(m);return}}
+ CH.sel=p&&chCol(p)==CH.me?sq:-1;chDraw()}
+// apply a move to the board (no network, no bot)
+function chApplyMove(m){CH.moves.push(chSan(CH.st,m));CH.st=chApply(CH.st,m);CH.last=m;CH.sel=-1;CH.ply++;sfx(m.cap?'buy':'click')}
+// game-over check after any move; returns true if the game ended
+function chCheckEnd(){const legal=chLegal(CH.st),inCheck=chAttacked(CH.st.b,chKing(CH.st.b,CH.st.turn),CH.st.turn=='w'?'b':'w');
+ if(!legal.length){chEnd(inCheck?(CH.st.turn=='w'?'b':'w'):'d',inCheck?'Checkmate':'Stalemate');return true}
+ if(CH.st.b.filter(Boolean).length==2){chEnd('d','Only the kings are left');return true}return false}
+function chMove(m){const idx=CH.ply;chApplyMove(m);
+ if(CH.on){const u=chSq(m.from)+chSq(m.to),up={};up['m/'+idx]=u;up['t/'+idx]=TS();CH.ref.update(up).catch(()=>toast('Move did not send','locked'));chDraw();chCheckEnd();return}
+ chDraw();if(chCheckEnd())return;
+ if(CH.st.turn=='b'){CH.thinking=true;setTimeout(()=>{if(!CH||CH.over)return;const bm=chBest(CH.st,CH.lv);CH.thinking=false;if(bm){chApplyMove(bm);chDraw();chCheckEnd()}},350)}}
+function chSfxEnd(){if(!CH)return;if(CH.over==CH.me){sfx('gold');burst();burst()}else if(CH.over!='d')sfx('no')}
+function chEnd(winner,why){if(!CH||CH.over)return;
+ if(CH.on){// first result written wins; both players settle from the database value
+  CH.ref.child('res').transaction(cur=>cur||winner).then(r=>{if(r.committed&&r.snapshot.val()==winner)CH.ref.update({why,st:'over'})}).catch(()=>{});return}
+ CH.over=winner;CH.why=why;let reward='';
+ if(winner=='w'){const pool=BRS.filter(b=>b.r.k==CH.lv.rew),b=pool[Math.floor(Math.random()*pool.length)];if(b){brAdd(b.id,1);reward=b.n;save();push();stats();logEv('Won Brainrot Chess ('+CH.lv.n+') and got '+b.n)}}
+ CH.reward=reward;chSfxEnd();chDraw()}
+// ---- stakes for online duels (each player only changes their own brainrots) ----
+const chGames=()=>{try{return JSON.parse(lsGet('kv-chgames')||'{}')}catch(e){return{}}};
+const chSaveGames=g=>lsSet('kv-chgames',JSON.stringify(g));
+function chSettle(gid,res){const G=chGames(),g=G[gid];if(!g||g.done)return;g.done=1;chSaveGames(G);
+ const add=m=>{for(const [k,n] of Object.entries(m||{}))brAdd(k,n)};
+ if(res==g.me){add(g.mine);add(g.theirs);toast('You won the chess duel! You got '+brList(g.theirs),'crown');logEv('Won a chess duel vs '+g.oppName)}
+ else if(res=='d'){add(g.mine);toast('Chess duel was a draw. Your bet is back.','handshake');logEv('Drew a chess duel vs '+g.oppName)}
+ else{toast('You lost the chess duel and your bet ('+brList(g.mine)+')','locked');logEv('Lost a chess duel vs '+g.oppName)}
+ save();push();stats();if(tab=='br')renderPane(true);setTimeout(()=>{const G2=chGames();delete G2[gid];chSaveGames(G2)},5000)}
+// after a refresh: reopen a chess duel that is still going
+function chResume(){const G=chGames();for(const [gid,g] of Object.entries(G)){if(g.done)continue;
+ db.ref('games/'+gid).once('value').then(s=>{const v=s.val();if(!v)return;
+  if(v.res){chSettle(gid,v.res);return}if(v.start&&!CH)openChess({gid,me:g.me,oppName:g.oppName,mine:g.mine,theirs:g.theirs})}).catch(()=>{})}}
+function openChessDuel(){if(!db||!acct)return toast('Log in first to duel','locked');const others=lb.filter(([id])=>id!=acct);if(!others.length)return toast('No other players yet','locked');
+ const give={},want={};let to=(others.find(([,p])=>isOn(p))||others[0])[0],tc=5;
+ const theirs=()=>{const p=(lb.find(x=>x[0]==to)||[])[1]||{};return Object.entries(p.brs||{}).filter(([id,n])=>bOf(id)&&n>0)};
+ const pick=(list,sel,side)=>list.length?list.map(([id,n])=>{const b=bOf(id),c=sel[id]||0;return `<button class="trpick${c?' on':''}" data-tp="${side}:${esc(id)}" style="--rc:${b.r.col}">${brPic(b,30)}<span>${esc(bName(id))}<small class="gm">≈ ${gmTxt(gmOf(id))} G&M</small></span><em>${c?c+'/':''}${n}</em></button>`}).join(''):'<p class="sub">Nothing here.</p>';
+ const draw=()=>{$('mB').innerHTML=`<select id="cdTo" style="width:100%">${others.map(([id,p])=>`<option value="${esc(id)}"${id==to?' selected':''}>${esc(p.name)}${isOn(p)?' (online)':''}</option>`).join('')}</select>
+  <div class="ducol"><span>Time each:</span>${[3,5,10].map(m=>`<button class="btn${tc==m?'':' ghost'}" data-tc="${m}">${m} min</button>`).join('')}</div>
+  <p class="sub">You play white. Win by checkmate, time or resignation and you get both bets. A draw gives everyone their bet back.</p>
+  <div class="trcols"><div><h4>You bet</h4><div class="trlist">${pick(brAll(),give,'g')}</div></div><div><h4>They bet</h4><div class="trlist">${pick(theirs(),want,'w')}</div></div></div>
+  <p class="trval">You bet <b>${gmTxt(Object.entries(give).reduce((a,[k,n])=>a+gmOf(k)*n,0))} G&M</b> · They bet <b>${gmTxt(Object.entries(want).reduce((a,[k,n])=>a+gmOf(k)*n,0))} G&M</b></p>`;
+  $('cdTo').onchange=e2=>{to=e2.target.value;for(const k in want)delete want[k];draw()};
+  $('mB').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{tc=+b.dataset.tc;draw()});
+  $('mB').querySelectorAll('[data-tp]').forEach(b=>b.onclick=ev=>{const [side,id]=b.dataset.tp.split(':'),sel=side=='g'?give:want,max=side=='g'?brN(id):(theirs().find(x=>x[0]==id)||[0,0])[1];
+   if(ev.shiftKey)sel[id]=Math.max(0,(sel[id]||0)-1);else sel[id]=(sel[id]||0)>=max?0:(sel[id]||0)+1;if(!sel[id])delete sel[id];draw()})};
+ showModal('Chess duel for brainrots','',[['Send challenge',()=>{if(!Object.keys(give).length||!Object.keys(want).length){toast('Both of you need to bet something','locked');return false}
+   for(const [k,n] of Object.entries(give))if(brN(k)<n){toast('You don\'t have that many','locked');return false}
+   const p=(lb.find(x=>x[0]==to)||[])[1]||{},toName=p.name||to,gref=db.ref('games').push(),gid=gref.key;
+   gref.set({w:acct,b:to,wn:S.name||acct,bn:toName,st:'wait',tc:tc*60000,t0:TS()}).then(()=>{const ref=db.ref('trades/'+to).push();
+    return ref.set({from:acct,name:S.name||acct,give,want,t:TS(),st:'pending',chess:{gid,tc}}).then(()=>{for(const [k,n] of Object.entries(give))brAdd(k,-n);save();push();
+     trOut[ref.key]={from:acct,to,toName,give,want,chess:{gid,tc}};saveTr();watchTrade(ref.key);const G=chGames();G[gid]={me:'w',oppName:toName,mine:give,theirs:want};chSaveGames(G);
+     toast('Chess challenge sent to '+toName+'. Your bet is held until they answer.','crown');logEv('Sent a chess duel to '+toName);openChess({gid,me:'w',oppName:toName,mine:give,theirs:want})})})
+   .catch(()=>{gref.remove().catch(()=>{});toast('Chess duels are not switched on in the database yet','locked')})}],['Cancel',()=>1,'ghost']]);draw()}
+function chDraw(){if(!CH)return;const{st,el}=CH,me=CH.me,op=me=='w'?'b':'w',flip=me=='b';
+ const legal=st.turn==me&&!CH.over?chLegal(st):[],targets=new Set(legal.filter(m=>m.from===CH.sel).map(m=>m.to));
  const inCheck=chAttacked(st.b,chKing(st.b,st.turn),st.turn=='w'?'b':'w'),ksq=inCheck?chKing(st.b,st.turn):-1;
- const ev=Math.max(-1000,Math.min(1000,chEval(st.b))),evPct=50+ev/20;
+ const ev=Math.max(-1000,Math.min(1000,chEval(st.b))),evPct=50+(flip?-ev:ev)/20;
  const brSet=lsGet('kv-chset')=='br';
  const piece=p=>{const t=p.toLowerCase(),w=chIsW(p);if(!brSet)return `<img class="chsvg" src="${chImg(t,w)}" alt="${w?'White':'Black'} ${CH_NAME[t]}" draggable="false">`;
   const b=bOf(CH_PC[t]);return `<div class="chpc ${w?'w':'b'}" title="${CH_NAME[t]}: ${esc(b?b.n:'')}">${b?brPic(b,48):''}<i>${t=='n'?'N':CH_NAME[t][0]}</i></div>`};
- let sqs='';for(let i=0;i<64;i++){const r=i>>3,f=i&7,light=(r+f)%2==0,p=st.b[i];
+ let sqs='';for(let v=0;v<64;v++){const i=flip?63-v:v,r=i>>3,f=i&7,vr=v>>3,vf=v&7,light=(r+f)%2==0,p=st.b[i];
   const cls=['chsq',light?'l':'d',CH.last&&(CH.last.from===i||CH.last.to===i)?'last':'',CH.sel===i?'sel':'',i===ksq?'chk':'',targets.has(i)?(p?'cap':'tgt'):''].join(' ');
-  sqs+=`<div class="${cls}" data-sq="${i}">${f==0?`<span class="rk">${8-r}</span>`:''}${r==7?`<span class="fl">${'abcdefgh'[f]}</span>`:''}${p?piece(p):''}</div>`}
+  sqs+=`<div class="${cls}" data-sq="${i}">${vf==0?`<span class="rk">${8-r}</span>`:''}${vr==7?`<span class="fl">${'abcdefgh'[f]}</span>`:''}${p?piece(p):''}</div>`}
  const pairs=[];for(let i=0;i<CH.moves.length;i+=2)pairs.push(`<li><span>${i/2+1}.</span><b>${CH.moves[i]}</b><b>${CH.moves[i+1]||''}</b></li>`);
- const status=CH.over?(CH.over=='w'?`<div class="chres win">${CH.why}! You win${CH.reward?` <b>${esc(CH.reward)}</b>`:''}</div>`:CH.over=='b'?`<div class="chres lose">${CH.why}. The bot wins.</div>`:`<div class="chres">${CH.why}. It's a draw.</div>`)
-  :CH.thinking?'<div class="chres">The bot is thinking…</div>':inCheck?'<div class="chres lose">Check!</div>':'<div class="chres">Your move</div>';
- const me=S.name||'You',lvR={e:'Epic',m:'Mythic',s:'Secret'}[CH.lv.rew];
- el.innerHTML=`<div class="chbox"><div class="chleft"><div class="chbar"><div class="chav b">${brPic(bOf('strawberry'),30)}</div><b>kevltn bot</b><small>${CH.lv.n}</small><span class="chclk" id="chcB"></span></div>
+ const on=CH.on,waiting=on&&!(CH.g&&CH.g.start)&&!CH.over,oppN=on?on.oppName:'kevltn bot';
+ const won=CH.over==me,lost=CH.over&&CH.over!=me&&CH.over!='d';
+ const prize=on?(won?' You won <b>'+esc(brList(on.theirs))+'</b>!':lost?' You lost <b>'+esc(brList(on.mine))+'</b>.':' Bets returned.'):(won&&CH.reward?' You win <b>'+esc(CH.reward)+'</b>':'');
+ const status=CH.over?`<div class="chres ${won?'win':lost?'lose':''}">${esc(CH.why||'')}${CH.why?'. ':''}${won?'You win!':lost?(on?esc(oppN)+' wins.':'The bot wins.'):'Draw.'}${prize}</div>`
+  :waiting?`<div class="chres">Waiting for ${esc(oppN)} to accept…</div>`:CH.thinking?'<div class="chres">The bot is thinking…</div>':inCheck&&st.turn==me?'<div class="chres lose">Check!</div>':st.turn==me?'<div class="chres">Your move</div>':`<div class="chres">${esc(oppN)} is thinking…</div>`;
+ const myName=S.name||'You',lvR={e:'Epic',m:'Mythic',s:'Secret'}[CH.lv.rew];
+ const info=on?`<p class="sub">Duel for brainrots. You play <b>${me=='w'?'white':'black'}</b>.</p><div class="chstake"><div><small>You bet</small><b>${esc(brList(on.mine))}</b></div><div><small>${esc(oppN)} bets</small><b>${esc(brList(on.theirs))}</b></div></div>`
+  :`<div class="chlv">${CH_LV.map((l,i)=>`<button class="btn${l===CH.lv?'':' ghost'}" data-clv="${i}">${l.n}</button>`).join('')}</div><p class="sub">Beat the bot on ${CH.lv.n} to win a random <b>${lvR}</b> brainrot. ${CH.lv.time/60} minutes each.</p>`;
+ el.innerHTML=`<div class="chbox"><div class="chleft"><div class="chbar"><div class="chav ${op}">${brPic(bOf(on?'garama':'strawberry'),30)}</div><b>${esc(oppN)}</b><small>${on?(op=='w'?'white':'black'):CH.lv.n}</small><span class="chclk" id="chcOp"></span></div>
   <div class="chboard"><div class="cheval"><i style="height:${evPct}%"></i></div><div class="chgrid">${sqs}</div></div>
-  <div class="chbar"><div class="chav w">${brPic(bOf('noobini'),30)}</div><b>${esc(me)}</b><small>white</small><span class="chclk" id="chcW"></span></div></div>
-  <div class="chright"><header><h3>${IMG('crown',24)}Brainrot Chess</h3><button class="ixx" data-cx="close" aria-label="Close">✕</button></header>
-  <div class="chlv">${CH_LV.map((l,i)=>`<button class="btn${l===CH.lv?'':' ghost'}" data-clv="${i}">${l.n}</button>`).join('')}</div>
-  <p class="sub">Beat the bot on ${CH.lv.n} to win a random <b>${lvR}</b> brainrot. ${CH.lv.time/60} minutes each.</p>
-  ${status}<ol class="chmoves">${pairs.join('')||'<li class="sub">No moves yet. You play white: tap a brainrot, then a dot.</li>'}</ol>
+  <div class="chbar"><div class="chav ${me}">${brPic(bOf('noobini'),30)}</div><b>${esc(myName)}</b><small>${me=='w'?'white':'black'}</small><span class="chclk" id="chcMe"></span></div></div>
+  <div class="chright"><header><h3>${IMG('crown',24)}${on?'Chess duel':'Brainrot Chess'}</h3><button class="ixx" data-cx="close" aria-label="Close">✕</button></header>
+  ${info}${status}<ol class="chmoves">${pairs.join('')||`<li class="sub">No moves yet. ${me=='w'?'You play white: tap a piece, then a dot.':'You play black. White moves first.'}</li>`}</ol>
   <div class="chset"><span>Pieces:</span><button class="btn${brSet?' ghost':''}" data-cset="classic">Classic</button><button class="btn${brSet?'':' ghost'}" data-cset="br">Brainrot</button></div>
   ${brSet?`<div class="chkey">${Object.keys(CH_PC).map(t=>`<span>${brPic(bOf(CH_PC[t]),22)}${CH_NAME[t]}</span>`).join('')}</div>`:''}
-  <div class="chbtns"><button class="btn" data-cx="new">New game</button><button class="btn ghost" data-cx="resign"${CH.over?' disabled':''}>Resign</button></div><div class="chcredit">Chess pieces: Cburnett, CC BY-SA 3.0 (Wikimedia Commons)</div></div></div>`;
+  <div class="chbtns">${on?'':'<button class="btn" data-cx="new">New game</button>'}${online&&acct&&!on?`<button class="btn" data-cx="duel">${IMG('crossed-swords',18)}Duel a player</button>`:''}<button class="btn ghost" data-cx="resign"${CH.over||waiting?' disabled':''}>Resign</button></div><div class="chcredit">Chess pieces: Cburnett, CC BY-SA 3.0 (Wikimedia Commons)</div></div></div>`;
  chClocks();const ml=el.querySelector('.chmoves');if(ml)ml.scrollTop=ml.scrollHeight}
 
 // ---------- start ----------
@@ -2384,8 +2461,11 @@ if(G){G.from('.reveal-item',{y:22,opacity:0,duration:.6,stagger:.1,ease:'power2.
  if(S.still||LITE())G.globalTimeline.pause()}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='1.5';
+const GAME_VERSION='1.6';
 const UPDATES=[
+ {v:'1.6',title:'Update 1.6 is here!',items:[
+  ['crossed-swords','Chess duels: play chess against other players for brainrots. Winner takes both bets'],
+  ['crown','Real chess pieces on the board (brainrot pieces are still an option)']]},
  {v:'1.5',title:'Update 1.5 is here!',items:[
   ['crown','Brainrot Chess: beat the bot (Easy, Medium, Hard) to win Epic, Mythic or Secret brainrots'],
   ['game-die','Dice duels: bet brainrots against another player, pick red or blue, 5 dice decide who wins it all']]},
