@@ -473,7 +473,7 @@ body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
     <div class="combo" id="combo"><img src="img/fire.webp" alt="" width="22" height="22"><div class="bar"><i id="comboBar"></i></div><span class="num" id="comboTxt">x1.0</span></div>
     <div class="per" id="per">+1 per click</div>
     <button class="btn ghost acb" id="acBtn" hidden aria-pressed="false"><img class="i" src="img/robot.webp" alt="" width="22" height="22"><span id="acTxt">Auto clicker: Off</span></button>
-    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.2</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
+    <div class="credit"><span>made by kevltn</span><button class="verbtn" id="verBtn" title="See what's new">v1.3</button><a href="https://www.tiktok.com/@kevltn">TikTok: kevltn</a><span>Icons: Microsoft Fluent Emoji (MIT) · Brainrot art: Steal a Brainrot (SpyderSammy)</span></div>
   </div>
   <div class="pool" id="pool"><i></i><i></i></div>
 </section>
@@ -984,6 +984,9 @@ body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:
 .updbox .btn{justify-self:center;min-width:160px}
 .verbtn{background:none;border:1px solid rgba(255,255,255,.18);color:inherit;font:inherit;font-size:12px;padding:1px 8px;border-radius:99px;cursor:pointer;margin:0 4px}
 .verbtn:hover{background:rgba(255,255,255,.08)}
+.tevbar{position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:linear-gradient(90deg,#4c1d95,#7c3aed);color:#fff;font-size:13px;box-shadow:0 8px 24px -10px #7c3aed;white-space:nowrap;max-width:calc(100vw - 20px);overflow:hidden}
+.tevbar[hidden]{display:none}.tevbar span{opacity:.85}.tevbar em{font-style:normal;font-weight:900;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:99px}.tevbar .i{width:22px;height:22px}
+@media (max-width:600px){.tevbar span{display:none}}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -1108,7 +1111,8 @@ HELP.slice(6).forEach(h=>A('h25_'+h.id,h.n+' squad','Own 25 '+h.n+'.',h.ic,s=>(s
 A('r2','Eternal','Rebirth 25 times.','infinity',s=>s.reb>=25);
 A('perk1','Star shopper','Buy your first star perk.','star',s=>Object.keys(s.perks).length>=1);
 A('perkAll','Fully starred','Buy every star perk.','glowing-star',s=>PERKS.every(p=>s.perks[p.id]));
-A('ktokLuck','1 in 11,000','Find a Kevin Token by clicking the coin.','kcoin',s=>s.ktokFinds>=1);
+const KTOK_ODDS=3000;
+A('ktokLuck','1 in 3,000','Find a Kevin Token by clicking the coin.','kcoin',s=>s.ktokFinds>=1);
 A('sec_tiktok','How do you know this???','Found the secret TikTok code.','exploding-head',s=>!!(s.secret&&s.secret.sec_tiktok));ACH[ACH.length-1].secret=1;
 A('sec_gio','You saved gio from gta 6','Found the secret Gio code.','video-game',s=>!!(s.secret&&s.secret.sec_gio));ACH[ACH.length-1].secret=1;
 A('xmas','Ho ho ho','Open a Christmas present.','christmas-tree',s=>s.gifts>=1);
@@ -1318,7 +1322,7 @@ function hit(x,y,auto){if(blocked||Date.now()<frozenTil)return;
  if(S.clicks==0)$('hint').classList.add('gone');
  const now=performance.now();combo=now-lastClick<650?Math.min(comboMax(),combo+.05):Math.max(1,combo-.5);lastClick=now;S.maxCombo=Math.max(S.maxCombo,+combo.toFixed(2));
  const crit=Math.random()<critChance(),v=perClick()*(crit?critPow():1);S.coins+=v;S.total+=v;S.run+=v;S.clicks++;if(crit)S.crits++;
- if(!auto&&Math.random()<luck()/11000){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
+ if(!auto&&Math.random()<luck()/KTOK_ODDS){S.ktokFinds++;S.ktoken=Math.max(Date.now(),S.ktoken)+5*60000;kevinPopup(5);logEv('Found a Kevin Token by clicking!');lastSig='';renderStore();save();checkAch()}
  pop(x,y,(crit?'CRIT! +':'+')+short(v),crit);if(!auto||Math.random()<.15)sfx(crit?'crit':'click');spray(x,y,crit?12:3+Math.round(combo));
  const c=$('coin');if(G&&!LITE()){const r=c.getBoundingClientRect(),tx=(x-r.left)/r.width-.5,ty=(y-r.top)/r.height-.5;G.fromTo(c,{scale:crit?.84:.9,rotationY:tx*34,rotationX:-ty*34},{scale:1,rotationX:0,rotationY:0,duration:.55,ease:'elastic.out(1.1,.45)',overwrite:true});if(crit&&!S.still)G.fromTo('#stage',{x:-8},{x:0,duration:.45,ease:'elastic.out(1,.25)',overwrite:true})}else{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),80)}
  if(crit||S.clicks%10==0)ring(x,y,crit);
@@ -1730,7 +1734,7 @@ function brPane(){setTimeout(idxLoad,0);const own=brAll().sort((a,b)=>(bOf(b[0])
  ${luckyHtml()}
  <h3 class="brh">Crates</h3><div class="crates">${CRATES.map(c=>`<button class="crate" data-crate="${c.id}"${S.coins<c.price&&!free()?' data-poor="1"':''}>${IMG(c.ic,46)}<b>${c.n}</b><span class="num">${free()?'FREE':short(c.price)}</span><small>${Object.entries(c.odds).map(([k,w])=>`<i style="color:${RMAP[k].col==='#111'?'#e5e7eb':RMAP[k].col}">${RMAP[k].n} ${w}%</i>`).join('')}</small></button>`).join('')}</div>
  <div class="brhrow"><h3 class="brh">Your collection</h3><button class="btn" data-inv="1" style="padding:6px 14px;min-height:38px;margin-left:auto">${IMG('brain',20)}Inventory</button><button class="btn ghost" data-index="1" style="padding:6px 14px;min-height:38px">${IMG('scroll',20)}Index</button>${online&&acct?`<button class="btn" data-trade="1">${IMG('crossed-swords',20)}Trade</button>`:''}</div>
- ${own.length?`<p class="sub" style="margin:-4px 0 8px">${IMG('game-die',18)} <b>Color Dice:</b> tap the <b>Color</b> button under any brainrot to roll a mutation on it.</p>`:''}
+ ${own.length?`<p class="sub tevline" style="margin:-4px 0 4px">${IMG('dna',18)} <span id="tevNext">${(()=>{const ev=tevNow();return ev.on?ev.tr.n+' trait event is on: '+mmss(ev.left)+' left':'Next trait event in '+mmss(ev.next)})()}</span></p><p class="sub" style="margin:-4px 0 8px">${IMG('game-die',18)} <b>Color Dice:</b> tap the <b>Color</b> button under any brainrot to roll a mutation on it.</p>`:''}
  ${own.length?`<div class="brgrid">${own.map(([id,n])=>{const b=bOf(id),c=cOf(id),m=mOf(id);return `<div class="brcard${c?' col':''}" data-r="${b.r.k}"${c?` data-c="${c.k}"`:''} style="--rc:${b.r.col};--cc:${c?c.col:'transparent'}">${c?`<span class="cmico">${cIco(c,26)}</span><span class="cmname">${c.n} ${m}×</span>`:''}${oneTag(b.id)}${brPic(b,52,c)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span>${tOf(id).length?`<div class="tchips">${tOf(id).map(t=>`<span title="${esc(t.n)} ${t.m}×">${IMG(t.ic,16)}${esc(t.n)}</span>`).join('')}</div>`:''}<small>+${short(b.f*m)}/s</small><em class="gm" title="Worth in Garama and Madundung">≈ ${gmTxt(gmOf(id))} G&M</em><div class="brfoot"><span class="num">x${n}</span><button class="btn ghost" data-sell="${esc(id)}">Sell ${short(b.sell*m)}</button></div><button class="btn cdbtn" data-cdice="${esc(id)}">${IMG('game-die',18)}${c?'Reroll':'Color'} · ${short(DCOST[b.r.k])}</button></div>`}).join('')}</div>`:`<div class="empty">${IMG('brain',72)}Open a crate to get your first brainrot!</div>`}
  <h3 class="brh">Color Dice</h3><p class="sub" style="margin:-4px 0 6px">G&M = Garama and Madundung. Every brainrot shows what it's worth in Garamas, so you can compare trades.</p><p class="sub" style="margin:0 0 6px">Tap <b>Color</b> on a brainrot to roll a color on it. Colors multiply its coins:</p><div class="colist">${COLS.map(c=>`<span style="--cc:${c.col}" data-c="${c.k}">${cIco(c,18)}${c.n} <b>${c.m}×</b> <small>${Math.round(c.w/COLS.reduce((a,b)=>a+b.w,0)*100)}%</small></span>`).join('')}</div>
  <h3 class="brh">All brainrots</h3><p class="sub" style="margin:-4px 0 8px">Found ${BRS.filter(b=>brHas(b.id)).length} of ${BRS.length}. Secrets only show here once you find them (${BRS.filter(b=>b.r.k=='s'&&!brHas(b.id)).length} secrets left).</p><div class="brgrid sm">${BRS.filter(b=>b.r.k!='s'||brHas(b.id)).map(b=>`<div class="brcard${brHas(b.id)?'':' lock'}" data-r="${b.r.k}" style="--rc:${b.r.col}">${brPic(b,40)}<b>${esc(b.n)}</b><span class="brrar">${b.r.n}</span></div>`).join('')}</div>`}
@@ -2161,6 +2165,20 @@ setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-afkLast)/1000);a
  if(document.hidden){while(n--)afkQuiet();return}
  const mute=S.mute;if(!S.afk.snd)S.mute=true;try{const r=$('coin').getBoundingClientRect();while(n--)hit(r.left+r.width*(.3+Math.random()*.4),r.top+r.height*(.3+Math.random()*.4),true)}finally{S.mute=mute}
  if(S.afk.stars)document.querySelectorAll('#stage .shimmer').forEach(b=>b.click())},250);
+// ---------- automatic trait events: every 10 minutes a random trait runs for 5 minutes (same for everyone) ----------
+const TEV_EVERY=600000,TEV_LEN=300000,TEV_TICK=30000,TEV_CH=.35;
+function tevNow(){const t=Date.now()+skew,slot=Math.floor(t/TEV_EVERY),into=t-slot*TEV_EVERY;
+ let h=(slot*2654435761)>>>0;h^=h>>>15;h=Math.imul(h,2246822507)>>>0;h^=h>>>13;const pool=TRAITS.filter(t=>!t.ctry),tr=pool[(h>>>0)%pool.length];
+ return{tr,on:into<TEV_LEN,left:TEV_LEN-into,next:TEV_EVERY-into,slot}}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let tevLastSlot=null,tevLastTick=0;
+function tevBanner(){const ev=tevNow();let b=$('tevBar');if(!b){b=document.createElement('div');b.id='tevBar';b.className='tevbar';document.body.appendChild(b)}
+ b.hidden=!ev.on;if(ev.on)b.innerHTML=`${IMG(ev.tr.ic,22)}<b>${esc(ev.tr.n)} trait event</b><span>${ev.tr.m}× · your brainrots can get it</span><em class="num">${mmss(ev.left)}</em>`;
+ const nx=$('tevNext');if(nx)nx.textContent=ev.on?`${ev.tr.n} trait event is on: ${mmss(ev.left)} left`:`Next trait event in ${mmss(ev.next)}`}
+setInterval(()=>{const ev=tevNow();tevBanner();if(!ev.on)return;
+ if(tevLastSlot!==ev.slot){tevLastSlot=ev.slot;tevLastTick=Date.now();toast(ev.tr.n+' trait event started! For 5 minutes your brainrots can get '+ev.tr.n+' ('+ev.tr.m+'×)',ev.tr.ic);sfx('quest');return}
+ if(Date.now()-tevLastTick<TEV_TICK)return;tevLastTick=Date.now();if(document.hidden&&Math.random()<.5)return;
+ if(Math.random()<TEV_CH){const got=traitSnap(ev.tr,1);if(got.length){toast('Your '+got[0]+' got '+ev.tr.n+'! ('+ev.tr.m+'×)',ev.tr.ic);sfx('gold');burst();save();push();stats();if(tab=='br')renderPane(true)}}},1000);
 // ---------- start ----------
 {const away=Math.min((perk('offline')?24:8)*3600,Math.max(0,(Date.now()-(S.seen||Date.now()))/1000)),earned=cpsBase()*away*(perk('offline')?1:.5);
  if(away>=60&&earned>=1){S.coins+=earned;S.total+=earned;S.run+=earned;setTimeout(()=>toast('Welcome back! Your helpers made '+short(earned)+' coins','money-bag'),900)}}
@@ -2172,8 +2190,11 @@ if(G){G.from('.reveal-item',{y:22,opacity:0,duration:.6,stagger:.1,ease:'power2.
  if(S.still||LITE())G.globalTimeline.pause()}
 // ---------- update announcements ----------
 // When you ship an update: bump GAME_VERSION and put the new notes at the top of UPDATES.
-const GAME_VERSION='1.2';
+const GAME_VERSION='1.3';
 const UPDATES=[
+ {v:'1.3',title:'Update 1.3 is here!',items:[
+  ['dna','Trait events every 10 minutes: for 5 minutes your brainrots can randomly get that trait'],
+  ['kcoin','Kevin Tokens are way easier to find: now 1 in 3,000 clicks (was 1 in 11,000)']]},
  {v:'1.2',title:'Update 1.2 is here!',items:[
   ['bar-chart','Low performance theme: plain and fast for old phones and laptops (Options → Theme)'],
   ['game-die','Color Dice is a real 3D dice game: hold to charge, throw it on the table'],
