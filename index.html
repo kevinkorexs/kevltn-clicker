@@ -367,6 +367,49 @@ body.ab-disco::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 .xnow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:oklch(10% 0.05 285 / .45)}
 .xnow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xnow .i{width:30px;height:30px}
+
+/* ================= GLOW-UP v2.2 : motion, depth & shine (works across every theme) ================= */
+.btn,.tab,.bld,.up,.chip,.daily,.amt button,.acb,.row,.erow,.lbrow,.xcard,.tro,.buff{transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .16s ease,filter .16s ease,background-color .16s ease}
+/* hover lift + press-down feel */
+.btn:not(:disabled):hover,.daily:hover{transform:translateY(-2px)}
+.btn:not(:disabled):active,.tab:active,.daily:active,.amt button:active,.acb:active{transform:translateY(2px)}
+.bld:not([aria-disabled=true]):hover,.up:not([aria-disabled=true]):hover{transform:translateY(-3px) scale(1.015)}
+.bld:not([aria-disabled=true]):active,.up:not([aria-disabled=true]):active{transform:translateY(1px) scale(.99)}
+.row:hover,.erow:hover,.lbrow:hover{filter:brightness(1.07)}
+/* chunky themed buttons sit on a hard shadow — press them INTO it for a satisfying thunk */
+body.rbx .btn:not(:disabled):active,body.rbx .tab:active,body.rbx .daily:active,body.pirate .btn:not(:disabled):active,body.logan .btn:not(:disabled):active{transform:translateY(4px)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.3)!important}
+body.rbx .bld:not([aria-disabled=true]):active,body.rbx .up:not([aria-disabled=true]):active{transform:translateY(3px) scale(.99)!important}
+/* glossy light-sweep across primary buttons on hover */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.4) 48%,transparent 62%);transform:translateX(-130%) skewX(-12deg);transition:transform .6s ease;pointer-events:none}
+.btn:not(:disabled):hover::after{transform:translateX(130%) skewX(-12deg)}
+/* the coin: softer press squash + a glossy hotspot that follows hover */
+.coin{transition:transform .08s ease}
+.coin:active{transform:scale(.93)}
+.pit{position:relative}
+.pit::after{content:"";position:absolute;inset:6%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 36%,rgba(255,255,255,.4),transparent 52%);mix-blend-mode:screen;opacity:0;transition:opacity .25s;z-index:4}
+.pit:hover::after{opacity:.7}
+body.still .coin,body.still .pit::after{transition:none;animation:none}
+/* affordable upgrades get a gentle breathing glow so they pop */
+.up:not([aria-disabled=true]){animation:uppulse 2.2s ease-in-out infinite}
+@keyframes uppulse{50%{filter:brightness(1.08)}}
+body.still .up{animation:none!important}
+/* living aura drifting behind everything (very subtle, theme-tinted) */
+body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:.45;filter:blur(40px);background:radial-gradient(38% 38% at 22% 28%,color-mix(in oklch,var(--gold) 45%,transparent),transparent 70%),radial-gradient(42% 42% at 82% 72%,color-mix(in oklch,var(--sky) 45%,transparent),transparent 70%),radial-gradient(40% 40% at 60% 20%,color-mix(in oklch,var(--mint) 35%,transparent),transparent 70%);animation:aura 18s ease-in-out infinite alternate}
+@keyframes aura{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,3%,0) scale(1.1)}}
+body.still::after,body.lite::after{display:none}
+/* smoother, on-brand scrollbars */
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-thumb{background:var(--gold-2);border-radius:99px;border:3px solid transparent;background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:var(--gold);background-clip:content-box}
+*::-webkit-scrollbar-track{background:transparent}
+*{scrollbar-width:thin;scrollbar-color:var(--gold-2) transparent}
+::selection{background:var(--gold);color:#201400}
+/* tab switches: a quick, smooth cross-slide */
+::view-transition-old(root){animation:vtout .22s ease both}
+::view-transition-new(root){animation:vtin .26s cubic-bezier(.2,.9,.3,1) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(10px)}}
 </style>
 </head>
 <body>
