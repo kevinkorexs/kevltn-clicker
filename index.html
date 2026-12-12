@@ -1015,6 +1015,9 @@ body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:
 .chkey{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;color:#c9c6bf}.chkey span{display:flex;align-items:center;gap:6px}
 .chbtns{display:flex;gap:8px}.chbtns .btn{flex:1}
 @media (max-width:900px){.chbox{flex-direction:column}.chright{width:auto}.chmoves{max-height:140px}}
+.chsvg{width:100%;height:100%;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.chset{display:flex;align-items:center;gap:6px;font-size:13px;color:#c9c6bf}.chset .btn{padding:4px 12px;min-height:32px;font-size:13px}
+.chcredit{font-size:10px;color:#77746e}
 </style>
 <div class="ann" id="ann" hidden role="status"><img src="img/bell.webp" alt="" width="44" height="44"><div><small id="annBy"></small><b id="annT"></b></div><button id="annX" aria-label="Close announcement">✕</button></div>
 <div class="abar" id="abar" hidden role="status"><img src="img/fire.webp" alt="" width="34" height="34"><div><b>ADMIN ABUSE</b><small id="abBy"></small></div><span class="num" id="abT">0:00</span></div>
@@ -2259,6 +2262,9 @@ setInterval(()=>{const ev=tevNow();tevBanner();if(!ev.on)return;
 // ----- Brainrot Chess: you (white) vs the kevltn bot. Pieces are brainrots. Win to get a brainrot -----
 const CH_PC={k:'strawberry',q:'garama',r:'tungtung',b:'brrbrr',n:'tralalero',p:'noobini'};
 const CH_NAME={k:'King',q:'Queen',r:'Rook',b:'Bishop',n:'Knight',p:'Pawn'};
+// Classic Staunton pieces by Colin M.L. Burnett (CC BY-SA 3.0, Wikimedia Commons)
+const CH_SVG={klt:'4/42',qlt:'1/15',rlt:'7/72',blt:'b/b1',nlt:'7/70',plt:'4/45',kdt:'f/f0',qdt:'4/47',rdt:'f/ff',bdt:'9/98',ndt:'e/ef',pdt:'c/c7'};
+const chImg=(t,w)=>{const k=t+(w?'lt':'dt');return `https://upload.wikimedia.org/wikipedia/commons/${CH_SVG[k]}/Chess_${k}45.svg`};
 const CH_VAL={p:100,n:320,b:330,r:500,q:900,k:0};
 const CH_LV=[{k:'easy',n:'Easy',d:1,rnd:60,rew:'e',time:600},{k:'med',n:'Medium',d:2,rnd:15,rew:'m',time:300},{k:'hard',n:'Hard',d:3,rnd:0,rew:'s',time:300}];
 // small centre bonus per piece (white's view, index 0 = a8)
@@ -2321,6 +2327,7 @@ function openChess(){document.querySelectorAll('.chessov').forEach(x=>x.remove()
  const lv=CH_LV[+(lsGet('kv-chlv')||0)]||CH_LV[0];CH={st:chStart(),lv,sel:-1,moves:[],last:null,over:'',clock:{w:lv.time*1000,b:lv.time*1000},tick:Date.now(),thinking:false,el:e,hist:[]};
  e.addEventListener('click',ev=>{const t=ev.target;if(t===e||t.closest('[data-cx=close]')){chClose();return}
   const lvb=t.closest('[data-clv]');if(lvb){lsSet('kv-chlv',lvb.dataset.clv);openChess();return}
+  const cs=t.closest('[data-cset]');if(cs){lsSet('kv-chset',cs.dataset.cset);chDraw();return}
   if(t.closest('[data-cx=new]')){openChess();return}
   if(t.closest('[data-cx=resign]')&&!CH.over){chEnd('b','You resigned');return}
   const sq=t.closest('[data-sq]');if(sq)chClick(+sq.dataset.sq)});
@@ -2344,7 +2351,9 @@ function chEnd(winner,why){if(!CH||CH.over)return;CH.over=winner;CH.why=why;let 
 function chDraw(){if(!CH)return;const{st,el}=CH,legal=st.turn=='w'&&!CH.over?chLegal(st):[],targets=new Set(legal.filter(m=>m.from===CH.sel).map(m=>m.to));
  const inCheck=chAttacked(st.b,chKing(st.b,st.turn),st.turn=='w'?'b':'w'),ksq=inCheck?chKing(st.b,st.turn):-1;
  const ev=Math.max(-1000,Math.min(1000,chEval(st.b))),evPct=50+ev/20;
- const piece=p=>{const t=p.toLowerCase(),b=bOf(CH_PC[t]);return `<div class="chpc ${chIsW(p)?'w':'b'}" title="${CH_NAME[t]}: ${esc(b?b.n:'')}">${b?brPic(b,48):''}<i>${t=='n'?'N':CH_NAME[t][0]}</i></div>`};
+ const brSet=lsGet('kv-chset')=='br';
+ const piece=p=>{const t=p.toLowerCase(),w=chIsW(p);if(!brSet)return `<img class="chsvg" src="${chImg(t,w)}" alt="${w?'White':'Black'} ${CH_NAME[t]}" draggable="false">`;
+  const b=bOf(CH_PC[t]);return `<div class="chpc ${w?'w':'b'}" title="${CH_NAME[t]}: ${esc(b?b.n:'')}">${b?brPic(b,48):''}<i>${t=='n'?'N':CH_NAME[t][0]}</i></div>`};
  let sqs='';for(let i=0;i<64;i++){const r=i>>3,f=i&7,light=(r+f)%2==0,p=st.b[i];
   const cls=['chsq',light?'l':'d',CH.last&&(CH.last.from===i||CH.last.to===i)?'last':'',CH.sel===i?'sel':'',i===ksq?'chk':'',targets.has(i)?(p?'cap':'tgt'):''].join(' ');
   sqs+=`<div class="${cls}" data-sq="${i}">${f==0?`<span class="rk">${8-r}</span>`:''}${r==7?`<span class="fl">${'abcdefgh'[f]}</span>`:''}${p?piece(p):''}</div>`}
@@ -2359,8 +2368,9 @@ function chDraw(){if(!CH)return;const{st,el}=CH,legal=st.turn=='w'&&!CH.over?chL
   <div class="chlv">${CH_LV.map((l,i)=>`<button class="btn${l===CH.lv?'':' ghost'}" data-clv="${i}">${l.n}</button>`).join('')}</div>
   <p class="sub">Beat the bot on ${CH.lv.n} to win a random <b>${lvR}</b> brainrot. ${CH.lv.time/60} minutes each.</p>
   ${status}<ol class="chmoves">${pairs.join('')||'<li class="sub">No moves yet. You play white: tap a brainrot, then a dot.</li>'}</ol>
-  <div class="chkey">${Object.keys(CH_PC).map(t=>`<span>${brPic(bOf(CH_PC[t]),22)}${CH_NAME[t]}</span>`).join('')}</div>
-  <div class="chbtns"><button class="btn" data-cx="new">New game</button><button class="btn ghost" data-cx="resign"${CH.over?' disabled':''}>Resign</button></div></div></div>`;
+  <div class="chset"><span>Pieces:</span><button class="btn${brSet?' ghost':''}" data-cset="classic">Classic</button><button class="btn${brSet?'':' ghost'}" data-cset="br">Brainrot</button></div>
+  ${brSet?`<div class="chkey">${Object.keys(CH_PC).map(t=>`<span>${brPic(bOf(CH_PC[t]),22)}${CH_NAME[t]}</span>`).join('')}</div>`:''}
+  <div class="chbtns"><button class="btn" data-cx="new">New game</button><button class="btn ghost" data-cx="resign"${CH.over?' disabled':''}>Resign</button></div><div class="chcredit">Chess pieces: Cburnett, CC BY-SA 3.0 (Wikimedia Commons)</div></div></div>`;
  chClocks();const ml=el.querySelector('.chmoves');if(ml)ml.scrollTop=ml.scrollHeight}
 
 // ---------- start ----------
