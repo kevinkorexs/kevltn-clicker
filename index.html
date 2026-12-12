@@ -999,8 +999,8 @@ body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:
 .chbar{display:flex;align-items:center;gap:10px;font-size:15px}.chbar small{color:#9e9b96}.chav{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;overflow:hidden}.chav.w{background:#f0efe9}.chav.b{background:#3c3a37}
 .chclk{margin-left:auto;font:800 22px/1 inherit;padding:6px 14px;border-radius:6px;background:#3c3a37;color:#9e9b96;min-width:92px;text-align:right;font-variant-numeric:tabular-nums}.chclk.on{background:#fff;color:#111}
 .chboard{display:flex;gap:6px}.cheval{width:14px;border-radius:3px;background:#403d39;position:relative;overflow:hidden;flex:none}.cheval i{position:absolute;left:0;right:0;bottom:0;background:#fff;transition:height .4s}
-.chgrid{flex:1;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:4px;overflow:hidden}
-.chsq{position:relative;display:grid;place-items:center;cursor:pointer;user-select:none}.chsq.l{background:#ebecd0}.chsq.d{background:#739552}
+.chgrid{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:4px;overflow:hidden}
+.chsq{position:relative;display:grid;place-items:center;cursor:pointer;user-select:none;min-height:0;aspect-ratio:1;overflow:hidden}.chsq.l{background:#ebecd0}.chsq.d{background:#739552}
 .chsq.last.l{background:#f5f682}.chsq.last.d{background:#b9ca43}.chsq.sel{box-shadow:inset 0 0 0 4px rgba(255,255,0,.6)}.chsq.chk{background:radial-gradient(circle,#ff3b3b 0,#e0281f 40%,transparent 75%)!important}
 .chsq.tgt::after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.18)}.chsq.cap::after{content:"";position:absolute;inset:4%;border-radius:50%;border:5px solid rgba(0,0,0,.18)}
 .chsq .rk,.chsq .fl{position:absolute;font-size:11px;font-weight:800;pointer-events:none}.chsq .rk{left:3px;top:2px}.chsq .fl{right:3px;bottom:1px}.chsq.l .rk,.chsq.l .fl{color:#739552}.chsq.d .rk,.chsq.d .fl{color:#ebecd0}
@@ -1015,7 +1015,7 @@ body.lite .bridx,body.lite .brroll,body.lite .abpir,body.lite .abban{background:
 .chkey{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;color:#c9c6bf}.chkey span{display:flex;align-items:center;gap:6px}
 .chbtns{display:flex;gap:8px}.chbtns .btn{flex:1}
 @media (max-width:900px){.chbox{flex-direction:column}.chright{width:auto}.chmoves{max-height:140px}}
-.chsvg{width:100%;height:100%;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.chsvg{width:92%;height:92%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .chset{display:flex;align-items:center;gap:6px;font-size:13px;color:#c9c6bf}.chset .btn{padding:4px 12px;min-height:32px;font-size:13px}
 .chcredit{font-size:10px;color:#77746e}
 </style>
